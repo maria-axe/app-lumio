@@ -347,14 +347,12 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                       } disabled:cursor-default`}
                     >
                       {revealed ? (
-                        <span className="flex flex-col items-center justify-center gap-1 sm:gap-1.5 w-full min-w-0">
-                          <span className="hidden sm:block">
-                            <WordArt
-                              term={card.side === 'term' ? card.text : card.matchText}
-                              className="w-12 h-12 shrink-0"
-                            />
-                          </span>
-                          <span className="w-full">{card.text}</span>
+                        <span className="flex flex-col items-center justify-center gap-0.5 sm:gap-1.5 w-full min-w-0 min-h-0">
+                          <WordArt
+                            term={card.side === 'term' ? card.text : card.matchText}
+                            className="w-6 h-6 sm:w-12 sm:h-12 shrink-0"
+                          />
+                          <span className="w-full break-words">{card.text}</span>
                         </span>
                       ) : (
                         <span className="text-lg sm:text-2xl font-black">?</span>
