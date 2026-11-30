@@ -10,6 +10,13 @@ export default {
       fontSize: {
         xs: ['0.8125rem', { lineHeight: '1.25rem' }], // 13px — menor texto do app
       },
+      borderRadius: {
+        // escala menor que o default do Tailwind; rounded-full continua circular
+        lg: '0.25rem',   // 4px  (default: 8px)
+        xl: '0.375rem',  // 6px  (default: 12px)
+        '2xl': '0.5rem', // 8px  (default: 16px)
+        '3xl': '0.75rem', // 12px (default: 24px)
+      },
       colors: {
         duo: {
           // tons escuros o suficiente para texto branco em cima (>= 4,5:1)
