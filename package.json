@@ -9,6 +9,7 @@
     "server:dev": "node --watch server/index.js",
     "build": "npm run frontend:build",
     "preview": "npm run frontend:preview",
+    "test": "npm --prefix frontend test",
     "frontend:dev": "npm --prefix frontend run dev",
     "frontend:build": "npm run install:frontend && npm --prefix frontend run build",
     "frontend:preview": "npm --prefix frontend run preview",
