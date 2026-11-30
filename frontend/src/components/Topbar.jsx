@@ -19,7 +19,7 @@ export default function Topbar() {
   const progress = useProgress();
 
   return (
-    <header className="sticky top-0 z-50 w-full h-16 bg-gradient-to-r from-sky-50 via-blue-50 to-cyan-50 dark:from-[#14304A] dark:via-[#153A56] dark:to-[#12324A] border-b-2 border-duo-blue/40 shadow-[0_10px_30px_-18px_rgba(28,176,246,0.55)] transition-colors">
+    <header className="sticky top-0 z-50 w-full h-16 shrink-0 bg-gradient-to-r from-sky-50 via-blue-50 to-cyan-50 dark:from-[#14304A] dark:via-[#153A56] dark:to-[#12324A] border-b-2 border-duo-blue/40 shadow-[0_10px_30px_-18px_rgba(28,176,246,0.55)] transition-colors">
       <div className="h-full w-full max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button

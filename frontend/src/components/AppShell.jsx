@@ -41,14 +41,18 @@ export default function AppShell() {
   }, [onboarding.visible, placement.visible, ui.mobileMenuOpen, ui.route, ui.closeMobileMenu, ui.closeBoard]);
 
   return (
-    <div className="min-h-screen flex bg-duo-bg dark:bg-duo-bg-dark transition-colors">
+    <div
+      className={`${
+        ui.route === 'board' ? 'h-dvh overflow-hidden' : 'min-h-screen'
+      } flex bg-duo-bg dark:bg-duo-bg-dark transition-colors`}
+    >
       <Sidebar />
       <div className="flex flex-1 min-w-0 flex-col">
         <Topbar />
-        <main className="flex-1 min-w-0">
+        <main className="flex flex-1 min-h-0 min-w-0 flex-col">
           {ui.route === 'board' ? <BoardPage /> : <HomePage />}
         </main>
-        <Footer />
+        {ui.route !== 'board' && <Footer />}
       </div>
       <MobileMenu />
       <PlacementGate />
