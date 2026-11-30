@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sendMaterias } from '../lib/api.js';
 import { playCorrect, playWrong, playWin } from '../lib/sound.js';
 import { XP_PER_CORRECT, XP_ROUND_BONUS } from '../contexts/ProgressContext.jsx';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   ErrorState,
   Feedback,
@@ -19,7 +20,9 @@ const ROUND_SIZE = 5;
 
 export default function MateriasBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const ui = useMemo(() => ({ ...preferences, ...navigation }), [preferences, navigation]);
   const progress = useProgress();
 
   const subject = initialSubject;

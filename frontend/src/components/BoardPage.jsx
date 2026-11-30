@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { boardClass, boardLabel } from '../lib/constants.js';
 import ChatBoard from './ChatBoard.jsx';
 import ClearBoardButton from './ClearBoardButton.jsx';
 import CuriosidadesBoard from './CuriosidadesBoard.jsx';
 import DialogosBoard from './DialogosBoard.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 import { BoltIcon, BoardIcon, FlameIcon } from './Icons.jsx';
 import MateriasBoard from './MateriasBoard.jsx';
 import MemoriaBoard from './MemoriaBoard.jsx';
@@ -31,7 +32,7 @@ function renderBoard(board, clearSignal) {
 }
 
 export default function BoardPage() {
-  const ui = useUi();
+  const ui = useNavigation();
   const progress = useProgress();
   const panelRef = useRef(null);
   const [clearSignal, setClearSignal] = useState(0);
@@ -106,9 +107,11 @@ export default function BoardPage() {
             </div>
           </div>
 
-          <div key={board.id} className="flex flex-col min-h-0 flex-1">
-            {renderBoard(board, clearSignal)}
-          </div>
+          <ErrorBoundary key={board.id} onReset={() => setClearSignal((value) => value + 1)}>
+            <div className="flex flex-col min-h-0 flex-1">
+              {renderBoard(board, clearSignal)}
+            </div>
+          </ErrorBoundary>
         </div>
       </div>
     </section>

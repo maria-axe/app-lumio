@@ -1,10 +1,14 @@
+import { useMemo } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import { boardLabel } from '../lib/constants.js';
 import { BoardIcon, PanelCloseIcon, PanelOpenIcon, ProfileIcon } from './Icons.jsx';
 
 export default function Sidebar() {
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const ui = useMemo(() => ({ ...preferences, ...navigation }), [preferences, navigation]);
   const onboarding = useOnboarding();
 
   return (

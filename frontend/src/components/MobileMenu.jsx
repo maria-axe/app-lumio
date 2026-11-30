@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import { boardLabel } from '../lib/constants.js';
+import { useFocusTrap } from '../lib/useFocusTrap.js';
 import {
   BoardIcon,
   CloseIcon,
@@ -14,25 +16,22 @@ import {
 } from './Icons.jsx';
 
 export default function MobileMenu() {
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const ui = useMemo(() => ({ ...preferences, ...navigation }), [preferences, navigation]);
   const onboarding = useOnboarding();
   const closeRef = useRef(null);
+  const panelRef = useFocusTrap(ui.mobileMenuOpen && !onboarding.visible, ui.closeMobileMenu);
 
   useEffect(() => {
     if (!ui.mobileMenuOpen) return undefined;
-    closeRef.current?.focus();
+    if (!onboarding.visible) closeRef.current?.focus();
     document.body.classList.add('overflow-hidden');
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') ui.closeMobileMenu();
-    };
-    window.addEventListener('keydown', onKeyDown);
 
     return () => {
       document.body.classList.remove('overflow-hidden');
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [ui.mobileMenuOpen, ui.closeMobileMenu]);
+  }, [ui.mobileMenuOpen, onboarding.visible]);
 
   if (!ui.mobileMenuOpen) return null;
 
@@ -45,6 +44,8 @@ export default function MobileMenu() {
         className="absolute inset-0 w-full h-full bg-slate-950/45 backdrop-blur-sm"
       />
       <aside
+        ref={panelRef}
+        tabIndex={-1}
         className="relative h-full w-[min(19rem,86vw)] max-w-full bg-white dark:bg-duo-surface-dark border-r-2 border-duo-border dark:border-duo-border-dark shadow-2xl flex flex-col overflow-y-auto scroll-area"
         role="dialog"
         aria-modal="true"

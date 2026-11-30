@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import BoardPage from './BoardPage.jsx';
 import Footer from './Footer.jsx';
 import HomePage from './HomePage.jsx';
@@ -13,9 +14,15 @@ import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
 
 export default function AppShell() {
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const ui = useMemo(() => ({ ...preferences, ...navigation }), [preferences, navigation]);
   const onboarding = useOnboarding();
   const placement = usePlacement();
+
+  useEffect(() => {
+    ui.closeMobileMenu();
+  }, [ui.route, ui.closeMobileMenu]);
 
   useEffect(() => {
     const onKeyDown = (event) => {

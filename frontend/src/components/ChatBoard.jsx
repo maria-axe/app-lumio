@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sendChat } from '../lib/api.js';
 import { storage } from '../lib/storage.js';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useLevels } from '../contexts/LevelsContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { TrashIcon, WarningIcon } from './Icons.jsx';
 
 export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const levels = useLevels();
+  const navigation = useNavigation();
+  const ui = useMemo(() => ({ ...navigation, ...levels }), [navigation, levels]);
   const progress = useProgress();
 
   const [subject, setSubject] = useState(initialSubject);

@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { XP_PER_CORRECT, XP_ROUND_BONUS } from '../contexts/ProgressContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useLevels } from '../contexts/LevelsContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   buildMemoryRound,
   MEMORY_PAIR_COUNTS,
@@ -70,7 +72,13 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
 export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
   const progress = useProgress();
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const levels = useLevels();
+  const ui = useMemo(
+    () => ({ ...preferences, ...navigation, ...levels }),
+    [preferences, navigation, levels]
+  );
 
   const subject = initialSubject;
   const level = ui.level(subject);

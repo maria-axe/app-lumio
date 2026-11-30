@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { boardClass, boardDescription, boardLabel } from '../lib/constants.js';
+import { useFocusTrap } from '../lib/useFocusTrap.js';
 import { primaryButton } from './BoardUi.jsx';
 import { BoardIcon } from './Icons.jsx';
 
@@ -10,11 +11,14 @@ const DISPLAY_STEPS = [1, 2, 3];
 
 export default function OnboardingOverlay() {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const ui = useNavigation();
   const firstFieldRef = useRef(null);
+  const dialogRef = useFocusTrap(onboarding.visible);
 
   useEffect(() => {
-    if (onboarding.visible && onboarding.step === 1) firstFieldRef.current?.focus();
+    if (!onboarding.visible) return;
+    if (onboarding.step === 1) firstFieldRef.current?.focus();
+    else dialogRef.current?.focus();
   }, [onboarding.visible, onboarding.step]);
 
   if (!onboarding.visible) return null;
@@ -28,6 +32,8 @@ export default function OnboardingOverlay() {
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-duo-bg dark:bg-duo-bg-dark"
       role="dialog"
       aria-modal="true"

@@ -1,6 +1,6 @@
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   BoltIcon,
   CloseIcon,
@@ -14,7 +14,7 @@ import {
 } from './Icons.jsx';
 
 export default function Topbar() {
-  const ui = useUi();
+  const ui = usePreferences();
   const onboarding = useOnboarding();
   const progress = useProgress();
 

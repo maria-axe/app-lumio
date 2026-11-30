@@ -1,16 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { isLanguageBoard } from '../lib/placement.js';
+import { useFocusTrap } from '../lib/useFocusTrap.js';
 import { primaryButton } from './BoardUi.jsx';
 import { WarningIcon } from './Icons.jsx';
 
 export default function PlacementGate() {
-  const ui = useUi();
+  const ui = useNavigation();
   const onboarding = useOnboarding();
   const placement = usePlacement();
-  const panelRef = useRef(null);
+  const handleEscape = () => {
+    if (placement.phase === 'result') placement.close();
+    else placement.cancel();
+  };
+  const panelRef = useFocusTrap(placement.visible && !onboarding.visible, handleEscape);
 
   const activeId = ui.activeBoard?.id;
   const activeSubject = ui.activeBoard?.subject;
@@ -58,8 +63,8 @@ export default function PlacementGate() {
   ]);
 
   useEffect(() => {
-    if (placement.visible) panelRef.current?.focus();
-  }, [placement.visible]);
+    if (placement.visible && !onboarding.visible) panelRef.current?.focus();
+  }, [placement.visible, placement.phase, onboarding.visible]);
 
   if (!placement.visible || onboarding.visible) return null;
 

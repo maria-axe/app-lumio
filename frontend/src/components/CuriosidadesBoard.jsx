@@ -4,7 +4,7 @@ import { playCorrect, playWrong, playWin } from '../lib/sound.js';
 import { XP_PER_CORRECT } from '../contexts/ProgressContext.jsx';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   ErrorState,
   Feedback,
@@ -20,7 +20,7 @@ const SUBJECT = 'curiosidades';
 export default function CuriosidadesBoard({ clearSignal = 0 }) {
   const onboarding = useOnboarding();
   const progress = useProgress();
-  const ui = useUi();
+  const ui = usePreferences();
 
   const [question, setQuestion] = useState('');
   const [options, setOptions] = useState([]);

@@ -1,12 +1,12 @@
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { boardClass, boardDescription, boardLabel } from '../lib/constants.js';
 import { BoardIcon } from './Icons.jsx';
 
 export default function HomePage() {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const ui = useNavigation();
   const progress = useProgress();
 
   return (

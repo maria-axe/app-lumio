@@ -4,7 +4,9 @@ import { canSpeak, playCorrect, playWrong, playWin, speak, stopSpeaking } from '
 import { XP_PER_CORRECT } from '../contexts/ProgressContext.jsx';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useLevels } from '../contexts/LevelsContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   ErrorState,
   Feedback,
@@ -25,7 +27,13 @@ const LOCALES = {
 
 export default function DialogosBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const levels = useLevels();
+  const ui = useMemo(
+    () => ({ ...preferences, ...navigation, ...levels }),
+    [preferences, navigation, levels]
+  );
   const progress = useProgress();
 
   const subject = initialSubject;

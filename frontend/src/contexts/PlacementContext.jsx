@@ -13,14 +13,16 @@ import {
   placementMaxLevel,
 } from '../lib/placement.js';
 import { storage } from '../lib/storage.js';
+import { useLevels } from './LevelsContext.jsx';
+import { useNavigation } from './NavigationContext.jsx';
 import { useOnboarding } from './OnboardingContext.jsx';
-import { useUi } from './UiContext.jsx';
 
 const PlacementContext = createContext(null);
 
 export function PlacementProvider({ children }) {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const navigation = useNavigation();
+  const levels = useLevels();
 
   const [records, setRecords] = useState(() => storage.loadPlacement());
   const [visible, setVisible] = useState(false);
@@ -85,11 +87,11 @@ export function PlacementProvider({ children }) {
   const begin = useCallback(async () => {
     if (!subject) return;
 
-    ui.setBoardSubject(boardId, subject);
+    navigation.setBoardSubject(boardId, subject);
 
     if (isDone(subject)) {
       const record = records[subject];
-      ui.setLevel(subject, record.level);
+      levels.setLevel(subject, record.level);
       close();
       return;
     }
@@ -119,7 +121,7 @@ export function PlacementProvider({ children }) {
     } finally {
       if (controllerRef.current === controller) controllerRef.current = null;
     }
-  }, [boardId, close, isDone, onboarding.profile, records, subject, ui]);
+  }, [boardId, close, isDone, levels, navigation, onboarding.profile, records, subject]);
 
   const chooseAnswer = useCallback(
     (optionIndex) => {
@@ -163,8 +165,8 @@ export function PlacementProvider({ children }) {
       storage.savePlacement(updated);
       setRecords(updated);
       setDismissed(null);
-      ui.setBoardSubject(boardId, data.subject);
-      ui.setLevel(data.subject, data.level);
+      navigation.setBoardSubject(boardId, data.subject);
+      levels.setLevel(data.subject, data.level);
       setResult(data);
       setPhase('result');
     } catch (err) {
@@ -174,7 +176,7 @@ export function PlacementProvider({ children }) {
     } finally {
       if (controllerRef.current === controller) controllerRef.current = null;
     }
-  }, [answers, boardId, onboarding.profile, records, test, ui]);
+  }, [answers, boardId, levels, navigation, onboarding.profile, records, test]);
 
   const next = useCallback(() => {
     if (answers[index] === null) return;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sendQuiz } from '../lib/api.js';
 import {
   canListen,
@@ -15,7 +15,9 @@ import {
 import { XP_PER_CORRECT, XP_ROUND_BONUS } from '../contexts/ProgressContext.jsx';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { useUi } from '../contexts/UiContext.jsx';
+import { useLevels } from '../contexts/LevelsContext.jsx';
+import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import {
   ErrorState,
   Feedback,
@@ -30,7 +32,13 @@ const ROUND_SIZE = 5;
 
 export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
-  const ui = useUi();
+  const preferences = usePreferences();
+  const navigation = useNavigation();
+  const levels = useLevels();
+  const ui = useMemo(
+    () => ({ ...preferences, ...navigation, ...levels }),
+    [preferences, navigation, levels]
+  );
   const progress = useProgress();
 
   const subject = initialSubject;
