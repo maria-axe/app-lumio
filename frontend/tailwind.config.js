@@ -11,11 +11,14 @@ export default {
         xs: ['0.8125rem', { lineHeight: '1.25rem' }], // 13px — menor texto do app
       },
       borderRadius: {
-        // escala menor que o default do Tailwind; rounded-full continua circular
-        lg: '0.25rem',   // 4px  (default: 8px)
-        xl: '0.375rem',  // 6px  (default: 12px)
-        '2xl': '0.5rem', // 8px  (default: 16px)
-        '3xl': '0.75rem', // 12px (default: 24px)
+        // escala bem fechada; rounded-full continua circular para avatar/dots/barras
+        DEFAULT: '0.125rem', // 2px (default: 4px)
+        sm: '0.125rem',      // 2px (default: 2px)
+        md: '0.1875rem',     // 3px (default: 6px)
+        lg: '0.1875rem',     // 3px (default: 8px)
+        xl: '0.25rem',       // 4px (default: 12px)
+        '2xl': '0.3125rem',  // 5px (default: 16px)
+        '3xl': '0.375rem',   // 6px (default: 24px)
       },
       colors: {
         duo: {
