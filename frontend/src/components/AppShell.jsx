@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import BoardPage from './BoardPage.jsx';
 import Footer from './Footer.jsx';
 import HomePage from './HomePage.jsx';
@@ -13,7 +14,8 @@ import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
 
 export default function AppShell() {
-  const { route, mobileMenuOpen, closeMobileMenu, closeBoard } = useNavigation();
+  const { route, closeBoard } = useNavigation();
+  const { mobileMenuOpen, closeMobileMenu } = usePreferences();
   const onboarding = useOnboarding();
   const placement = usePlacement();
 
