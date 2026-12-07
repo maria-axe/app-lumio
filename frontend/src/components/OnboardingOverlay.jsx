@@ -4,7 +4,7 @@ import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { boardClass, boardDescription, boardLabel } from '../lib/constants.js';
 import { useFocusTrap } from '../lib/useFocusTrap.js';
 import { primaryButton } from './BoardUi.jsx';
-import { BoardIcon } from './Icons.jsx';
+import { BoardIcon, CloseIcon } from './Icons.jsx';
 
 const STEP_LABELS = ['Seu perfil', 'Avatar', 'Quadro', 'Praticar'];
 const DISPLAY_STEPS = [1, 2, 3];
@@ -13,7 +13,10 @@ export default function OnboardingOverlay() {
   const onboarding = useOnboarding();
   const ui = useNavigation();
   const firstFieldRef = useRef(null);
-  const dialogRef = useFocusTrap(onboarding.visible);
+  const dialogRef = useFocusTrap(
+    onboarding.visible,
+    onboarding.isEditing ? onboarding.close : undefined
+  );
 
   useEffect(() => {
     if (!onboarding.visible) return;
@@ -23,7 +26,7 @@ export default function OnboardingOverlay() {
 
   if (!onboarding.visible) return null;
 
-  const { step, form } = onboarding;
+  const { step, form, isEditing } = onboarding;
 
   const optionClass = (selected) =>
     selected
@@ -37,11 +40,24 @@ export default function OnboardingOverlay() {
       className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-duo-bg dark:bg-duo-bg-dark"
       role="dialog"
       aria-modal="true"
-      aria-label="Configuração inicial"
+      aria-label={isEditing ? 'Editar perfil' : 'Configuração inicial'}
     >
       <div className="w-full max-w-2xl max-h-[94vh] overflow-y-auto scroll-area rounded-3xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_60px_-12px_rgba(0,0,0,0.4)]">
-        <div className="px-5 sm:px-6 py-4 border-b-2 border-duo-border dark:border-duo-border-dark bg-sky-50 dark:bg-[#1E3138]">
-          <div className="hidden sm:flex items-center justify-between gap-2">
+        <div className="relative px-5 sm:px-6 py-4 border-b-2 border-duo-border dark:border-duo-border-dark bg-sky-50 dark:bg-[#1E3138]">
+          {isEditing && (
+            <button
+              type="button"
+              onClick={onboarding.close}
+              title="Fechar edição de perfil"
+              aria-label="Fechar edição de perfil"
+              className="btn-3d icon-btn absolute right-4 top-4 z-10 w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue hover:text-duo-blue transition-colors"
+            >
+              <CloseIcon className="w-4 h-4" />
+            </button>
+          )}
+          <div
+            className={`hidden sm:flex items-center justify-between gap-2 ${isEditing ? 'pr-10' : ''}`}
+          >
             <StepLabel index={1} current={step} label="1. Seu perfil" />
             <StepBar value={(step - 1) * 33.333} />
             <StepLabel index={2} current={step} label="2. Avatar" />
@@ -50,7 +66,7 @@ export default function OnboardingOverlay() {
             <StepBar value={(step - 3) * 100} />
             <StepLabel index={4} current={step} label="4. Praticar" />
           </div>
-          <div className="sm:hidden">
+          <div className={`sm:hidden ${isEditing ? 'pr-10' : ''}`}>
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue">
                 Etapa {step} de 4
@@ -197,9 +213,16 @@ export default function OnboardingOverlay() {
               </div>
             )}
 
-            <button type="submit" className={primaryButton}>
-              Continuar
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button type="submit" className={`${primaryButton} sm:flex-1`}>
+                {isEditing ? 'Continuar edição' : 'Continuar'}
+              </button>
+              {isEditing && (
+                <button type="button" onClick={onboarding.save} className={secondaryButton}>
+                  Salvar alterações
+                </button>
+              )}
+            </div>
           </form>
         )}
 
@@ -252,12 +275,17 @@ export default function OnboardingOverlay() {
               <button type="button" onClick={onboarding.backToProfile} className={secondaryButton}>
                 Voltar
               </button>
+              {isEditing && (
+                <button type="button" onClick={onboarding.save} className={secondaryButton}>
+                  Salvar alterações
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onboarding.confirmAvatar}
                 className={`${primaryButton} flex-1`}
               >
-                Continuar
+                {isEditing ? 'Continuar edição' : 'Continuar'}
               </button>
             </div>
           </div>
@@ -296,9 +324,18 @@ export default function OnboardingOverlay() {
                 </button>
               ))}
             </div>
-            <button type="button" onClick={onboarding.backToAvatar} className={secondaryButton}>
-              Voltar
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button type="button" onClick={onboarding.backToAvatar} className={secondaryButton}>
+                Voltar
+              </button>
+              <button
+                type="button"
+                onClick={onboarding.choose}
+                className={`${secondaryButton} flex-1`}
+              >
+                {isEditing ? 'Salvar e ir para o início' : 'Escolher depois'}
+              </button>
+            </div>
           </div>
         )}
 

@@ -26,6 +26,10 @@ function formFromProfile(profile, schoolingTouched) {
   };
 }
 
+function isProfileComplete(profile) {
+  return Boolean(profile?.name && profile?.age);
+}
+
 export function OnboardingProvider({ children }) {
   const [saved] = useState(() => storage.loadProfile?.() ?? null);
   const [profile, setProfile] = useState(() => normalizeProfile(saved));
@@ -35,6 +39,7 @@ export function OnboardingProvider({ children }) {
   const [visible, setVisible] = useState(!hasProfile);
   const [form, setForm] = useState(() => formFromProfile(normalizeProfile(saved), Boolean(saved)));
   const [error, setError] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
 
   const updateForm = useCallback((patch) => {
     setForm((current) => ({ ...current, ...patch }));
@@ -91,14 +96,14 @@ export function OnboardingProvider({ children }) {
     const message = validate();
     setError(message);
     if (message) return;
-    persistForm();
+    if (!isEditing) persistForm();
     setStep(2);
-  }, [persistForm, validate]);
+  }, [isEditing, persistForm, validate]);
 
   const confirmAvatar = useCallback(() => {
-    persistForm();
+    if (!isEditing) persistForm();
     setStep(3);
-  }, [persistForm]);
+  }, [isEditing, persistForm]);
 
   const backToProfile = useCallback(() => {
     setStep(1);
@@ -110,13 +115,27 @@ export function OnboardingProvider({ children }) {
     setError('');
   }, []);
 
+  const save = useCallback(() => {
+    const message = validate();
+    setError(message);
+    if (message) return false;
+    persistForm();
+    setVisible(false);
+    setStep(4);
+    setIsEditing(false);
+    return true;
+  }, [persistForm, validate]);
+
   const choose = useCallback(() => {
+    persistForm();
     setVisible(false);
     setStep(4);
     setError('');
-  }, []);
+    setIsEditing(false);
+  }, [persistForm]);
 
   const open = useCallback(() => {
+    setIsEditing(isProfileComplete(profile));
     setForm(formFromProfile(profile, true));
     setStep(1);
     setError('');
@@ -124,9 +143,11 @@ export function OnboardingProvider({ children }) {
   }, [profile]);
 
   const close = useCallback(() => {
+    setForm(formFromProfile(profile, true));
     setVisible(false);
     setError('');
-  }, []);
+    setIsEditing(false);
+  }, [profile]);
 
   const value = useMemo(
     () => ({
@@ -139,6 +160,7 @@ export function OnboardingProvider({ children }) {
       profile,
       form,
       error,
+      isEditing,
 
       mascot: avatarFor(profile) || mascotFor(profile.age),
       formMascot: avatarFor(form) || mascotFor(form.age),
@@ -152,6 +174,7 @@ export function OnboardingProvider({ children }) {
       confirmAvatar,
       backToProfile,
       backToAvatar,
+      save,
       choose,
       open,
       close,
@@ -162,6 +185,7 @@ export function OnboardingProvider({ children }) {
       profile,
       form,
       error,
+      isEditing,
       updateForm,
       updateSchoolingSuggestion,
       toggleInterest,
@@ -170,6 +194,7 @@ export function OnboardingProvider({ children }) {
       confirmAvatar,
       backToProfile,
       backToAvatar,
+      save,
       choose,
       open,
       close,
