@@ -18,6 +18,7 @@ import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useLevels } from '../contexts/LevelsContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { usePreferences } from '../contexts/PreferencesContext.jsx';
+import { ROUND_STATUS, useQuizRound } from '../lib/useQuizRound.js';
 import {
   ErrorState,
   Feedback,
@@ -29,6 +30,7 @@ import {
 } from './BoardUi.jsx';
 
 const ROUND_SIZE = 5;
+const EMPTY_ARRAY = [];
 
 export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) {
   const onboarding = useOnboarding();
@@ -47,26 +49,23 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
   const audioSupported = canSpeak();
   const isListening = subjectMeta.type !== 'general';
 
-  const [question, setQuestion] = useState('');
-  const [audio, setAudio] = useState('');
-  const [options, setOptions] = useState([]);
-  const [correctIndex, setCorrectIndex] = useState(-1);
-  const [translation, setTranslation] = useState('');
-  const [explanation, setExplanation] = useState('');
+  const { state, dispatch } = useQuizRound();
+  const { data, selected, checked, current, answered, score, roundXp, xpGain, error, status } =
+    state;
+  const loading = status === ROUND_STATUS.LOADING;
+  const finished = status === ROUND_STATUS.FINISHED;
+
+  const question = data?.question || '';
+  const audio = data?.audio || '';
+  const options = data?.options ?? EMPTY_ARRAY;
+  const correctIndex = Number.isInteger(data?.correctIndex) ? data.correctIndex : -1;
+  const translation = data?.translation || '';
+  const explanation = data?.explanation || '';
+
   const [transcript, setTranscript] = useState('');
   const [speechResult, setSpeechResult] = useState(null);
   const [speechError, setSpeechError] = useState('');
   const [listening, setListening] = useState(false);
-  const [selected, setSelected] = useState(null);
-  const [checked, setChecked] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [current, setCurrent] = useState(0);
-  const [answered, setAnswered] = useState(0);
-  const [score, setScore] = useState(0);
-  const [finished, setFinished] = useState(false);
-  const [roundXp, setRoundXp] = useState(0);
-  const [xpGain, setXpGain] = useState(0);
 
   const askedRef = useRef([]);
   const controllerRef = useRef(null);
@@ -109,17 +108,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
-    setLoading(true);
-    setError('');
-    setChecked(false);
-    setSelected(null);
-    setXpGain(0);
-    setQuestion('');
-    setAudio('');
-    setOptions([]);
-    setCorrectIndex(-1);
-    setTranslation('');
-    setExplanation('');
+    dispatch({ type: 'START_LOADING' });
     setTranscript('');
     setSpeechResult(null);
     setSpeechError('');
@@ -127,7 +116,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     stopRecognition();
 
     try {
-      const data = await sendQuiz({
+      const payload = await sendQuiz({
         level,
         subject,
         asked: askedRef.current.slice(-20),
@@ -136,35 +125,35 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
       });
       if (controllerRef.current !== controller) return;
 
-      setQuestion(data.question || '');
-      setAudio(data.audio || '');
-      setOptions(Array.isArray(data.options) ? data.options : []);
-      setCorrectIndex(Number.isInteger(data.correctIndex) ? data.correctIndex : -1);
-      setTranslation(data.translation || '');
-      setExplanation(data.explanation || '');
-      if (data.question) askedRef.current = [...askedRef.current, data.question].slice(-20);
-      setCurrent((value) => value + 1);
-      if (isListening && data.audio) speakAudio(data.audio);
+      dispatch({
+        type: 'LOAD_SUCCESS',
+        data: {
+          question: payload.question || '',
+          audio: payload.audio || '',
+          options: Array.isArray(payload.options) ? payload.options : [],
+          correctIndex: Number.isInteger(payload.correctIndex) ? payload.correctIndex : -1,
+          translation: payload.translation || '',
+          explanation: payload.explanation || '',
+        },
+      });
+      if (payload.question) {
+        askedRef.current = [...askedRef.current, payload.question].slice(-20);
+      }
+      if (isListening && payload.audio) speakAudio(payload.audio);
     } catch (err) {
       if (err?.name === 'AbortError' || controllerRef.current !== controller) return;
-      setError(err.message || 'Erro ao gerar desafio');
+      dispatch({ type: 'LOAD_ERROR', error: err.message || 'Erro ao gerar desafio' });
     } finally {
       if (controllerRef.current === controller) {
         controllerRef.current = null;
-        setLoading(false);
       }
     }
-  }, [isListening, level, onboarding.profile, speakAudio, stopRecognition, subject]);
+  }, [dispatch, isListening, level, onboarding.profile, speakAudio, stopRecognition, subject]);
 
   const startRound = useCallback(() => {
-    setCurrent(0);
-    setAnswered(0);
-    setScore(0);
-    setRoundXp(0);
-    setXpGain(0);
-    setFinished(false);
+    dispatch({ type: 'RESET' });
     loadQuestion();
-  }, [loadQuestion]);
+  }, [dispatch, loadQuestion]);
   startRoundRef.current = startRound;
 
   useEffect(() => {
@@ -206,21 +195,17 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
 
   const finishAnswer = useCallback(
     (correct) => {
-      setChecked(true);
-      setAnswered((value) => value + 1);
+      dispatch({ type: 'CHECK_ANSWER', correct, xp: XP_PER_CORRECT });
       stopSpeaking();
       stopRecognition();
       if (correct) {
-        setScore((value) => value + 1);
-        setRoundXp((value) => value + XP_PER_CORRECT);
-        setXpGain(XP_PER_CORRECT);
         progress.addXp(subject, XP_PER_CORRECT);
         playCorrect(ui.sound);
       } else {
         playWrong(ui.sound);
       }
     },
-    [progress, stopRecognition, stopSpeaking, subject, ui.sound]
+    [dispatch, progress, stopRecognition, subject, ui.sound]
   );
 
   const check = () => {
@@ -258,7 +243,9 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     };
     recognition.onresult = (event) => {
       if (recognitionRef.current !== recognition) return;
-      const finalResult = Array.from(event.results).reverse().find((result) => result.isFinal);
+      const finalResult = Array.from(event.results)
+        .reverse()
+        .find((result) => result.isFinal);
       if (!finalResult) return;
       const heard = finalResult[0].transcript.trim();
       const correct = evaluateSpeech(heard, speakingTarget);
@@ -289,10 +276,9 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
   const next = async () => {
     if (finished) return;
     if (current >= ROUND_SIZE) {
-      setRoundXp((value) => value + XP_ROUND_BONUS);
+      dispatch({ type: 'FINISH_ROUND', bonusXp: XP_ROUND_BONUS });
       progress.addXp(subject, XP_ROUND_BONUS);
       progress.registerPractice(subject);
-      setFinished(true);
       playWin(ui.sound);
       return;
     }
@@ -308,7 +294,9 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight">Idiomas · {subjectMeta.label}</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">Nível: {level}</p>
+            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+              Nível: {level}
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
@@ -326,7 +314,16 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   </option>
                 ))}
               </select>
-              <svg className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </div>
@@ -351,15 +348,36 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
               ))}
             </div>
           )}
-          <button type="button" onClick={ui.closeBoard} title="Voltar aos quadros" aria-label="Voltar aos quadros" className="btn-3d icon-btn w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            onClick={ui.closeBoard}
+            title="Voltar aos quadros"
+            aria-label="Voltar aos quadros"
+            className="btn-3d icon-btn w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
       </header>
 
-      <RoundProgress subject={subject} current={current} answered={answered} total={ROUND_SIZE} label={subjectMeta.label} />
+      <RoundProgress
+        subject={subject}
+        current={current}
+        answered={answered}
+        total={ROUND_SIZE}
+        label={subjectMeta.label}
+      />
 
       <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl h-full flex flex-col">
@@ -395,11 +413,22 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   onClick={() => speakAudio()}
                   disabled={!audioSupported}
                   data-action="speak"
-                  title={audioSupported ? 'Ouvir novamente' : 'Áudio não disponível neste navegador'}
+                  title={
+                    audioSupported ? 'Ouvir novamente' : 'Áudio não disponível neste navegador'
+                  }
                   aria-label="Ouvir a frase"
                   className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white border-b-4 border-duo-blue-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
                 >
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg
+                    className="w-6 h-6"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
                     <path d="M11 5 6 9H2v6h4l5 4V5Z" />
                     <path d="M15.5 8.5a5 5 0 0 1 0 7" />
                     <path d="M18.5 5.5a9 9 0 0 0 0 13" />
@@ -423,12 +452,25 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                     aria-label="Falar a frase"
                     className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white border-b-4 border-duo-blue-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
                   >
-                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg
+                      className="w-6 h-6"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
                       <rect x="9" y="2" width="6" height="12" rx="3" />
                       <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" />
                     </svg>
                     <span className="font-extrabold uppercase tracking-wide text-sm">
-                      {listening ? 'Ouvindo...' : canListen() ? 'Falar frase' : 'Microfone indisponível'}
+                      {listening
+                        ? 'Ouvindo...'
+                        : canListen()
+                          ? 'Falar frase'
+                          : 'Microfone indisponível'}
                     </span>
                   </button>
                   {speechError && (
@@ -438,7 +480,10 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   )}
                   {transcript && (
                     <p className="text-sm font-semibold text-duo-text/70 dark:text-duo-text-dark/70">
-                      Você disse: <strong className="text-duo-text dark:text-duo-text-dark">“{transcript}”</strong>
+                      Você disse:{' '}
+                      <strong className="text-duo-text dark:text-duo-text-dark">
+                        “{transcript}”
+                      </strong>
                     </p>
                   )}
                 </div>
@@ -450,7 +495,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   correctIndex={correctIndex}
                   onChoose={(index) => {
                     if (loading || checked) return;
-                    setSelected(index);
+                    dispatch({ type: 'SELECT_OPTION', index });
                   }}
                 />
               )}

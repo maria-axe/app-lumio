@@ -43,15 +43,20 @@ export default function Topbar() {
             <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
               Bem-vindo de volta
             </p>
-            <h1 className="font-extrabold text-base leading-tight truncate">
+            <p className="font-extrabold text-base leading-tight truncate">
               Olá, {onboarding.profile.name || 'estudante'}
-            </h1>
+            </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5" title="Meta diária">
-            <span className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">Meta</span>
+          <div
+            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5"
+            title="Meta diária"
+          >
+            <span className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+              Meta
+            </span>
             <span className="text-xs font-extrabold">
               {progress.todayXp}/{progress.dailyGoal}
             </span>
@@ -62,11 +67,17 @@ export default function Topbar() {
               />
             </span>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5" title="Ofensiva">
+          <div
+            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5"
+            title="Ofensiva"
+          >
             <FlameIcon className="w-4 h-4 text-duo-blue" />
             <span className="font-extrabold text-xs">{progress.streak}</span>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5" title="XP total">
+          <div
+            className="hidden sm:flex items-center gap-1.5 rounded-xl bg-white/70 dark:bg-white/5 border-2 border-duo-blue/25 px-2.5 py-1.5"
+            title="XP total"
+          >
             <BoltIcon className="w-4 h-4 text-duo-blue" />
             <span className="font-extrabold text-xs">{progress.xp} XP</span>
           </div>

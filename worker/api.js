@@ -5,16 +5,8 @@ import { generateReply, GeminiError } from '../server/services/gemini.js';
 import { generateQuiz, QuizError } from '../server/services/quiz.js';
 import { generateMaterias, MateriasError } from '../server/services/materias.js';
 import { generateCuriosidade, CuriosidadesError } from '../server/services/curiosidades.js';
-import {
-  DIALOG_SUBJECTS,
-  generateDialogo,
-  DialogosError,
-} from '../server/services/dialogos.js';
-import {
-  generatePlacement,
-  gradePlacement,
-  PlacementError,
-} from '../server/services/placement.js';
+import { DIALOG_SUBJECTS, generateDialogo, DialogosError } from '../server/services/dialogos.js';
+import { generatePlacement, gradePlacement, PlacementError } from '../server/services/placement.js';
 import { HttpError, json, readJson } from './http.js';
 
 function clean(value, max = 80) {
@@ -27,7 +19,7 @@ function missingKey(env) {
 
 function aiFailure(label, error) {
   console.error(`${label} error:`, error.message);
-  return json({ error: 'AI request failed', detail: error.message }, 502);
+  return json({ error: 'AI request failed' }, 502);
 }
 
 function serverFailure(error) {

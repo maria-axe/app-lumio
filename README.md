@@ -91,8 +91,12 @@ flowchart LR
 | Web Audio API | `AudioContext` | efeitos de acerto, erro e vitória | `frontend/src/lib/sound.js` |
 | `localStorage` | API nativa | perfil, XP, níveis, tema, som e estado dos quadros | `frontend/src/lib/storage.js` |
 | `node:crypto` | `createHmac`, `timingSafeEqual` | token HMAC do teste de nível | `server/services/placement.js` |
+| Helmet | `^8.3.0` | headers de segurança (CSP, HSTS, `nosniff`, `frame-ancestors`) no Express e no Worker | `server/index.js`, `worker/index.js` |
+| express-rate-limit | `^8.7.5` | limite de requisições por IP em `/api/*` | `server/index.js` |
+| ESLint | `^9.39.5` | lint de backend e frontend com regras de React/Hooks | `eslint.config.js` |
+| Prettier | `^3.10.2` | formatação consistente de código | `.prettierrc.json` |
 
-O Express serve somente o build React de `frontend/dist/`. Não há Alpine.js, CDN de frontend, banco de dados, autenticação, testes automatizados ou lint no repositório.
+O Express serve somente o build React de `frontend/dist/`. Não há Alpine.js, CDN de frontend, banco de dados nem autenticação. Há testes unitários leves (`npm test`), lint (`npm run lint`), checagem de formatação (`npm run format:check`) e CI no GitHub Actions.
 
 ---
 
@@ -274,9 +278,9 @@ app-lumio/
 │   ├── postcss.config.js
 │   ├── package.json                # scripts dev/build/preview do Vite
 │   ├── package-lock.json
+│   ├── sw.js                       # template do cache do casco; versionado no build
 │   ├── public/
 │   │   ├── manifest.webmanifest    # instalação PWA
-│   │   ├── sw.js                   # cache do casco da app; nunca /api/*
 │   │   └── img/
 │   │       ├── app-icon.svg        # favicon do app
 │   │       ├── splash-icon.svg     # base do splash nativo: fundo claro + Lumi grande
@@ -413,11 +417,11 @@ Se aparecer `vite: not found`, rode `npm run install:frontend`. `npm run build` 
 
 ### PWA no celular
 
-O app pode ser instalado na tela inicial sem Google Play. `frontend/public/manifest.webmanifest` traz nome, ícones e `display: standalone`; `frontend/public/sw.js` guarda apenas o casco da aplicação. Rotas `/api/*` nunca entram no cache, então respostas de IA e tokens do placement continuam sempre frescos.
+O app pode ser instalado na tela inicial sem Google Play. `frontend/public/manifest.webmanifest` traz nome, ícones e `display: standalone`; `frontend/sw.js` é o template do service worker e guarda apenas o casco da aplicação. No build, o plugin em `frontend/vite.config.js` gera `dist/sw.js` com `CACHE_NAME` versionado pelo hash dos arquivos emitidos, invalidando o cache antigo a cada deploy. Rotas `/api/*` nunca entram no cache, então respostas de IA e tokens do placement continuam sempre frescos.
 
 No celular, abra a URL do Worker e use `Adicionar à tela inicial` (Safari) ou `Instalar app` (Chrome). No Chrome Android, `beforeinstallprompt` é capturado e vira uma faixa compacta no topo com botão direto de instalação; `Agora não` adia por 7 dias. O splash nativo do Chrome usa o ícone e `background_color` do manifest; `icon-192.png` e `icon-512.png` vêm de `splash-icon.svg`, com fundo claro e Lumi grande. Em seguida `SplashScreen.jsx` faz a transição animada com logo e barra de progresso.
 
-Não há scripts de `test` ou `lint`.
+`npm test` roda os testes unitários do frontend (`node:test`), `npm run check` valida a sintaxe de todos os arquivos do backend, `npm run lint` roda o ESLint e `npm run format:check` valida a formatação com Prettier. Use `npm run format` para formatar automaticamente.
 
 ---
 
@@ -874,10 +878,13 @@ Ao abrir `chat`, `quiz`, `dialogos` ou `memoria`, o `PlacementGate` aparece se o
 - Listas não confiáveis recebidas do cliente são limitadas por `cleanList()` no servidor.
 - `signal` da rota é repassado ao Gemini, abortando fallback/retry.
 - Resposta da IA renderizada como texto pelo React; sem `dangerouslySetInnerHTML`.
-- Erros internos não devolvem a chave.
+- Erros internos não devolvem a chave nem detalhes do provedor ao cliente.
+- `helmet` aplica headers de segurança (CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) no Express e no Worker.
+- `express-rate-limit` limita `/api/*` a 30 requisições por minuto por IP, protegendo a cota das chaves de IA.
+- `/api/health` fica fora do rate limit para monitoramento.
 - Perfil é enviado ao Gemini para adaptação; não há banco nem autenticação neste MVP.
 
-Antes de produção: autenticação, rate limiting, HTTPS, CSP e monitoramento de custo/cota.
+Antes de produção: autenticação, rate limiting no Worker (regra de WAF da Cloudflare), HTTPS e monitoramento de custo/cota.
 
 ---
 

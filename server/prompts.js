@@ -98,16 +98,33 @@ export function subjectEndonym(subject) {
 
 export function buildSystemInstruction(level, subject) {
   const { language } = SUBJECTS[resolveSubject(subject)];
-  return { parts: [{ text: `${buildChatPrompt(language)}\n\nLevel guide: ${LEVEL_GUIDES[safeLevel(level)]}` }] };
+  return {
+    parts: [
+      { text: `${buildChatPrompt(language)}\n\nLevel guide: ${LEVEL_GUIDES[safeLevel(level)]}` },
+    ],
+  };
 }
 
 // Tópicos sorteados por chamada para empurrar variação (Gemini não aceita seed).
 const QUIZ_TOPICS = [
-  'daily routine', 'work and office', 'travel and airports', 'food and restaurants',
-  'hobbies and free time', 'health and the body', 'technology and devices',
-  'feelings and emotions', 'shopping and money', 'weather and seasons',
-  'family and friends', 'school and study', 'sports', 'movies and books',
-  'housing and furniture', 'transportation', 'nature and animals', 'dates and time',
+  'daily routine',
+  'work and office',
+  'travel and airports',
+  'food and restaurants',
+  'hobbies and free time',
+  'health and the body',
+  'technology and devices',
+  'feelings and emotions',
+  'shopping and money',
+  'weather and seasons',
+  'family and friends',
+  'school and study',
+  'sports',
+  'movies and books',
+  'housing and furniture',
+  'transportation',
+  'nature and animals',
+  'dates and time',
 ];
 
 function pickTopic() {
@@ -123,7 +140,7 @@ export function buildQuizSystemInstruction(level, subject, asked = []) {
   if (asked.length > 0) {
     const list = asked.map((q, i) => `${i + 1}. ${q}`).join('\n');
     parts.push(
-      `ALREADY ASKED (do NOT repeat or rephrase these; same question, same sentence or same correct answer is forbidden):\n${list}`,
+      `ALREADY ASKED (do NOT repeat or rephrase these; same question, same sentence or same correct answer is forbidden):\n${list}`
     );
   }
   return { parts: [{ text: parts.join('\n\n') }] };

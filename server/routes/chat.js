@@ -30,7 +30,7 @@ router.post('/', async (req, res) => {
   } catch (error) {
     if (error instanceof GeminiError) {
       console.error('Gemini error:', error.message);
-      return res.status(502).json({ error: 'AI request failed', detail: error.message });
+      return res.status(502).json({ error: 'AI request failed' });
     }
     console.error(error);
     res.status(500).json({ error: 'Server error' });

@@ -61,10 +61,7 @@ function parseTurn(value, index) {
   const text = clean(value.text, 160);
   const translation = clean(value.translation, 200);
 
-  const isValid =
-    speaker === index % 2 &&
-    text.length > 0 &&
-    translation.length > 0;
+  const isValid = speaker === index % 2 && text.length > 0 && translation.length > 0;
 
   return isValid ? { speaker, text, translation } : null;
 }
@@ -83,9 +80,13 @@ function parseQuestion(value) {
   const correctIndex = value.correctIndex;
 
   const isValid =
-    question.length > 0 && question.endsWith('?') &&
-    options.length === 4 && options.every(Boolean) &&
-    Number.isInteger(correctIndex) && correctIndex >= 0 && correctIndex < 4 &&
+    question.length > 0 &&
+    question.endsWith('?') &&
+    options.length === 4 &&
+    options.every(Boolean) &&
+    Number.isInteger(correctIndex) &&
+    correctIndex >= 0 &&
+    correctIndex < 4 &&
     explanation.length > 0 &&
     isAccentQuestionValid(question, options, correctIndex) &&
     isQuestionWordingValid(question);
@@ -112,9 +113,12 @@ function parseDialogo(text) {
 
   const isValid =
     title.length > 0 &&
-    speakers.length === 2 && speakers.every(Boolean) &&
-    turns.length === 6 && turns.every(Boolean) &&
-    questions.length === 2 && questions.every(Boolean);
+    speakers.length === 2 &&
+    speakers.every(Boolean) &&
+    turns.length === 6 &&
+    turns.every(Boolean) &&
+    questions.length === 2 &&
+    questions.every(Boolean);
 
   if (!isValid) {
     throw new Error('AI returned an invalid dialogo shape');
@@ -149,13 +153,23 @@ REGRAS OBRIGATÓRIAS:
   ];
 
   if (used.length) {
-    parts.push(`TÍTULOS JÁ USADOS (NÃO REPITA):\n${used.map((item, i) => `${i + 1}. ${item}`).join('\n')}`);
+    parts.push(
+      `TÍTULOS JÁ USADOS (NÃO REPITA):\n${used.map((item, i) => `${i + 1}. ${item}`).join('\n')}`
+    );
   }
 
   return { parts: [{ text: parts.join('\n\n') }] };
 }
 
-export async function generateDialogo({ subject = 'english', level = 'B1', used = [], profile, apiKey, signal, env = process.env }) {
+export async function generateDialogo({
+  subject = 'english',
+  level = 'B1',
+  used = [],
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   try {
     return await generateContent({
       apiKey,
@@ -163,9 +177,14 @@ export async function generateDialogo({ subject = 'english', level = 'B1', used 
       env,
       systemInstruction: appendStudentContext(
         buildSystemInstruction({ subject, level, used: used.slice(-12) }),
-        profile,
+        profile
       ),
-      contents: [{ role: 'user', parts: [{ text: 'Gere AGORA um novo diálogo entre duas pessoas com duas perguntas.' }] }],
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: 'Gere AGORA um novo diálogo entre duas pessoas com duas perguntas.' }],
+        },
+      ],
       generationConfig: {
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         temperature: 1,

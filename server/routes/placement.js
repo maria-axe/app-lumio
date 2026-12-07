@@ -1,10 +1,6 @@
 import { Router } from 'express';
 import { SUBJECTS } from '../prompts.js';
-import {
-  generatePlacement,
-  gradePlacement,
-  PlacementError,
-} from '../services/placement.js';
+import { generatePlacement, gradePlacement, PlacementError } from '../services/placement.js';
 import { hasAiKey, missingAiKeyError } from '../services/ai-keys.js';
 
 const router = Router();
@@ -34,7 +30,7 @@ router.post('/start', async (req, res) => {
       return res.status(error.status).json({ error: error.message });
     }
     console.error(error);
-    res.status(502).json({ error: 'AI request failed', detail: error.message });
+    res.status(502).json({ error: 'AI request failed' });
   }
 });
 

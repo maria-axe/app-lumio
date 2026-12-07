@@ -23,7 +23,10 @@ function Tree({ className }) {
     <ArtSvg className={className}>
       <path d="M32 38v18" stroke="#8A5A2B" strokeWidth="5" />
       <path d="M23 56h18" stroke="#8A5A2B" strokeWidth="4" />
-      <path d="M32 8c10 0 17 7 17 16 0 7-4 12-9 15H24c-5-3-9-8-9-15C15 15 22 8 32 8Z" fill="#58CC02" />
+      <path
+        d="M32 8c10 0 17 7 17 16 0 7-4 12-9 15H24c-5-3-9-8-9-15C15 15 22 8 32 8Z"
+        fill="#58CC02"
+      />
       <path d="m22 39 10-15 10 15Z" fill="#4BA800" />
       <circle cx="25" cy="20" r="3" fill="#A8F06A" stroke="none" />
     </ArtSvg>
@@ -99,7 +102,10 @@ function Hand({ className }) {
     <ArtSvg className={className}>
       <path d="M20 26V12a4 4 0 0 1 8 0v13" fill="#FFD0A6" />
       <path d="M28 25v-5a4 4 0 0 1 8 0v7" fill="#FFD0A6" />
-      <path d="M36 27v-3a4 4 0 0 1 8 0v14a14 14 0 0 1-14 14h-3a14 14 0 0 1-12-7l-6-10a4 4 0 0 1 6-4l6 8" fill="#FFD0A6" />
+      <path
+        d="M36 27v-3a4 4 0 0 1 8 0v14a14 14 0 0 1-14 14h-3a14 14 0 0 1-12-7l-6-10a4 4 0 0 1 6-4l6 8"
+        fill="#FFD0A6"
+      />
       <path d="M20 18v8M28 16v9M36 21v6" stroke="#E8A878" strokeWidth="1.8" />
     </ArtSvg>
   );
@@ -133,7 +139,10 @@ function Window({ className }) {
 function Bread({ className }) {
   return (
     <ArtSvg className={className}>
-      <path d="M9 25c0-8 9-14 23-14s23 6 23 14v15a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8V25Z" fill="#F2B84B" />
+      <path
+        d="M9 25c0-8 9-14 23-14s23 6 23 14v15a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8V25Z"
+        fill="#F2B84B"
+      />
       <path d="M18 17 22 26M29 15l4 10M40 17l4 9" stroke="#C9862A" strokeWidth="3" />
       <path d="M13 35c8 5 30 5 38 0" stroke="#FFD98A" strokeWidth="3" />
     </ArtSvg>
@@ -157,7 +166,11 @@ function Sun({ className }) {
   return (
     <ArtSvg className={className}>
       <circle cx="32" cy="32" r="13" fill="#FFC800" />
-      <path d="M32 6v7M32 51v7M6 32h7M51 32h7M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5" stroke="#FFB900" strokeWidth="4" />
+      <path
+        d="M32 6v7M32 51v7M6 32h7M51 32h7M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5"
+        stroke="#FFB900"
+        strokeWidth="4"
+      />
       <circle cx="27" cy="27" r="3" fill="#FFE98A" stroke="none" />
     </ArtSvg>
   );
@@ -200,7 +213,11 @@ function Weather({ className }) {
   return (
     <ArtSvg className={className}>
       <circle cx="20" cy="19" r="9" fill="#FFC800" />
-      <path d="M20 5v4M20 29v4M6 19h4M30 19h4M10 9l3 3M30 29l3 3" stroke="#FFB900" strokeWidth="3" />
+      <path
+        d="M20 5v4M20 29v4M6 19h4M30 19h4M10 9l3 3M30 29l3 3"
+        stroke="#FFB900"
+        strokeWidth="3"
+      />
       <path d="M22 51h25a9 9 0 0 0-3-18 13 13 0 0 0-24 5 7 7 0 0 0 2 13Z" fill="#DDEEF6" />
     </ArtSvg>
   );
@@ -240,7 +257,10 @@ function Fish({ className }) {
 function Apple({ className }) {
   return (
     <ArtSvg className={className}>
-      <path d="M32 20c-8-7-23-2-23 13 0 13 11 23 18 23 3 0 4-2 5-2s2 2 5 2c7 0 18-10 18-23 0-15-15-20-23-13Z" fill="#FF4B4B" />
+      <path
+        d="M32 20c-8-7-23-2-23 13 0 13 11 23 18 23 3 0 4-2 5-2s2 2 5 2c7 0 18-10 18-23 0-15-15-20-23-13Z"
+        fill="#FF4B4B"
+      />
       <path d="M32 20c0-7 3-12 8-15" stroke="#8A5A2B" strokeWidth="4" />
       <path d="M40 9c7-3 12 0 13 5-6 3-11 2-13-5Z" fill="#58CC02" />
       <circle cx="22" cy="28" r="4" fill="#FF9B9B" stroke="none" />
@@ -344,7 +364,10 @@ function Letter({ className }) {
 function Peace({ className }) {
   return (
     <ArtSvg className={className}>
-      <path d="M32 54C17 44 8 36 8 25a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 11-9 19-24 29Z" fill="#FF4B4B" />
+      <path
+        d="M32 54C17 44 8 36 8 25a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 11-9 19-24 29Z"
+        fill="#FF4B4B"
+      />
       <path d="M32 50c-11-8-18-15-18-24" stroke="#FF9B9B" strokeWidth="4" />
     </ArtSvg>
   );
@@ -354,7 +377,10 @@ function Patience({ className }) {
   return (
     <ArtSvg className={className}>
       <path d="M17 8h30M17 56h30" stroke="#8A5A2B" strokeWidth="5" />
-      <path d="M21 9c0 10 11 12 11 23S21 45 21 55M43 9c0 10-11 12-11 23s11 12 11 23" fill="#DDEEF6" />
+      <path
+        d="M21 9c0 10 11 12 11 23S21 45 21 55M43 9c0 10-11 12-11 23s11 12 11 23"
+        fill="#DDEEF6"
+      />
       <path d="m26 45 6 6 6-6" fill="#FFC800" />
     </ArtSvg>
   );
@@ -374,7 +400,10 @@ function Precise({ className }) {
 function Fragile({ className }) {
   return (
     <ArtSvg className={className}>
-      <path d="M24 10h16l-3 8c8 5 11 12 9 20-2 9-8 14-14 14s-12-5-14-14c-2-8 1-15 9-20l-3-8Z" fill="#CE82FF" />
+      <path
+        d="M24 10h16l-3 8c8 5 11 12 9 20-2 9-8 14-14 14s-12-5-14-14c-2-8 1-15 9-20l-3-8Z"
+        fill="#CE82FF"
+      />
       <path d="M23 34c6 4 12 4 18 0" stroke="#FFFFFF" strokeWidth="3" />
       <path d="M24 10h16" stroke="#8A5A2B" strokeWidth="4" />
     </ArtSvg>
@@ -384,7 +413,10 @@ function Fragile({ className }) {
 function Eloquent({ className }) {
   return (
     <ArtSvg className={className}>
-      <path d="M10 14h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H29l-12 10V48h-7a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z" fill="#1CB0F6" />
+      <path
+        d="M10 14h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H29l-12 10V48h-7a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z"
+        fill="#1CB0F6"
+      />
       <path d="M18 26h28M18 35h20" stroke="#FFFFFF" strokeWidth="4" />
     </ArtSvg>
   );
@@ -404,7 +436,11 @@ function Ball({ className }) {
   return (
     <ArtSvg className={className}>
       <circle cx="32" cy="32" r="21" fill="#FF4B4B" />
-      <path d="M32 11c-9 7-9 35 0 42M11 32h42M17 17c9 8 21 8 30 0M17 47c9-8 21-8 30 0" stroke="#FFFFFF" strokeWidth="3" />
+      <path
+        d="M32 11c-9 7-9 35 0 42M11 32h42M17 17c9 8 21 8 30 0M17 47c9-8 21-8 30 0"
+        stroke="#FFFFFF"
+        strokeWidth="3"
+      />
     </ArtSvg>
   );
 }

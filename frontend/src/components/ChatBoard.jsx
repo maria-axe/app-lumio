@@ -36,16 +36,19 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
     if (element) element.scrollTop = element.scrollHeight;
   }, []);
 
-  const resetChat = useCallback((nextSubject = subject) => {
-    controllerRef.current?.abort();
-    controllerRef.current = null;
-    setMessages([]);
-    setError('');
-    setConfirmingClear(false);
-    setLoading(false);
-    storage.saveHistory(nextSubject, []);
-    scrollToBottom();
-  }, [scrollToBottom, subject]);
+  const resetChat = useCallback(
+    (nextSubject = subject) => {
+      controllerRef.current?.abort();
+      controllerRef.current = null;
+      setMessages([]);
+      setError('');
+      setConfirmingClear(false);
+      setLoading(false);
+      storage.saveHistory(nextSubject, []);
+      scrollToBottom();
+    },
+    [scrollToBottom, subject]
+  );
   resetChatRef.current = resetChat;
 
   useEffect(() => {
@@ -76,9 +79,12 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
     scrollToBottom();
   }, [messages, loading, error, scrollToBottom]);
 
-  useEffect(() => () => {
-    if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (clearTimerRef.current) clearTimeout(clearTimerRef.current);
+    },
+    []
+  );
 
   useEffect(() => {
     if (clearSignal > 0) resetChatRef.current?.();
@@ -147,14 +153,27 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
-      <div ref={scrollRef} className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 space-y-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 space-y-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors"
+      >
         <div className="mx-auto w-full max-w-3xl space-y-4">
           {messages.length === 0 && !loading && (
             <div className="min-h-[42vh] flex flex-col items-center justify-center text-center gap-3 px-6">
-              <img src={onboarding.mascot} alt="" width="56" height="56" className="w-14 h-14 mascot mascot-loading" />
+              <img
+                src={onboarding.mascot}
+                alt=""
+                width="56"
+                height="56"
+                className="w-14 h-14 mascot mascot-loading"
+              />
               <p className="font-extrabold text-base">Vamos praticar {subjectMeta.label}!</p>
               <p className="text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 max-w-xs">
-                Diga <span className="font-extrabold text-duo-green">&quot;{subjectMeta.greeting}&quot;</span> para começar.
+                Diga{' '}
+                <span className="font-extrabold text-duo-green">
+                  &quot;{subjectMeta.greeting}&quot;
+                </span>{' '}
+                para começar.
               </p>
             </div>
           )}
@@ -165,8 +184,17 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               className={`flex items-end gap-2 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {message.role !== 'user' && (
-                <div className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0" aria-hidden="true">
-                  <img src={onboarding.mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
+                <div
+                  className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={onboarding.mascot}
+                    alt=""
+                    width="36"
+                    height="36"
+                    className="w-7 h-7 mascot"
+                  />
                 </div>
               )}
               <div
@@ -183,37 +211,71 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
 
           {loading && (
             <div className="flex items-end gap-2 justify-start">
-              <div className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0" aria-hidden="true">
-                <img src={onboarding.mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
+              <div
+                className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
+                aria-hidden="true"
+              >
+                <img
+                  src={onboarding.mascot}
+                  alt=""
+                  width="36"
+                  height="36"
+                  className="w-7 h-7 mascot"
+                />
               </div>
               <div className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3">
                 <span className="flex gap-1" role="status" aria-label="Digitando">
-                  <span className="w-2 h-2 bg-duo-blue rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-2 h-2 bg-duo-blue rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-2 h-2 bg-duo-blue rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <span
+                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
+                    style={{ animationDelay: '0ms' }}
+                  />
+                  <span
+                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
+                    style={{ animationDelay: '150ms' }}
+                  />
+                  <span
+                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
+                    style={{ animationDelay: '300ms' }}
+                  />
                 </span>
               </div>
             </div>
           )}
 
           {error && (
-            <div className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold" role="alert">
+            <div
+              className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold"
+              role="alert"
+            >
               {error}
             </div>
           )}
         </div>
       </div>
 
-      <form onSubmit={send} className="px-4 sm:px-5 py-3 border-t-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark transition-colors">
+      <form
+        onSubmit={send}
+        className="px-4 sm:px-5 py-3 border-t-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark transition-colors"
+      >
         <div className="mx-auto w-full max-w-3xl">
           {confirmingClear && (
             <div className="mb-2 flex items-center gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-3 py-2">
               <WarningIcon className="w-4 h-4 text-duo-red shrink-0" />
-              <span className="text-xs font-extrabold text-duo-red flex-1">Apagar toda a conversa?</span>
-              <button type="button" onClick={clear} className="btn-action text-xs font-extrabold uppercase tracking-wide text-white bg-duo-red rounded-xl px-3 py-1.5 border-b-2 border-red-700 hover:brightness-105 active:border-b-0 active:translate-y-0.5 transition">
+              <span className="text-xs font-extrabold text-duo-red flex-1">
+                Apagar toda a conversa?
+              </span>
+              <button
+                type="button"
+                onClick={clear}
+                className="btn-action text-xs font-extrabold uppercase tracking-wide text-white bg-duo-red rounded-xl px-3 py-1.5 border-b-2 border-red-700 hover:brightness-105 active:border-b-0 active:translate-y-0.5 transition"
+              >
                 Limpar
               </button>
-              <button type="button" onClick={cancelClear} className="text-xs font-extrabold uppercase tracking-wide text-duo-text/60 dark:text-duo-text-dark/60 rounded-xl px-3 py-1.5 border-2 border-duo-border dark:border-duo-border-dark hover:border-duo-text/30 transition">
+              <button
+                type="button"
+                onClick={cancelClear}
+                className="text-xs font-extrabold uppercase tracking-wide text-duo-text/60 dark:text-duo-text-dark/60 rounded-xl px-3 py-1.5 border-2 border-duo-border dark:border-duo-border-dark hover:border-duo-text/30 transition"
+              >
                 Cancelar
               </button>
             </div>

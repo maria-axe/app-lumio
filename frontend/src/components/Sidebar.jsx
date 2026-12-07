@@ -60,7 +60,10 @@ export default function Sidebar() {
             </button>
           </div>
 
-          <nav className="flex-1 flex flex-col gap-1.5 px-3 py-4 overflow-y-auto scroll-area" aria-label="Quadros">
+          <nav
+            className="flex-1 flex flex-col gap-1.5 px-3 py-4 overflow-y-auto scroll-area"
+            aria-label="Quadros"
+          >
             <p className="px-3 pb-2 text-xs font-extrabold uppercase tracking-widest text-duo-text/40 dark:text-duo-text-dark/40">
               Quadros
             </p>
@@ -88,12 +91,12 @@ export default function Sidebar() {
                     <BoardIcon kind={board.kind} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-extrabold truncate">{boardLabel(board.kind)}</span>
+                    <span className="block text-sm font-extrabold truncate">
+                      {boardLabel(board.kind)}
+                    </span>
                     <span
                       className={`block text-xs font-bold uppercase tracking-wide truncate ${
-                        active
-                          ? 'text-white/60'
-                          : 'text-duo-text/40 dark:text-duo-text-dark/40'
+                        active ? 'text-white/60' : 'text-duo-text/40 dark:text-duo-text-dark/40'
                       }`}
                     >
                       Quadro

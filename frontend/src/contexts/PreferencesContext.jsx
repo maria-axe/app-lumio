@@ -1,18 +1,13 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { storage } from '../lib/storage.js';
 
 const PreferencesContext = createContext(null);
 
 export function PreferencesProvider({ children }) {
   const [theme, setTheme] = useState(
-    () => storage.loadTheme() || (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+    () =>
+      storage.loadTheme() ||
+      (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
   );
   const [sound, setSound] = useState(() => storage.loadSound());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

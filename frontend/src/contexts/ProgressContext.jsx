@@ -209,15 +209,7 @@ export function ProgressProvider({ children }) {
       addXp,
       registerPractice,
     }),
-    [
-      subjects,
-      state,
-      totals,
-      subjectGoalReached,
-      sync,
-      addXp,
-      registerPractice,
-    ]
+    [subjects, state, totals, subjectGoalReached, sync, addXp, registerPractice]
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

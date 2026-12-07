@@ -22,55 +22,25 @@ export async function sendChat({ messages, level, subject = 'english', profile, 
 }
 
 export async function sendQuiz({ level, subject = 'english', asked = [], profile, signal }) {
-  return post(
-    '/api/quiz',
-    { level, subject, asked, profile },
-    'Erro ao gerar desafio',
-    signal
-  );
+  return post('/api/quiz', { level, subject, asked, profile }, 'Erro ao gerar desafio', signal);
 }
 
 export async function sendMaterias({ subject, asked = [], profile, signal }) {
-  return post(
-    '/api/materias',
-    { subject, asked, profile },
-    'Erro ao gerar exercício',
-    signal
-  );
+  return post('/api/materias', { subject, asked, profile }, 'Erro ao gerar exercício', signal);
 }
 
 export async function sendCuriosidade({ asked = [], profile, signal }) {
-  return post(
-    '/api/curiosidades',
-    { asked, profile },
-    'Erro ao gerar curiosidade',
-    signal
-  );
+  return post('/api/curiosidades', { asked, profile }, 'Erro ao gerar curiosidade', signal);
 }
 
 export async function sendDialogo({ subject, level, used = [], profile, signal }) {
-  return post(
-    '/api/dialogos',
-    { subject, level, used, profile },
-    'Erro ao gerar diálogo',
-    signal
-  );
+  return post('/api/dialogos', { subject, level, used, profile }, 'Erro ao gerar diálogo', signal);
 }
 
 export async function startPlacement({ subject, profile, signal }) {
-  return post(
-    '/api/placement/start',
-    { subject, profile },
-    'Erro ao gerar teste de nível',
-    signal
-  );
+  return post('/api/placement/start', { subject, profile }, 'Erro ao gerar teste de nível', signal);
 }
 
 export async function finishPlacement({ token, answers, signal }) {
-  return post(
-    '/api/placement/finish',
-    { token, answers },
-    'Erro ao calcular nível',
-    signal
-  );
+  return post('/api/placement/finish', { token, answers }, 'Erro ao calcular nível', signal);
 }

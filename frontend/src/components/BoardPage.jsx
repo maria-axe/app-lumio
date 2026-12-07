@@ -1,16 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { boardClass, boardLabel } from '../lib/constants.js';
-import ChatBoard from './ChatBoard.jsx';
 import ClearBoardButton from './ClearBoardButton.jsx';
-import CuriosidadesBoard from './CuriosidadesBoard.jsx';
-import DialogosBoard from './DialogosBoard.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { BoltIcon, BoardIcon, FlameIcon } from './Icons.jsx';
-import MateriasBoard from './MateriasBoard.jsx';
-import MemoriaBoard from './MemoriaBoard.jsx';
-import QuizBoard from './QuizBoard.jsx';
+
+// Cada quadro vira um chunk próprio, carregado só quando aberto.
+const ChatBoard = lazy(() => import('./ChatBoard.jsx'));
+const QuizBoard = lazy(() => import('./QuizBoard.jsx'));
+const MateriasBoard = lazy(() => import('./MateriasBoard.jsx'));
+const CuriosidadesBoard = lazy(() => import('./CuriosidadesBoard.jsx'));
+const DialogosBoard = lazy(() => import('./DialogosBoard.jsx'));
+const MemoriaBoard = lazy(() => import('./MemoriaBoard.jsx'));
+
+function BoardLoading() {
+  return (
+    <div className="flex flex-1 items-center justify-center p-6 text-sm font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+      Carregando quadro…
+    </div>
+  );
+}
 
 function renderBoard(board, clearSignal) {
   switch (board.kind) {
@@ -70,7 +80,9 @@ export default function BoardPage() {
               <BoardIcon kind={board.kind} />
             </span>
             <div className="min-w-0">
-              <h2 className="font-extrabold text-base leading-tight truncate board-accent">{boardLabel(board.kind)}</h2>
+              <h1 className="font-extrabold text-base leading-tight truncate board-accent">
+                {boardLabel(board.kind)}
+              </h1>
               <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 truncate">
                 {subtitle}
               </p>
@@ -80,11 +92,17 @@ export default function BoardPage() {
           <div className="flex items-center gap-2 shrink-0">
             {board.kind !== 'materias' && (
               <>
-                <span className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60" title="Ofensiva">
+                <span
+                  className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60"
+                  title="Ofensiva"
+                >
                   <FlameIcon className="w-3.5 h-3.5 text-duo-blue" />
                   {state.streak}
                 </span>
-                <span className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60" title="XP do quadro">
+                <span
+                  className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60"
+                  title="XP do quadro"
+                >
                   <BoltIcon className="w-3.5 h-3.5 text-duo-blue" />
                   {state.xp}
                 </span>
@@ -98,7 +116,16 @@ export default function BoardPage() {
               aria-label="Voltar aos quadros"
               className="btn-3d flex items-center gap-1.5 rounded-xl bg-white dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark px-2.5 py-1.5 text-xs font-extrabold text-duo-text/70 dark:text-duo-text-dark/70 hover:border-duo-blue hover:text-duo-blue transition-colors"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
               <span className="hidden sm:inline">Voltar aos quadros</span>
@@ -107,9 +134,9 @@ export default function BoardPage() {
         </div>
 
         <ErrorBoundary key={board.id} onReset={() => setClearSignal((value) => value + 1)}>
-          <div className="flex flex-col min-h-0 flex-1">
-            {renderBoard(board, clearSignal)}
-          </div>
+          <Suspense fallback={<BoardLoading />}>
+            <div className="flex flex-col min-h-0 flex-1">{renderBoard(board, clearSignal)}</div>
+          </Suspense>
         </ErrorBoundary>
       </div>
     </section>

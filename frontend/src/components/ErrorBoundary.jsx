@@ -23,8 +23,14 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div role="alert" className="flex flex-col items-center justify-center gap-3 h-full p-6 text-center">
-          <div className="w-12 h-12 rounded-2xl border-2 border-duo-red bg-duo-red/10 flex items-center justify-center text-duo-red text-xl font-extrabold" aria-hidden="true">
+        <div
+          role="alert"
+          className="flex flex-col items-center justify-center gap-3 h-full p-6 text-center"
+        >
+          <div
+            className="w-12 h-12 rounded-2xl border-2 border-duo-red bg-duo-red/10 flex items-center justify-center text-duo-red text-xl font-extrabold"
+            aria-hidden="true"
+          >
             !
           </div>
           <h3 className="font-extrabold text-base">Não foi possível abrir este quadro</h3>

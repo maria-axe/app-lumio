@@ -15,7 +15,10 @@ export function useUi() {
       ...levels,
 
       get continueBoard() {
-        return navigation.boards.find((board) => board.id === navigation.lastBoardId) || navigation.boards[0];
+        return (
+          navigation.boards.find((board) => board.id === navigation.lastBoardId) ||
+          navigation.boards[0]
+        );
       },
     }),
     [preferences, navigation, levels]

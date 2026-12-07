@@ -65,10 +65,7 @@ export function useFocusTrap(active, onEscape) {
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      if (
-        previouslyFocused instanceof HTMLElement &&
-        document.contains(previouslyFocused)
-      ) {
+      if (previouslyFocused instanceof HTMLElement && document.contains(previouslyFocused)) {
         previouslyFocused.focus();
       }
     };

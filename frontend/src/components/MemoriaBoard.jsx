@@ -5,11 +5,7 @@ import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useLevels } from '../contexts/LevelsContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { usePreferences } from '../contexts/PreferencesContext.jsx';
-import {
-  buildMemoryRound,
-  MEMORY_PAIR_COUNTS,
-  memoryBestKey,
-} from '../lib/memory-decks.js';
+import { buildMemoryRound, MEMORY_PAIR_COUNTS, memoryBestKey } from '../lib/memory-decks.js';
 import { playCorrect, playWin, playWrong, speak, stopSpeaking } from '../lib/sound.js';
 import { storage } from '../lib/storage.js';
 import { Announce, Confetti, primaryButton, RoundProgress } from './BoardUi.jsx';
@@ -45,15 +41,21 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
       </p>
       <div className="grid grid-cols-3 gap-2 w-full max-w-sm">
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">Tempo</p>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+            Tempo
+          </p>
           <p className="font-extrabold text-duo-blue">{formatTime(seconds)}</p>
         </div>
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">Tentativas</p>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+            Tentativas
+          </p>
           <p className="font-extrabold text-duo-green">{attempts}</p>
         </div>
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">XP</p>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+            XP
+          </p>
           <p className="font-extrabold text-duo-blue">+{roundXp}</p>
         </div>
       </div>
@@ -62,7 +64,12 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
           Melhor: {best.attempts} tentativas · {formatTime(best.seconds)}
         </p>
       )}
-      <button type="button" onClick={onRestart} data-action="restart" className={`${primaryButton} max-w-xs`}>
+      <button
+        type="button"
+        onClick={onRestart}
+        data-action="restart"
+        className={`${primaryButton} max-w-xs`}
+      >
         Jogar de novo
       </button>
     </div>
@@ -274,7 +281,16 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                 </option>
               ))}
             </select>
-            <svg className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="m6 9 6 6 6-6" />
             </svg>
           </div>
@@ -296,18 +312,44 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
               </button>
             ))}
           </div>
-          <button type="button" onClick={ui.closeBoard} title="Voltar aos quadros" aria-label="Voltar aos quadros" className="btn-3d icon-btn w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            onClick={ui.closeBoard}
+            title="Voltar aos quadros"
+            aria-label="Voltar aos quadros"
+            className="btn-3d icon-btn w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
           </button>
         </div>
       </header>
 
-      <RoundProgress subject={subject} current={matchedPairs.length} answered={matchedPairs.length} total={totalPairs} label={subjectMeta.label} compact />
+      <RoundProgress
+        subject={subject}
+        current={matchedPairs.length}
+        answered={matchedPairs.length}
+        total={totalPairs}
+        label={subjectMeta.label}
+        compact
+      />
 
-      <main className={`flex-1 min-h-0 scroll-area px-2 sm:px-5 py-2 sm:py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors ${finished ? 'overflow-y-auto' : 'overflow-hidden sm:overflow-y-auto'}`}>
-        <div className={`mx-auto w-full max-w-3xl ${finished ? '' : 'flex h-full min-h-0 flex-col'}`}>
+      <main
+        className={`flex-1 min-h-0 scroll-area px-2 sm:px-5 py-2 sm:py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors ${finished ? 'overflow-y-auto' : 'overflow-hidden sm:overflow-y-auto'}`}
+      >
+        <div
+          className={`mx-auto w-full max-w-3xl ${finished ? '' : 'flex h-full min-h-0 flex-col'}`}
+        >
           {finished ? (
             <MemoryResult
               attempts={attempts}
@@ -320,11 +362,21 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
           ) : (
             <>
               <div className="mb-2 sm:mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-duo-text/50 dark:text-duo-text-dark/50">
-                <span>{matchedPairs.length} / {totalPairs} pares</span>
-                <span>{attempts} tentativas · {formatTime(seconds)}</span>
-                {best && <span className="hidden sm:inline">Melhor: {best.attempts} tentativas · {formatTime(best.seconds)}</span>}
+                <span>
+                  {matchedPairs.length} / {totalPairs} pares
+                </span>
+                <span>
+                  {attempts} tentativas · {formatTime(seconds)}
+                </span>
+                {best && (
+                  <span className="hidden sm:inline">
+                    Melhor: {best.attempts} tentativas · {formatTime(best.seconds)}
+                  </span>
+                )}
               </div>
-              <div className={`grid grid-cols-4 ${gridRowsClass} sm:grid-rows-none gap-2 sm:gap-4 justify-items-center flex-1 min-h-0`}>
+              <div
+                className={`grid grid-cols-4 ${gridRowsClass} sm:grid-rows-none gap-2 sm:gap-4 justify-items-center flex-1 min-h-0`}
+              >
                 {cards.map((card) => {
                   const matched = matchedRef.current.includes(card.pairId);
                   const revealed = selectedIds.includes(card.id) || matched;
@@ -362,7 +414,8 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                 })}
               </div>
               <p className="hidden sm:block mt-3 text-center text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
-                Toque em duas cartas para encontrar o par. Ao virar uma palavra, o app a pronuncia se o som estiver ativo.
+                Toque em duas cartas para encontrar o par. Ao virar uma palavra, o app a pronuncia
+                se o som estiver ativo.
               </p>
             </>
           )}

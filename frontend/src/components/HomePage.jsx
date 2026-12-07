@@ -22,9 +22,9 @@ export default function HomePage() {
               className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 mascot"
             />
             <div className="min-w-0">
-              <h2 className="font-extrabold text-base sm:text-xl leading-snug break-words">
+              <h1 className="font-extrabold text-base sm:text-xl leading-snug break-words">
                 Pronto para continuar, {onboarding.profile.name || 'estudante'}?
-              </h2>
+              </h1>
               <p className="text-xs sm:text-sm font-semibold text-duo-text/60 dark:text-duo-text-dark/60 leading-snug">
                 Um quadro por vez. Suas perguntas acompanham seu perfil.
               </p>
@@ -70,9 +70,9 @@ export default function HomePage() {
                   <BoardIcon kind={board.kind} className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-extrabold text-sm sm:text-base leading-tight truncate board-accent">
+                  <h2 className="font-extrabold text-sm sm:text-base leading-tight truncate board-accent">
                     {boardLabel(board.kind)}
-                  </h3>
+                  </h2>
                   <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50 leading-snug">
                     {boardDescription(board.kind)}
                   </p>

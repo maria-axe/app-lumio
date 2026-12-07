@@ -8,10 +8,7 @@ import {
   useState,
 } from 'react';
 import { finishPlacement, startPlacement } from '../lib/api.js';
-import {
-  isPlacementDone,
-  placementMaxLevel,
-} from '../lib/placement.js';
+import { isPlacementDone, placementMaxLevel } from '../lib/placement.js';
 import { storage } from '../lib/storage.js';
 import { useLevels } from './LevelsContext.jsx';
 import { useNavigation } from './NavigationContext.jsx';

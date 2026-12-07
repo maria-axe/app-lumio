@@ -86,8 +86,7 @@ function toResponseFormat(responseSchema) {
 }
 
 function configuredModels(env) {
-  const configured = env.GROQ_MODELS
-    ?.split(',')
+  const configured = env.GROQ_MODELS?.split(',')
     .map((model) => model.trim())
     .filter(Boolean);
   return configured?.length ? configured : GROQ_MODELS;
@@ -134,7 +133,15 @@ async function callGroq({ model, apiKey, systemInstruction, contents, generation
  * Chama o Groq com fallback entre modelos.
  * Lança um Error com `.status` quando todos falham.
  */
-export async function generateWithGroq({ apiKey, systemInstruction, contents, generationConfig, signal, parse, env = process.env }) {
+export async function generateWithGroq({
+  apiKey,
+  systemInstruction,
+  contents,
+  generationConfig,
+  signal,
+  parse,
+  env = process.env,
+}) {
   if (!apiKey) throw toError('GROQ_API_KEY not set', 500);
 
   const models = configuredModels(env);

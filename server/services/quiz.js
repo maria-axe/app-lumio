@@ -86,7 +86,15 @@ function shuffleOptions({ question, audio, options, correctIndex, translation, e
   };
 }
 
-export async function generateQuiz({ level, subject, asked = [], profile, apiKey, signal, env = process.env }) {
+export async function generateQuiz({
+  level,
+  subject,
+  asked = [],
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   try {
     const subj = SUBJECTS?.[subject] || {};
     const isGeneral = subj.type === 'general';
@@ -111,7 +119,10 @@ export async function generateQuiz({ level, subject, asked = [], profile, apiKey
       apiKey,
       signal,
       env,
-      systemInstruction: appendStudentContext(buildQuizSystemInstruction(level, subject, asked), profile),
+      systemInstruction: appendStudentContext(
+        buildQuizSystemInstruction(level, subject, asked),
+        profile
+      ),
       contents: [
         {
           role: 'user',

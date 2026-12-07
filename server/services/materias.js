@@ -86,45 +86,85 @@ export const MATERIAS = {
     label: 'Língua Portuguesa',
     extra: 'Foque em gramática e interpretação de texto.',
     topics: [
-      'interpretação de texto', 'sujeito e predicado', 'classes gramaticais',
-      'substantivo e adjetivo', 'verbo e tempos verbais', 'concordância verbal',
-      'concordância nominal', 'regência verbal', 'crase', 'pontuação',
-      'ortografia', 'acentuação gráfica', 'coesão e coerência', 'tipos de sujeito',
+      'interpretação de texto',
+      'sujeito e predicado',
+      'classes gramaticais',
+      'substantivo e adjetivo',
+      'verbo e tempos verbais',
+      'concordância verbal',
+      'concordância nominal',
+      'regência verbal',
+      'crase',
+      'pontuação',
+      'ortografia',
+      'acentuação gráfica',
+      'coesão e coerência',
+      'tipos de sujeito',
     ],
   },
   matematica: {
     label: 'Matemática',
-    extra: 'Use números simples e enunciados curtos. A explicação deve mostrar o raciocínio passo a passo. Não peça figuras ou desenhos.',
+    extra:
+      'Use números simples e enunciados curtos. A explicação deve mostrar o raciocínio passo a passo. Não peça figuras ou desenhos.',
     topics: [
-      'operações com números naturais', 'frações', 'porcentagem', 'geometria plana',
-      'área e perímetro', 'equações do primeiro grau', 'proporcionalidade',
-      'gráficos e tabelas', 'medidas de comprimento, massa e tempo', 'resolução de problemas',
+      'operações com números naturais',
+      'frações',
+      'porcentagem',
+      'geometria plana',
+      'área e perímetro',
+      'equações do primeiro grau',
+      'proporcionalidade',
+      'gráficos e tabelas',
+      'medidas de comprimento, massa e tempo',
+      'resolução de problemas',
     ],
   },
   historia: {
     label: 'História',
     extra: 'Priorize fatos, datas e conceitos do currículo do Ensino Fundamental.',
     topics: [
-      'História do Brasil', 'Independência do Brasil', 'Era Vargas', 'Redemocratização',
-      'Brasil Republicano', 'História antiga', 'Idade Média', 'Renascimento',
-      'Revoluções', 'cultura e sociedade',
+      'História do Brasil',
+      'Independência do Brasil',
+      'Era Vargas',
+      'Redemocratização',
+      'Brasil Republicano',
+      'História antiga',
+      'Idade Média',
+      'Renascimento',
+      'Revoluções',
+      'cultura e sociedade',
     ],
   },
   geografia: {
     label: 'Geografia',
     extra: 'Relacione os conceitos com situações do cotidiano do estudante brasileiro.',
     topics: [
-      'regiões do Brasil', 'clima', 'relevo', 'hidrografia', 'vegetação',
-      'população', 'urbanização', 'mapas e coordenadas', 'meio ambiente', 'globalização',
+      'regiões do Brasil',
+      'clima',
+      'relevo',
+      'hidrografia',
+      'vegetação',
+      'população',
+      'urbanização',
+      'mapas e coordenadas',
+      'meio ambiente',
+      'globalização',
     ],
   },
   ciencias: {
     label: 'Ciências',
     extra: 'Use linguagem simples e exemplos do cotidiano.',
     topics: [
-      'sistema solar', 'corpo humano', 'ecossistemas', 'ciclo da água',
-      'matéria e energia', 'estados da matéria', 'cadeias alimentares',
-      'saúde e higiene', 'física do cotidiano', 'química do cotidiano',
+      'sistema solar',
+      'corpo humano',
+      'ecossistemas',
+      'ciclo da água',
+      'matéria e energia',
+      'estados da matéria',
+      'cadeias alimentares',
+      'saúde e higiene',
+      'física do cotidiano',
+      'química do cotidiano',
     ],
   },
 };
@@ -162,15 +202,20 @@ NÍVEL: use o nível escolar informado no CONTEXTO DO ESTUDANTE. Se não houver 
 
   if (asked.length > 0) {
     const list = asked.map((q, i) => `${i + 1}. ${q}`).join('\n');
-    parts.push(
-      `JÁ FORAM FEITAS ESTAS QUESTÕES (NUNCA REPITA, NEM REESCREVA):\n${list}`,
-    );
+    parts.push(`JÁ FORAM FEITAS ESTAS QUESTÕES (NUNCA REPITA, NEM REESCREVA):\n${list}`);
   }
 
   return { parts: [{ text: parts.join('\n\n') }] };
 }
 
-export async function generateMaterias({ subject = 'portugues', asked = [], profile, apiKey, signal, env = process.env }) {
+export async function generateMaterias({
+  subject = 'portugues',
+  asked = [],
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   const materia = resolveMateria(subject);
   try {
     const quiz = await generateContent({
@@ -178,7 +223,16 @@ export async function generateMaterias({ subject = 'portugues', asked = [], prof
       signal,
       env,
       systemInstruction: appendStudentContext(buildSystemInstruction(materia, asked), profile),
-      contents: [{ role: 'user', parts: [{ text: `Gere APENAS 1 exercício de ${MATERIAS[materia].label} agora. Tudo em português do Brasil. Sem áudio, sem listening, sem speaking.` }] }],
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `Gere APENAS 1 exercício de ${MATERIAS[materia].label} agora. Tudo em português do Brasil. Sem áudio, sem listening, sem speaking.`,
+            },
+          ],
+        },
+      ],
       generationConfig: {
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         temperature: 0.9,

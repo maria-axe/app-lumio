@@ -32,14 +32,15 @@ const INTEREST_LABELS = {
 };
 
 function clean(value, max = 80) {
-  return typeof value === 'string'
-    ? value.trim().replace(/\s+/g, ' ').slice(0, max)
-    : '';
+  return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
 }
 
 export function cleanList(input, maxItems = 20, maxChars = 160) {
   if (!Array.isArray(input)) return [];
-  return input.map((item) => clean(item, maxChars)).filter(Boolean).slice(-maxItems);
+  return input
+    .map((item) => clean(item, maxChars))
+    .filter(Boolean)
+    .slice(-maxItems);
 }
 
 function ageLabel(age) {
@@ -50,7 +51,10 @@ export function normalizeStudentProfile(input) {
   const raw = input && typeof input === 'object' ? input : {};
   const age = Number(raw.age);
   const interests = Array.isArray(raw.interests)
-    ? raw.interests.map((id) => INTEREST_LABELS[id]).filter(Boolean).slice(0, 3)
+    ? raw.interests
+        .map((id) => INTEREST_LABELS[id])
+        .filter(Boolean)
+        .slice(0, 3)
     : [];
 
   return {

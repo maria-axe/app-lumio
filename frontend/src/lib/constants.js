@@ -13,9 +13,27 @@ export const LEVELS = [
 export const LEVEL_ORDER = LEVELS.map((level) => level.id);
 
 export const SUBJECTS = {
-  english: { label: 'Inglês', flag: '🇺🇸', greeting: 'Hello!', speechLang: 'en-US', type: 'language' },
-  spanish: { label: 'Espanhol', flag: '🇪🇸', greeting: '¡Hola!', speechLang: 'es-ES', type: 'language' },
-  french: { label: 'Francês', flag: '🇫🇷', greeting: 'Bonjour !', speechLang: 'fr-FR', type: 'language' },
+  english: {
+    label: 'Inglês',
+    flag: '🇺🇸',
+    greeting: 'Hello!',
+    speechLang: 'en-US',
+    type: 'language',
+  },
+  spanish: {
+    label: 'Espanhol',
+    flag: '🇪🇸',
+    greeting: '¡Hola!',
+    speechLang: 'es-ES',
+    type: 'language',
+  },
+  french: {
+    label: 'Francês',
+    flag: '🇫🇷',
+    greeting: 'Bonjour !',
+    speechLang: 'fr-FR',
+    type: 'language',
+  },
 };
 
 export const MATERIAS = {

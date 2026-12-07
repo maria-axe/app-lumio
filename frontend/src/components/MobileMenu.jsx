@@ -53,12 +53,20 @@ export default function MobileMenu() {
       >
         <div className="flex items-center justify-between gap-3 px-4 py-4 border-b-2 border-duo-border dark:border-duo-border-dark">
           <div className="flex items-center gap-3 min-w-0">
-            <img src="/img/app-icon.svg" alt="" width="40" height="40" className="w-10 h-10 rounded-xl shrink-0" />
+            <img
+              src="/img/app-icon.svg"
+              alt=""
+              width="40"
+              height="40"
+              className="w-10 h-10 rounded-xl shrink-0"
+            />
             <div className="min-w-0">
               <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
                 Lumio
               </p>
-              <p className="text-sm font-extrabold truncate">{onboarding.profile.name || 'estudante'}</p>
+              <p className="text-sm font-extrabold truncate">
+                {onboarding.profile.name || 'estudante'}
+              </p>
             </div>
           </div>
           <button

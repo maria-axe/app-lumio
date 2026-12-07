@@ -13,12 +13,17 @@ router.post('/', async (req, res) => {
 
   try {
     const asked = cleanList(req.body?.asked ?? req.body?.seen, 20, 160);
-    const curiosidade = await generateCuriosidade({ asked, profile: req.body?.profile, apiKey, signal: req.signal });
+    const curiosidade = await generateCuriosidade({
+      asked,
+      profile: req.body?.profile,
+      apiKey,
+      signal: req.signal,
+    });
     res.json(curiosidade);
   } catch (error) {
     if (error instanceof CuriosidadesError) {
       console.error('Curiosidades error:', error.message);
-      return res.status(502).json({ error: 'AI request failed', detail: error.message });
+      return res.status(502).json({ error: 'AI request failed' });
     }
     console.error(error);
     res.status(500).json({ error: 'Server error' });

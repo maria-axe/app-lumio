@@ -3,8 +3,15 @@ import { appendStudentContext } from './student-context.js';
 
 const MAX_OUTPUT_TOKENS = 512;
 const CATEGORIES = [
-  'Ciência', 'Espaço', 'Natureza', 'Animais', 'Corpo humano',
-  'História', 'Geografia', 'Cultura', 'Tecnologia',
+  'Ciência',
+  'Espaço',
+  'Natureza',
+  'Animais',
+  'Corpo humano',
+  'História',
+  'Geografia',
+  'Cultura',
+  'Tecnologia',
 ];
 
 const RESPONSE_SCHEMA = {
@@ -37,12 +44,18 @@ function parseCuriosidade(text) {
 
   const { question, options, correctIndex, explanation, category } = data ?? {};
   const isValid =
-    typeof question === 'string' && question.trim().length > 0 &&
-    Array.isArray(options) && options.length === 4 &&
+    typeof question === 'string' &&
+    question.trim().length > 0 &&
+    Array.isArray(options) &&
+    options.length === 4 &&
     options.every((option) => typeof option === 'string' && option.trim().length > 0) &&
-    Number.isInteger(correctIndex) && correctIndex >= 0 && correctIndex < 4 &&
-    typeof explanation === 'string' && explanation.trim().length > 0 &&
-    typeof category === 'string' && CATEGORIES.includes(category);
+    Number.isInteger(correctIndex) &&
+    correctIndex >= 0 &&
+    correctIndex < 4 &&
+    typeof explanation === 'string' &&
+    explanation.trim().length > 0 &&
+    typeof category === 'string' &&
+    CATEGORIES.includes(category);
 
   if (!isValid) {
     throw new Error('AI returned an invalid curiosidade question shape');
@@ -51,7 +64,13 @@ function parseCuriosidade(text) {
   return { question, options, correctIndex, explanation, category };
 }
 
-export function shuffleCuriosidadeOptions({ question, options, correctIndex, explanation, category }) {
+export function shuffleCuriosidadeOptions({
+  question,
+  options,
+  correctIndex,
+  explanation,
+  category,
+}) {
   const indices = options.map((_, index) => index);
   for (let i = indices.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -85,20 +104,35 @@ REGRAS OBRIGATÓRIAS:
   ];
 
   if (asked.length > 0) {
-    parts.push(`PERGUNTAS JÁ FEITAS (NÃO REPITA NEM REESCREVA):\n${asked.map((item, i) => `${i + 1}. ${item}`).join('\n')}`);
+    parts.push(
+      `PERGUNTAS JÁ FEITAS (NÃO REPITA NEM REESCREVA):\n${asked.map((item, i) => `${i + 1}. ${item}`).join('\n')}`
+    );
   }
 
   return { parts: [{ text: parts.join('\n\n') }] };
 }
 
-export async function generateCuriosidade({ asked = [], profile, apiKey, signal, env = process.env }) {
+export async function generateCuriosidade({
+  asked = [],
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   try {
     const curiosidade = await generateContent({
       apiKey,
       signal,
       env,
       systemInstruction: appendStudentContext(buildSystemInstruction(asked.slice(-20)), profile),
-      contents: [{ role: 'user', parts: [{ text: 'Gere AGORA uma nova pergunta de curiosidade, diferente das anteriores.' }] }],
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: 'Gere AGORA uma nova pergunta de curiosidade, diferente das anteriores.' },
+          ],
+        },
+      ],
       generationConfig: {
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         temperature: 1,

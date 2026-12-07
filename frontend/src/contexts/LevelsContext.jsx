@@ -1,18 +1,6 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { storage } from '../lib/storage.js';
-import {
-  DEFAULT_LEVEL,
-  LEVELS,
-  LEVEL_ORDER,
-  SUBJECTS,
-  maxLevelForAge,
-} from '../lib/constants.js';
+import { DEFAULT_LEVEL, LEVELS, LEVEL_ORDER, SUBJECTS, maxLevelForAge } from '../lib/constants.js';
 import { useOnboarding } from './OnboardingContext.jsx';
 
 const LevelsContext = createContext(null);

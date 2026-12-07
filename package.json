@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.3"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "npm run frontend:dev",
@@ -10,6 +14,10 @@
     "build": "npm run frontend:build",
     "preview": "npm run frontend:preview",
     "test": "npm --prefix frontend test",
+    "check": "find server worker -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "frontend:dev": "npm --prefix frontend run dev",
     "frontend:build": "npm run install:frontend && npm --prefix frontend run build",
     "frontend:preview": "npm --prefix frontend run preview",
@@ -19,9 +27,17 @@
   },
   "dependencies": {
     "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "wrangler": "^4.168.0"
   }
 }

@@ -9,12 +9,17 @@ import {
 } from '../lib/installPrompt.js';
 
 export default function InstallPrompt({ enabled = true }) {
-  const state = useSyncExternalStore(subscribeInstallPrompt, getInstallPromptSnapshot, getInstallPromptSnapshot);
-  const visible = enabled
-    && state.canInstall
-    && !state.installed
-    && !isStandalone()
-    && !wasInstallDismissedRecently();
+  const state = useSyncExternalStore(
+    subscribeInstallPrompt,
+    getInstallPromptSnapshot,
+    getInstallPromptSnapshot
+  );
+  const visible =
+    enabled &&
+    state.canInstall &&
+    !state.installed &&
+    !isStandalone() &&
+    !wasInstallDismissedRecently();
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -55,7 +60,10 @@ export default function InstallPrompt({ enabled = true }) {
             className="h-9 w-9 shrink-0 rounded-xl border border-duo-blue/30"
           />
           <div className="min-w-0">
-            <p id="install-banner-title" className="truncate text-sm font-extrabold text-duo-text dark:text-duo-text-dark">
+            <p
+              id="install-banner-title"
+              className="truncate text-sm font-extrabold text-duo-text dark:text-duo-text-dark"
+            >
               Instale o Lumio
             </p>
             <p className="truncate text-xs font-semibold text-duo-text/60 dark:text-duo-text-dark/60">

@@ -89,8 +89,7 @@ function parsePlacement(text) {
 
   const rawQuestions = Array.isArray(data?.questions) ? data.questions : [];
   const questions = rawQuestions.map(parseQuestion);
-  const isValid =
-    questions.length === PLACEMENT_QUESTION_COUNT && questions.every(Boolean);
+  const isValid = questions.length === PLACEMENT_QUESTION_COUNT && questions.every(Boolean);
 
   if (!isValid) {
     throw new Error('AI returned an invalid placement shape');
@@ -180,9 +179,7 @@ async function verify(token, env) {
   try {
     received = fromBase64Url(signature);
     const key = await importHmacKey(secret);
-    expected = new Uint8Array(
-      await crypto.subtle.sign('HMAC', key, encoder.encode(encoded))
-    );
+    expected = new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(encoded)));
   } catch {
     throw new PlacementError('Invalid placement token', 400);
   }
@@ -242,7 +239,13 @@ REGRAS OBRIGATÓRIAS:
   };
 }
 
-export async function generatePlacement({ subject = 'english', profile, apiKey, signal, env = process.env }) {
+export async function generatePlacement({
+  subject = 'english',
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   try {
     const resolvedSubject = resolveSubject(subject);
     const { questions } = await generateContent({
@@ -272,14 +275,17 @@ export async function generatePlacement({ subject = 'english', profile, apiKey, 
 
     const shuffled = shuffleQuestions(questions);
     const now = Date.now();
-    const token = await sign({
-      v: PLACEMENT_VERSION,
-      sub: resolvedSubject,
-      max: maxLevelForAge(profile?.age),
-      iat: now,
-      exp: now + TOKEN_TTL_MS,
-      a: shuffled.map((question) => question.correctIndex),
-    }, env);
+    const token = await sign(
+      {
+        v: PLACEMENT_VERSION,
+        sub: resolvedSubject,
+        max: maxLevelForAge(profile?.age),
+        iat: now,
+        exp: now + TOKEN_TTL_MS,
+        a: shuffled.map((question) => question.correctIndex),
+      },
+      env
+    );
 
     return {
       token,

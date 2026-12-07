@@ -180,5 +180,8 @@ export function evaluateSpeech(transcript, target) {
   if (!heard.length || expected.length !== heard.length) return false;
 
   const scores = expected.map((word, index) => wordSimilarity(heard[index], word));
-  return scores.every((score) => score >= 0.7) && scores.reduce((sum, score) => sum + score, 0) / scores.length >= 0.88;
+  return (
+    scores.every((score) => score >= 0.7) &&
+    scores.reduce((sum, score) => sum + score, 0) / scores.length >= 0.88
+  );
 }

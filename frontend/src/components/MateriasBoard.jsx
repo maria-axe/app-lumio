@@ -160,11 +160,17 @@ export default function MateriasBoard({ subject: initialSubject, clearSignal = 0
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight">Matérias · {materiaMeta.label}</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">Ensino fundamental</p>
+            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+              Ensino fundamental
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
-          <div className="flex flex-wrap justify-start sm:justify-end gap-1 flex-1 min-w-0 rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white/60 dark:bg-duo-surface-dark/60 p-1" role="group" aria-label="Matéria">
+          <div
+            className="flex flex-wrap justify-start sm:justify-end gap-1 flex-1 min-w-0 rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white/60 dark:bg-duo-surface-dark/60 p-1"
+            role="group"
+            aria-label="Matéria"
+          >
             {ui.materias.map((item) => (
               <button
                 key={item.id}
@@ -182,15 +188,36 @@ export default function MateriasBoard({ subject: initialSubject, clearSignal = 0
               </button>
             ))}
           </div>
-          <button type="button" onClick={ui.closeBoard} title="Voltar aos quadros" aria-label="Voltar aos quadros" className="btn-3d icon-btn w-9 h-9 ml-auto sm:ml-0 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            onClick={ui.closeBoard}
+            title="Voltar aos quadros"
+            aria-label="Voltar aos quadros"
+            className="btn-3d icon-btn w-9 h-9 ml-auto sm:ml-0 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark text-duo-text dark:text-duo-text-dark hover:text-duo-red hover:border-duo-red/60"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
       </header>
 
-      <RoundProgress subject={subject} current={current} answered={answered} total={ROUND_SIZE} label={materiaMeta.label} />
+      <RoundProgress
+        subject={subject}
+        current={current}
+        answered={answered}
+        total={ROUND_SIZE}
+        label={materiaMeta.label}
+      />
 
       <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl h-full flex flex-col">

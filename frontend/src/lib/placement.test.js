@@ -60,20 +60,12 @@ test('isPlacementDone exige registro, versão, teto e nível', () => {
   );
 
   assert.equal(
-    isPlacementDone(
-      { english: { ...valid.english, maxLevel: 'C2' } },
-      'english',
-      profile
-    ),
+    isPlacementDone({ english: { ...valid.english, maxLevel: 'C2' } }, 'english', profile),
     false
   );
 
   assert.equal(
-    isPlacementDone(
-      { english: { ...valid.english, level: null } },
-      'english',
-      profile
-    ),
+    isPlacementDone({ english: { ...valid.english, level: null } }, 'english', profile),
     false
   );
 });

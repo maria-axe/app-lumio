@@ -11,6 +11,17 @@ export default function PlacementGate() {
   const ui = useNavigation();
   const onboarding = useOnboarding();
   const placement = usePlacement();
+  const {
+    visible: placementVisible,
+    phase: placementPhase,
+    boardId: placementBoardId,
+    dismissed: placementDismissed,
+    isDone: isPlacementDone,
+    close: closePlacement,
+    clearDismissed: clearPlacementDismissed,
+    openFor: openPlacementFor,
+  } = placement;
+
   const handleEscape = () => {
     if (placement.phase === 'result') placement.close();
     else placement.cancel();
@@ -22,59 +33,60 @@ export default function PlacementGate() {
 
   useEffect(() => {
     if (onboarding.visible) {
-      if (placement.visible) placement.close();
+      if (placementVisible) closePlacement();
       return;
     }
 
     if (ui.route !== 'board' || !activeId || !isLanguageBoard(activeId)) {
-      if (placement.visible) placement.close();
-      if (placement.dismissed) placement.clearDismissed();
+      if (placementVisible) closePlacement();
+      if (placementDismissed) clearPlacementDismissed();
       return;
     }
 
-    if (placement.isDone(activeSubject)) {
-      if (placement.visible && placement.phase !== 'result') placement.close();
+    if (isPlacementDone(activeSubject)) {
+      if (placementVisible && placementPhase !== 'result') closePlacement();
       return;
     }
 
-    if (
-      placement.dismissed?.boardId === activeId &&
-      placement.dismissed?.subject === activeSubject
-    ) {
+    if (placementDismissed?.boardId === activeId && placementDismissed?.subject === activeSubject) {
       return;
     }
 
-    if (!placement.visible || placement.boardId !== activeId) {
-      placement.openFor(activeId, activeSubject);
+    if (!placementVisible || placementBoardId !== activeId) {
+      openPlacementFor(activeId, activeSubject);
     }
   }, [
     activeId,
     activeSubject,
     onboarding.visible,
-    placement.boardId,
-    placement.clearDismissed,
-    placement.close,
-    placement.dismissed,
-    placement.isDone,
-    placement.visible,
-    placement.openFor,
-    placement.phase,
+    placementBoardId,
+    placementDismissed,
+    placementPhase,
+    placementVisible,
+    closePlacement,
+    clearPlacementDismissed,
+    isPlacementDone,
+    openPlacementFor,
     ui.route,
   ]);
 
   useEffect(() => {
-    if (placement.visible && !onboarding.visible) panelRef.current?.focus();
-  }, [placement.visible, placement.phase, onboarding.visible]);
+    if (placementVisible && !onboarding.visible) panelRef.current?.focus();
+  }, [placementVisible, placementPhase, onboarding.visible, panelRef]);
 
   if (!placement.visible || onboarding.visible) return null;
 
   const currentQuestion = placement.test?.questions?.[placement.index];
   const currentAnswer = placement.answers?.[placement.index];
-  const answeredAll = placement.answers.length > 0 && placement.answers.every((answer) => answer !== null);
+  const answeredAll =
+    placement.answers.length > 0 && placement.answers.every((answer) => answer !== null);
   const alreadyTested = placement.isDone(placement.subject);
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-3 sm:p-5" role="presentation">
+    <div
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-3 sm:p-5"
+      role="presentation"
+    >
       <section
         ref={panelRef}
         tabIndex={-1}
@@ -84,7 +96,13 @@ export default function PlacementGate() {
         className="w-full max-w-lg max-h-full overflow-y-auto scroll-area rounded-3xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_80px_-12px_rgba(0,0,0,0.65)]"
       >
         <header className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b-2 border-duo-border dark:border-duo-border-dark">
-          <img src={onboarding.mascot} alt="" width="44" height="44" className="w-11 h-11 mascot shrink-0" />
+          <img
+            src={onboarding.mascot}
+            alt=""
+            width="44"
+            height="44"
+            className="w-11 h-11 mascot shrink-0"
+          />
           <div className="min-w-0">
             <h2 className="font-extrabold text-base leading-tight">Teste de nivelamento</h2>
             <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
@@ -118,14 +136,20 @@ export default function PlacementGate() {
                         : 'border-duo-border dark:border-duo-border-dark hover:border-duo-blue/60'
                     }`}
                   >
-                    <span className="text-xl leading-none" aria-hidden="true">{item.flag}</span>
+                    <span className="text-xl leading-none" aria-hidden="true">
+                      {item.flag}
+                    </span>
                     {item.label}
                   </button>
                 ))}
               </div>
 
               <div className="flex gap-2">
-                <button type="button" onClick={placement.cancel} className="btn-3d flex-1 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark px-4 py-3 text-xs font-extrabold uppercase tracking-wide">
+                <button
+                  type="button"
+                  onClick={placement.cancel}
+                  className="btn-3d flex-1 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark px-4 py-3 text-xs font-extrabold uppercase tracking-wide"
+                >
                   Cancelar
                 </button>
                 <button
@@ -142,7 +166,13 @@ export default function PlacementGate() {
 
           {placement.phase === 'loading' && (
             <div className="py-10 flex flex-col items-center gap-3 text-center">
-              <img src={onboarding.mascot} alt="" width="56" height="56" className="w-14 h-14 mascot mascot-loading" />
+              <img
+                src={onboarding.mascot}
+                alt=""
+                width="56"
+                height="56"
+                className="w-14 h-14 mascot mascot-loading"
+              />
               <p className="font-extrabold">
                 {placement.test ? 'Calculando seu nível...' : 'Preparando teste...'}
               </p>
@@ -156,13 +186,17 @@ export default function PlacementGate() {
             <div className="space-y-5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
-                  <span>Pergunta {placement.index + 1}/{placement.test.questions.length}</span>
+                  <span>
+                    Pergunta {placement.index + 1}/{placement.test.questions.length}
+                  </span>
                   <span>{ui.subject(placement.subject).label}</span>
                 </div>
                 <div className="h-3 rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden">
                   <div
                     className="h-full rounded-full bg-duo-blue transition-[width] duration-300"
-                    style={{ width: `${((placement.index + 1) / placement.test.questions.length) * 100}%` }}
+                    style={{
+                      width: `${((placement.index + 1) / placement.test.questions.length) * 100}%`,
+                    }}
                   />
                 </div>
               </div>
@@ -184,11 +218,13 @@ export default function PlacementGate() {
                         : 'border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue/60'
                     }`}
                   >
-                    <span className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                      currentAnswer === optionIndex
-                        ? 'border-duo-blue bg-duo-blue text-white'
-                        : 'border-duo-border dark:border-duo-border-dark text-duo-text/60 dark:text-duo-text-dark/60'
-                    }`}>
+                    <span
+                      className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                        currentAnswer === optionIndex
+                          ? 'border-duo-blue bg-duo-blue text-white'
+                          : 'border-duo-border dark:border-duo-border-dark text-duo-text/60 dark:text-duo-text-dark/60'
+                      }`}
+                    >
                       {optionIndex + 1}
                     </span>
                     {option}
@@ -208,10 +244,15 @@ export default function PlacementGate() {
                 <button
                   type="button"
                   onClick={placement.next}
-                  disabled={currentAnswer === null || (placement.index === placement.test.questions.length - 1 && !answeredAll)}
+                  disabled={
+                    currentAnswer === null ||
+                    (placement.index === placement.test.questions.length - 1 && !answeredAll)
+                  }
                   className={primaryButton}
                 >
-                  {placement.index === placement.test.questions.length - 1 ? 'Ver resultado' : 'Próxima'}
+                  {placement.index === placement.test.questions.length - 1
+                    ? 'Ver resultado'
+                    : 'Próxima'}
                 </button>
               </div>
             </div>
@@ -236,12 +277,19 @@ export default function PlacementGate() {
 
           {placement.phase === 'error' && (
             <div className="space-y-4">
-              <div className="flex items-start gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-4 py-3 text-sm font-extrabold text-duo-red" role="alert">
+              <div
+                className="flex items-start gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-4 py-3 text-sm font-extrabold text-duo-red"
+                role="alert"
+              >
                 <WarningIcon className="w-5 h-5 shrink-0" />
                 <span>{placement.error}</span>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={placement.cancel} className="btn-3d flex-1 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark px-4 py-3 text-xs font-extrabold uppercase tracking-wide">
+                <button
+                  type="button"
+                  onClick={placement.cancel}
+                  className="btn-3d flex-1 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark px-4 py-3 text-xs font-extrabold uppercase tracking-wide"
+                >
                   Cancelar
                 </button>
                 <button type="button" onClick={placement.retry} className={primaryButton}>

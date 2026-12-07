@@ -47,10 +47,7 @@ export function isAccentQuestionValid(question, options, correctIndex) {
   return matches.filter(Boolean).length === 1 && matches[correctIndex] === true;
 }
 
-const BROKEN_PORTUGUESE_PATTERNS = [
-  /\bsobre\s+(?:a\s+)?nature\b/i,
-  /\btema\s+(?:de\s+)?nature\b/i,
-];
+const BROKEN_PORTUGUESE_PATTERNS = [/\bsobre\s+(?:a\s+)?nature\b/i, /\btema\s+(?:de\s+)?nature\b/i];
 
 /** Rejeita instruções em português com anglicismos como "sobre a nature". */
 export function isQuestionWordingValid(question) {

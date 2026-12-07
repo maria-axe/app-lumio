@@ -11,7 +11,6 @@ import {
   SCHOOLING_IDS,
   cleanText,
   mascotFor,
-  mascotStage,
   normalizeProfile,
   suggestSchooling,
 } from '../lib/profile.js';
@@ -43,9 +42,7 @@ export function OnboardingProvider({ children }) {
 
   const updateSchoolingSuggestion = useCallback(() => {
     setForm((current) =>
-      current.schoolingTouched
-        ? current
-        : { ...current, schooling: suggestSchooling(current.age) }
+      current.schoolingTouched ? current : { ...current, schooling: suggestSchooling(current.age) }
     );
   }, []);
 
@@ -75,7 +72,8 @@ export function OnboardingProvider({ children }) {
     const name = cleanText(form.name);
     const age = Number(form.age);
     if (name.length < 2) return 'Digite seu nome.';
-    if (!Number.isInteger(age) || age < 3 || age > 100) return 'Digite uma idade entre 3 e 100 anos.';
+    if (!Number.isInteger(age) || age < 3 || age > 100)
+      return 'Digite uma idade entre 3 e 100 anos.';
     if (!OBJECTIVE_IDS.has(form.objective)) return 'Escolha seu objetivo.';
     if (!SCHOOLING_IDS.has(form.schooling)) return 'Escolha sua escolaridade.';
     return '';

@@ -10,8 +10,20 @@ const MAX_OUTPUT_TOKENS = 1024;
 function buildSeedExchange(subject) {
   const endonym = subjectEndonym(subject);
   return [
-    { role: 'user', parts: [{ text: 'Follow the teacher rules for this level. Greet the student and ask a simple question.' }] },
-    { role: 'model', parts: [{ text: `Hello! 👋 I'm your ${endonym} teacher. Let's practice! How are you today?` }] },
+    {
+      role: 'user',
+      parts: [
+        {
+          text: 'Follow the teacher rules for this level. Greet the student and ask a simple question.',
+        },
+      ],
+    },
+    {
+      role: 'model',
+      parts: [
+        { text: `Hello! 👋 I'm your ${endonym} teacher. Let's practice! How are you today?` },
+      ],
+    },
   ];
 }
 
@@ -34,7 +46,15 @@ export class GeminiError extends Error {
   }
 }
 
-export async function generateReply({ messages, level, subject, profile, apiKey, signal, env = process.env }) {
+export async function generateReply({
+  messages,
+  level,
+  subject,
+  profile,
+  apiKey,
+  signal,
+  env = process.env,
+}) {
   try {
     return await generateContent({
       apiKey,

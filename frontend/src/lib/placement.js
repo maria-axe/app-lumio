@@ -16,8 +16,8 @@ export function isPlacementDone(records, subject, profile) {
   const record = records?.[subject];
   return Boolean(
     record &&
-      record.version === PLACEMENT_VERSION &&
-      record.maxLevel === placementMaxLevel(profile) &&
-      typeof record.level === 'string'
+    record.version === PLACEMENT_VERSION &&
+    record.maxLevel === placementMaxLevel(profile) &&
+    typeof record.level === 'string'
   );
 }

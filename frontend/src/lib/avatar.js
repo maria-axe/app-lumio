@@ -98,9 +98,7 @@ export function normalizeAvatar(input) {
     const own = Object.prototype.hasOwnProperty.call(source, key);
     const value = own ? source[key] : undefined;
     result[key] =
-      own && typeof value === 'string' && OPTION_IDS.get(key).has(value)
-        ? value
-        : DEFAULTS[key];
+      own && typeof value === 'string' && OPTION_IDS.get(key).has(value) ? value : DEFAULTS[key];
   }
 
   return result;
@@ -136,10 +134,12 @@ function outfitFor(outfit, shell) {
   const waistRight = round(cx + rx * 0.5);
   const neckY = top + 4;
 
-  const base = (fill, stroke) => `<path d="M${left} ${top} C${left + 2} ${cy + ry - 12} ${waistLeft} ${bottom} ${cx} ${bottom} C${waistRight} ${bottom} ${right - 2} ${cy + ry - 12} ${right} ${top} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  const base = (fill, stroke) =>
+    `<path d="M${left} ${top} C${left + 2} ${cy + ry - 12} ${waistLeft} ${bottom} ${cx} ${bottom} C${waistRight} ${bottom} ${right - 2} ${cy + ry - 12} ${right} ${top} Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
   const collar = `<path d="M${cx - 9} ${neckY} C${cx - 4} ${neckY + 6} ${cx + 4} ${neckY + 6} ${cx + 9} ${neckY}" fill="none" stroke="#FFF3C4" stroke-width="3" stroke-linecap="round"/>`;
 
-  if (outfit === 'shirt') return `${base('#FFD166', '#C77A00')}
+  if (outfit === 'shirt')
+    return `${base('#FFD166', '#C77A00')}
   ${collar}`;
 
   if (outfit === 'hoodie') {

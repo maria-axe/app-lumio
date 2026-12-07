@@ -22,12 +22,19 @@ router.post('/', async (req, res) => {
     const level = resolveLevel(clean(req.body?.level, 20) || 'B1', req.body?.profile);
     const used = cleanList(req.body?.used ?? req.body?.asked, 12, 80);
 
-    const dialogo = await generateDialogo({ subject, level, used, profile: req.body?.profile, apiKey, signal: req.signal });
+    const dialogo = await generateDialogo({
+      subject,
+      level,
+      used,
+      profile: req.body?.profile,
+      apiKey,
+      signal: req.signal,
+    });
     res.json(dialogo);
   } catch (error) {
     if (error instanceof DialogosError) {
       console.error('Dialogos error:', error.message);
-      return res.status(502).json({ error: 'AI request failed', detail: error.message });
+      return res.status(502).json({ error: 'AI request failed' });
     }
     console.error(error);
     res.status(500).json({ error: 'Server error' });

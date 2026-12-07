@@ -1,8 +1,7 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
-import { usePreferences } from '../contexts/PreferencesContext.jsx';
 import BoardPage from './BoardPage.jsx';
 import Footer from './Footer.jsx';
 import HomePage from './HomePage.jsx';
@@ -14,50 +13,58 @@ import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
 
 export default function AppShell() {
-  const preferences = usePreferences();
-  const navigation = useNavigation();
-  const ui = useMemo(() => ({ ...preferences, ...navigation }), [preferences, navigation]);
+  const { route, mobileMenuOpen, closeMobileMenu, closeBoard } = useNavigation();
   const onboarding = useOnboarding();
   const placement = usePlacement();
 
   useEffect(() => {
-    ui.closeMobileMenu();
-  }, [ui.route, ui.closeMobileMenu]);
+    closeMobileMenu();
+  }, [route, closeMobileMenu]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key !== 'Escape') return;
       if (onboarding.visible) return;
       if (placement.visible) return;
-      if (ui.mobileMenuOpen) {
-        ui.closeMobileMenu();
+      if (mobileMenuOpen) {
+        closeMobileMenu();
         return;
       }
-      if (ui.route === 'board') ui.closeBoard();
+      if (route === 'board') closeBoard();
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onboarding.visible, placement.visible, ui.mobileMenuOpen, ui.route, ui.closeMobileMenu, ui.closeBoard]);
+  }, [onboarding.visible, placement.visible, mobileMenuOpen, route, closeMobileMenu, closeBoard]);
 
   return (
     <div
       className={`${
-        ui.route === 'board' ? 'h-dvh overflow-hidden' : 'min-h-screen'
+        route === 'board' ? 'h-dvh overflow-hidden' : 'min-h-screen'
       } flex bg-duo-bg dark:bg-duo-bg-dark transition-colors`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-white dark:focus:bg-duo-card-dark focus:font-bold focus:shadow-lg"
+      >
+        Pular para o conteúdo principal
+      </a>
       <Sidebar />
       <div className="flex flex-1 min-w-0 flex-col">
         <Topbar />
-        <main className="flex flex-1 min-h-0 min-w-0 flex-col">
-          {ui.route === 'board' ? <BoardPage /> : <HomePage />}
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex flex-1 min-h-0 min-w-0 flex-col outline-none"
+        >
+          {route === 'board' ? <BoardPage /> : <HomePage />}
         </main>
-        {ui.route !== 'board' && <Footer />}
+        {route !== 'board' && <Footer />}
       </div>
       <MobileMenu />
       <PlacementGate />
       <OnboardingOverlay />
-      <InstallPrompt enabled={!onboarding.visible && !placement.visible && !ui.mobileMenuOpen} />
+      <InstallPrompt enabled={!onboarding.visible && !placement.visible && !mobileMenuOpen} />
     </div>
   );
 }

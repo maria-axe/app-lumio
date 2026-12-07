@@ -30,10 +30,15 @@ export const tealButton =
 
 export function LoadingState({ mascot, title, hint }) {
   return (
-    <div className="py-16 flex flex-col items-center justify-center gap-3 text-center" role="status">
+    <div
+      className="py-16 flex flex-col items-center justify-center gap-3 text-center"
+      role="status"
+    >
       <img src={mascot} alt="" width="56" height="56" className="w-14 h-14 mascot mascot-loading" />
       <p className="font-extrabold">{title}</p>
-      {hint && <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">{hint}</p>}
+      {hint && (
+        <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">{hint}</p>
+      )}
     </div>
   );
 }
@@ -41,10 +46,18 @@ export function LoadingState({ mascot, title, hint }) {
 export function ErrorState({ error, onRetry, teal = false }) {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
-      <div className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold max-w-sm" role="alert">
+      <div
+        className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold max-w-sm"
+        role="alert"
+      >
         {error}
       </div>
-      <button type="button" onClick={onRetry} data-action="retry" className={teal ? tealButton : primaryButton}>
+      <button
+        type="button"
+        onClick={onRetry}
+        data-action="retry"
+        className={teal ? tealButton : primaryButton}
+      >
         Tentar novamente
       </button>
     </div>
@@ -71,7 +84,10 @@ export function Announce({ message = '' }) {
 export function MascotBubble({ mascot, children }) {
   return (
     <div className="flex items-start gap-2">
-      <div className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0" aria-hidden="true">
+      <div
+        className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
+        aria-hidden="true"
+      >
         <img src={mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
       </div>
       <div className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3 text-sm font-bold leading-relaxed transition-colors">
@@ -81,7 +97,14 @@ export function MascotBubble({ mascot, children }) {
   );
 }
 
-export function RoundProgress({ subject, answered = 0, total, label, barClass = 'bg-duo-blue', compact = false }) {
+export function RoundProgress({
+  subject,
+  answered = 0,
+  total,
+  label,
+  barClass = 'bg-duo-blue',
+  compact = false,
+}) {
   const progress = useProgress();
   const barRef = useRef(null);
   const goalReached = progress.subjectGoalReached(subject);
@@ -97,12 +120,18 @@ export function RoundProgress({ subject, answered = 0, total, label, barClass = 
   }, [done]);
 
   return (
-    <div className={`px-4 sm:px-5 border-b-2 border-duo-border dark:border-duo-border-dark transition-colors ${compact ? 'py-1.5 sm:py-2.5' : 'py-2.5'}`}>
-      <div className={`flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 ${compact ? 'mb-1 sm:mb-1.5' : 'mb-1.5'}`}>
+    <div
+      className={`px-4 sm:px-5 border-b-2 border-duo-border dark:border-duo-border-dark transition-colors ${compact ? 'py-1.5 sm:py-2.5' : 'py-2.5'}`}
+    >
+      <div
+        className={`flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 ${compact ? 'mb-1 sm:mb-1.5' : 'mb-1.5'}`}
+      >
         <span className={goalReached ? 'text-duo-green' : ''} title={`Meta diária de ${label}`}>
           Meta {state.todayXp}/{state.dailyGoal} XP
         </span>
-        <span>{done} / {total}</span>
+        <span>
+          {done} / {total}
+        </span>
       </div>
       <div
         className={`${compact ? 'h-2.5 sm:h-3.5' : 'h-3.5'} rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden transition-shadow duration-300 ${goalReached ? 'bar-goal-glow' : ''}`}
@@ -153,7 +182,9 @@ export function Options({ options, selected, checked, correctIndex, onChoose, ac
           data-option
           className={`w-full flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition disabled:cursor-default ${optionClass(index)}`}
         >
-          <span className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${badgeClass(index)}`}>
+          <span
+            className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${badgeClass(index)}`}
+          >
             {index + 1}
           </span>
           <span>{option}</span>
@@ -205,7 +236,9 @@ export function Feedback({
           </button>
         ) : (
           <>
-            <div className={`flex items-center gap-2 font-extrabold ${isCorrect ? 'text-duo-green' : 'text-duo-red'}`}>
+            <div
+              className={`flex items-center gap-2 font-extrabold ${isCorrect ? 'text-duo-green' : 'text-duo-red'}`}
+            >
               <FeedbackIcon correct={isCorrect} />
               <span>{isCorrect ? 'Correto!' : 'Quase!'}</span>
             </div>
@@ -233,7 +266,12 @@ export function Feedback({
                 )}
               </>
             )}
-            <button type="button" onClick={onNext} data-action="next" className={`${buttonClass} mt-1`}>
+            <button
+              type="button"
+              onClick={onNext}
+              data-action="next"
+              className={`${buttonClass} mt-1`}
+            >
               {nextLabel}
             </button>
           </>
@@ -296,7 +334,9 @@ export function RoundResult({
               <span>{accuracy}%</span>
             </>
           ) : (
-            <>Você acertou {score} de {total} perguntas</>
+            <>
+              Você acertou {score} de {total} perguntas
+            </>
           )}
         </p>
       </div>
@@ -304,7 +344,12 @@ export function RoundResult({
         {variant === 'xp' ? (
           <>
             <Stat label="XP" value={`+${roundXp}`} valueClass="text-duo-green" />
-            <Stat label="Ofensiva" value={state.streak} valueClass="flex items-center justify-center gap-1" withFlame />
+            <Stat
+              label="Ofensiva"
+              value={state.streak}
+              valueClass="flex items-center justify-center gap-1"
+              withFlame
+            />
             <Stat
               label="Meta"
               value={goalReached ? 'Feita' : `${state.todayXp}/${state.dailyGoal}`}
@@ -320,7 +365,12 @@ export function RoundResult({
         )}
       </div>
       <p className="text-xs font-extrabold text-duo-green">+{roundXp} XP nesta rodada</p>
-      <button type="button" onClick={onRestart} data-action="restart" className={`${buttonClass} max-w-xs`}>
+      <button
+        type="button"
+        onClick={onRestart}
+        data-action="restart"
+        className={`${buttonClass} max-w-xs`}
+      >
         {restartLabel}
       </button>
     </div>
@@ -329,7 +379,16 @@ export function RoundResult({
 
 function FeedbackIcon({ correct }) {
   return (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-5 h-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       {correct ? <path d="M20 6 9 17l-5-5" /> : <path d="M18 6 6 18M6 6l12 12" />}
     </svg>
   );
@@ -337,7 +396,16 @@ function FeedbackIcon({ correct }) {
 
 function TrophyIcon() {
   return (
-    <svg className="w-16 h-16 text-duo-blue animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-16 h-16 text-duo-blue animate-bounce"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
       <path d="M6 3h12v6a6 6 0 0 1-12 0V3Z" />
       <path d="M9 15.5a4 4 0 0 1-1 3.5h8a4 4 0 0 1-1-3.5M7 21h10" />
@@ -348,10 +416,21 @@ function TrophyIcon() {
 function Stat({ label, value, valueClass = '', withFlame = false }) {
   return (
     <div className="min-w-0 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-      <p className="text-xs font-extrabold uppercase leading-tight tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 break-words">{label}</p>
+      <p className="text-xs font-extrabold uppercase leading-tight tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 break-words">
+        {label}
+      </p>
       <p className={`font-extrabold ${valueClass}`}>
         {withFlame && (
-          <svg className="w-4 h-4 text-duo-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg
+            className="w-4 h-4 text-duo-blue"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S7 10 7 13a5 5 0 0 0 10 0c0-4-5-11-5-11Z" />
           </svg>
         )}

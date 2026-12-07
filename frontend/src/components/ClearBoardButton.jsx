@@ -39,7 +39,9 @@ export default function ClearBoardButton({ onClear }) {
         className="flex items-center gap-1 rounded-xl border-2 border-duo-red/40 bg-duo-red/10 px-1.5 py-1"
       >
         <WarningIcon className="w-3.5 h-3.5 text-duo-red shrink-0" />
-        <span className="hidden sm:inline text-xs font-extrabold text-duo-red">Limpar este quadro?</span>
+        <span className="hidden sm:inline text-xs font-extrabold text-duo-red">
+          Limpar este quadro?
+        </span>
         <button
           type="button"
           onClick={confirm}

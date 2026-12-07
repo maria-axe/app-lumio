@@ -7,6 +7,7 @@ import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useLevels } from '../contexts/LevelsContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { usePreferences } from '../contexts/PreferencesContext.jsx';
+import { ROUND_STATUS, useQuizRound } from '../lib/useQuizRound.js';
 import {
   ErrorState,
   Feedback,
@@ -19,6 +20,8 @@ import {
 } from './BoardUi.jsx';
 
 const ROUND_SIZE = 2;
+const EMPTY_ARRAY = [];
+const EMPTY_OBJECT = {};
 const LOCALES = {
   english: 'en-US',
   spanish: 'es-ES',
@@ -42,24 +45,22 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
   const locale = LOCALES[subject] || LOCALES.english;
   const audioSupported = canSpeak();
 
-  const [title, setTitle] = useState('');
-  const [speakers, setSpeakers] = useState([]);
-  const [turns, setTurns] = useState([]);
-  const [questions, setQuestions] = useState([]);
-  const [question, setQuestionText] = useState('');
-  const [options, setOptions] = useState([]);
-  const [correctIndex, setCorrectIndex] = useState(-1);
-  const [explanation, setExplanation] = useState('');
-  const [selected, setSelected] = useState(null);
-  const [checked, setChecked] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [current, setCurrent] = useState(1);
-  const [score, setScore] = useState(0);
-  const [answered, setAnswered] = useState(0);
-  const [roundXp, setRoundXp] = useState(0);
-  const [xpGain, setXpGain] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const { state, dispatch } = useQuizRound();
+  const { data, selected, checked, current, answered, score, roundXp, xpGain, error, status } =
+    state;
+  const loading = status === ROUND_STATUS.LOADING;
+  const finished = status === ROUND_STATUS.FINISHED;
+
+  const title = data?.title || '';
+  const speakers = data?.speakers ?? EMPTY_ARRAY;
+  const turns = data?.turns ?? EMPTY_ARRAY;
+  const questions = data?.questions ?? EMPTY_ARRAY;
+  const questionItem = questions[current - 1] || EMPTY_OBJECT;
+  const question = questionItem.question || '';
+  const options = questionItem.options ?? EMPTY_ARRAY;
+  const correctIndex = Number.isInteger(questionItem.correctIndex) ? questionItem.correctIndex : -1;
+  const explanation = questionItem.explanation || '';
+
   const [activeStep, setActiveStep] = useState(0);
   const [showTranslation, setShowTranslation] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -86,7 +87,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
     [speakers, turns]
   );
   const sequenceRef = useRef(sequence);
-  const currentStep = sequence[activeStep] || {};
+  const currentStep = sequence[activeStep] || EMPTY_OBJECT;
   const hasPrevStep = activeStep > 0;
   const hasNextStep = activeStep < sequence.length - 1;
   const isCorrect = selected === correctIndex;
@@ -155,7 +156,10 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
         return;
       }
 
-      const wordCount = String(step.text || '').trim().split(/\s+/).filter(Boolean).length;
+      const wordCount = String(step.text || '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
       speechTimerRef.current = setTimeout(finish, Math.max(1400, wordCount * 520));
     },
     [audioSupported, locale, ui.sound]
@@ -172,42 +176,18 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
     [stopSpeech]
   );
 
-  const applyQuestion = useCallback((index, sourceQuestions = questions) => {
-    const item = sourceQuestions[index];
-    if (!item) return;
-    setQuestionText(item.question || '');
-    setOptions(Array.isArray(item.options) ? item.options : []);
-    setCorrectIndex(Number.isInteger(item.correctIndex) ? item.correctIndex : -1);
-    setExplanation(item.explanation || '');
-    setSelected(null);
-    setChecked(false);
-    setXpGain(0);
-  }, [questions]);
-
   const load = useCallback(async () => {
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
-    setLoading(true);
-    setError('');
-    setChecked(false);
-    setSelected(null);
-    setXpGain(0);
-    setTitle('');
-    setSpeakers([]);
-    setTurns([]);
-    setQuestions([]);
-    setQuestionText('');
-    setOptions([]);
-    setCorrectIndex(-1);
-    setExplanation('');
+    dispatch({ type: 'START_LOADING' });
     activeStepRef.current = 0;
     setActiveStep(0);
     setShowTranslation(false);
     stopSpeech();
 
     try {
-      const data = await sendDialogo({
+      const payload = await sendDialogo({
         subject,
         level,
         used: usedRef.current.slice(-12),
@@ -216,34 +196,35 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
       });
       if (controllerRef.current !== controller) return;
 
-      const nextQuestions = Array.isArray(data.questions) ? data.questions : [];
-      setTitle(data.title || '');
-      setSpeakers(Array.isArray(data.speakers) ? data.speakers : []);
-      setTurns(Array.isArray(data.turns) ? data.turns : []);
-      setQuestions(nextQuestions);
-      if (data.title) usedRef.current = [...usedRef.current, data.title].slice(-12);
-      applyQuestion(0, nextQuestions);
+      const nextQuestions = Array.isArray(payload.questions) ? payload.questions : [];
+      dispatch({
+        type: 'LOAD_SUCCESS',
+        current: 1,
+        data: {
+          title: payload.title || '',
+          speakers: Array.isArray(payload.speakers) ? payload.speakers : [],
+          turns: Array.isArray(payload.turns) ? payload.turns : [],
+          questions: nextQuestions,
+        },
+      });
+      if (payload.title) {
+        usedRef.current = [...usedRef.current, payload.title].slice(-12);
+      }
     } catch (err) {
       if (err?.name === 'AbortError' || controllerRef.current !== controller) return;
-      setError(err.message || 'Erro ao gerar diálogo');
+      dispatch({ type: 'LOAD_ERROR', error: err.message || 'Erro ao gerar diálogo' });
     } finally {
       if (controllerRef.current === controller) {
         controllerRef.current = null;
-        setLoading(false);
       }
     }
-  }, [applyQuestion, level, onboarding.profile, stopSpeech, subject]);
+  }, [dispatch, level, onboarding.profile, stopSpeech, subject]);
 
   const startRound = useCallback(() => {
     stopSpeech();
-    setCurrent(1);
-    setScore(0);
-    setAnswered(0);
-    setRoundXp(0);
-    setXpGain(0);
-    setFinished(false);
+    dispatch({ type: 'RESET' });
     load();
-  }, [load, stopSpeech]);
+  }, [dispatch, load, stopSpeech]);
   startRoundRef.current = startRound;
 
   useEffect(() => {
@@ -285,15 +266,10 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
 
   const check = () => {
     if (selected === null || checked || loading || finished) return;
-    setChecked(true);
-    setAnswered((value) => value + 1);
-    setXpGain(0);
+    dispatch({ type: 'CHECK_ANSWER', correct: isCorrect, xp: XP_PER_CORRECT });
     stopSpeech();
     progress.registerPractice('dialogos');
     if (isCorrect) {
-      setScore((value) => value + 1);
-      setXpGain(XP_PER_CORRECT);
-      setRoundXp((value) => value + XP_PER_CORRECT);
       progress.addXp('dialogos', XP_PER_CORRECT);
       playCorrect(ui.sound);
     } else {
@@ -304,13 +280,12 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
   const next = () => {
     if (!checked || loading || finished) return;
     if (current >= ROUND_SIZE) {
-      setFinished(true);
+      dispatch({ type: 'FINISH_ROUND' });
       stopSpeech();
       playWin(ui.sound);
       return;
     }
-    setCurrent((value) => value + 1);
-    applyQuestion(current);
+    dispatch({ type: 'NEXT_QUESTION' });
   };
 
   const speakerClass = (index) => (index === 0 ? 'speaker-a' : 'speaker-b');
@@ -345,15 +320,37 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
           >
             {showTranslation ? 'Ocultar tradução' : 'Ver tradução'}
           </button>
-          <button type="button" onClick={ui.closeBoard} title="Voltar aos quadros" aria-label="Voltar aos quadros" className="btn-3d icon-btn w-9 h-9 ml-auto sm:ml-0 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark hover:text-duo-red hover:border-duo-red/60">
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            onClick={ui.closeBoard}
+            title="Voltar aos quadros"
+            aria-label="Voltar aos quadros"
+            className="btn-3d icon-btn w-9 h-9 ml-auto sm:ml-0 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark hover:text-duo-red hover:border-duo-red/60"
+          >
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
       </header>
 
-      <RoundProgress subject="dialogos" current={current} answered={answered} total={ROUND_SIZE} label={subjectMeta.label} barClass="bg-[#00A6A6]" />
+      <RoundProgress
+        subject="dialogos"
+        current={current}
+        answered={answered}
+        total={ROUND_SIZE}
+        label={subjectMeta.label}
+        barClass="bg-[#00A6A6]"
+      />
 
       <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl space-y-4">
@@ -389,7 +386,13 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                   <p className="font-extrabold text-sm sm:text-base">{title}</p>
                   <div className="flex shrink-0 gap-1.5">
                     {[0, 1].map((index) => (
-                      <span key={index} role="img" title={speakerName(speakers, index)} aria-label={speakerName(speakers, index)} className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold ${speakerClass(index)}`}>
+                      <span
+                        key={index}
+                        role="img"
+                        title={speakerName(speakers, index)}
+                        aria-label={speakerName(speakers, index)}
+                        className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold ${speakerClass(index)}`}
+                      >
                         {speakerInitial(speakers, index)}
                       </span>
                     ))}
@@ -398,17 +401,23 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
 
                 <div className="rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark px-4 py-4 sm:py-5 transition-colors">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold ${speakerClass(currentStep.speaker)}`}>
+                    <span
+                      className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold ${speakerClass(currentStep.speaker)}`}
+                    >
                       {speakerInitial(speakers, currentStep.speaker)}
                     </span>
-                    <span className={`text-xs font-extrabold ${speakerLabelClass(currentStep.speaker)}`}>
+                    <span
+                      className={`text-xs font-extrabold ${speakerLabelClass(currentStep.speaker)}`}
+                    >
                       {currentStep.speakerName}
                     </span>
                     <span className="ml-auto text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
                       Fala {activeStep + 1}/{sequence.length}
                     </span>
                   </div>
-                  <p className="text-lg sm:text-2xl font-extrabold leading-snug break-words">{currentStep.text}</p>
+                  <p className="text-lg sm:text-2xl font-extrabold leading-snug break-words">
+                    {currentStep.text}
+                  </p>
                   {showTranslation && (
                     <p className="mt-2 text-xs sm:text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 break-words">
                       {currentStep.translation}
@@ -447,7 +456,11 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                     </button>
                   )}
                   {(speaking || playingAll) && (
-                    <button type="button" onClick={stopSpeech} className="btn-3d rounded-xl border-2 border-duo-red/50 text-duo-red px-3 py-2 text-xs font-extrabold">
+                    <button
+                      type="button"
+                      onClick={stopSpeech}
+                      className="btn-3d rounded-xl border-2 border-duo-red/50 text-duo-red px-3 py-2 text-xs font-extrabold"
+                    >
                       Parar
                     </button>
                   )}
@@ -470,7 +483,9 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                       aria-current={index === activeStep ? 'step' : undefined}
                       title={step.speakerName}
                       className={`w-8 h-8 rounded-lg border-2 text-xs font-extrabold transition-colors ${
-                        index === activeStep ? 'border-[#00A6A6] bg-[#00A6A6] text-white' : speakerClass(step.speaker)
+                        index === activeStep
+                          ? 'border-[#00A6A6] bg-[#00A6A6] text-white'
+                          : speakerClass(step.speaker)
                       }`}
                     >
                       {index + 1}
@@ -484,8 +499,13 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                   Conversa completa
                 </p>
                 {sequence.map((step, index) => (
-                  <div key={index} className={`flex ${step.speaker === 1 ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[88%] rounded-2xl border-2 px-3 py-2 ${speakerClass(step.speaker)} ${index === activeStep ? 'ring-2 ring-[#00A6A6]/40' : ''}`}>
+                  <div
+                    key={index}
+                    className={`flex ${step.speaker === 1 ? 'justify-end' : 'justify-start'}`}
+                  >
+                    <div
+                      className={`max-w-[88%] rounded-2xl border-2 px-3 py-2 ${speakerClass(step.speaker)} ${index === activeStep ? 'ring-2 ring-[#00A6A6]/40' : ''}`}
+                    >
                       <p className="text-xs font-extrabold uppercase mb-0.5">{step.speakerName}</p>
                       <p className="text-sm font-semibold break-words">{step.text}</p>
                       {showTranslation && (
@@ -502,7 +522,9 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                 <span className="text-xs font-extrabold uppercase tracking-wide text-[#007F7F] dark:text-[#2DD4BF]">
                   {current === 1 ? 'Pergunta 1/2 · Detalhe' : 'Pergunta 2/2 · Interpretação'}
                 </span>
-                <span className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">{score} acertos</span>
+                <span className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+                  {score} acertos
+                </span>
               </div>
               <MascotBubble mascot={onboarding.mascot}>{question}</MascotBubble>
               <Options
@@ -513,7 +535,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                 accent="teal"
                 onChoose={(index) => {
                   if (loading || checked || finished) return;
-                  setSelected(index);
+                  dispatch({ type: 'SELECT_OPTION', index });
                 }}
               />
             </>
