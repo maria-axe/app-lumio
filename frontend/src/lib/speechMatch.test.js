@@ -3,22 +3,23 @@ import test from 'node:test';
 
 import { matchSpeech } from './speechMatch.js';
 
-test('matchSpeech passa com pelo menos 60% das palavras', () => {
-  const result = matchSpeech('one two three', 'one two three four five');
+test('matchSpeech passa com pelo menos 80% das palavras', () => {
+  const result = matchSpeech('one two three four', 'one two three four five');
 
   assert.equal(result.passed, true);
-  assert.equal(result.score, 0.6);
+  assert.equal(result.score, 0.8);
   assert.deepEqual(
     result.words.map((word) => word.matched),
-    [true, true, true, false, false]
+    [true, true, true, true, false]
   );
 });
 
-test('matchSpeech reprova abaixo de 60% das palavras', () => {
-  const result = matchSpeech('one two', 'one two three four five');
+test('matchSpeech reprova com 79% das palavras', () => {
+  const targetWords = Array.from({ length: 100 }, (_, index) => `word${index + 1}`);
+  const result = matchSpeech(targetWords.slice(0, 79).join(' '), targetWords.join(' '));
 
+  assert.equal(result.score, 0.79);
   assert.equal(result.passed, false);
-  assert.equal(result.score, 0.4);
 });
 
 test('matchSpeech ignora maiúsculas e pontuação e preserva o texto original', () => {

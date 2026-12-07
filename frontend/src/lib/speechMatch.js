@@ -1,4 +1,4 @@
-export const SPEECH_PASS_THRESHOLD = 0.6;
+export const SPEECH_PASS_THRESHOLD = 0.8;
 
 function normalizeWord(value) {
   return String(value ?? '')
