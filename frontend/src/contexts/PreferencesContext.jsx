@@ -30,6 +30,7 @@ export function PreferencesProvider({ children }) {
   }, []);
 
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+  const openMobileMenu = useCallback(() => setMobileMenuOpen(true), []);
   const toggleMobileMenu = useCallback(() => setMobileMenuOpen((open) => !open), []);
   const openSidebar = useCallback(() => setSidebarOpen(true), []);
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
@@ -51,6 +52,7 @@ export function PreferencesProvider({ children }) {
       toggleTheme,
       toggleSound,
       closeMobileMenu,
+      openMobileMenu,
       toggleMobileMenu,
       openSidebar,
       closeSidebar,
@@ -63,6 +65,7 @@ export function PreferencesProvider({ children }) {
       toggleTheme,
       toggleSound,
       closeMobileMenu,
+      openMobileMenu,
       toggleMobileMenu,
       openSidebar,
       closeSidebar,
