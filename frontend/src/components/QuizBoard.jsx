@@ -4,7 +4,6 @@ import {
   canListen,
   canSpeak,
   createRecognition,
-  evaluateSpeech,
   getSpeakingTarget,
   playCorrect,
   playWrong,
@@ -12,6 +11,7 @@ import {
   speak,
   stopSpeaking,
 } from '../lib/sound.js';
+import { matchSpeech } from '../lib/speechMatch.js';
 import { XP_PER_CORRECT, XP_ROUND_BONUS } from '../contexts/ProgressContext.jsx';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
@@ -65,18 +65,34 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
   const [transcript, setTranscript] = useState('');
   const [speechResult, setSpeechResult] = useState(null);
   const [speechError, setSpeechError] = useState('');
+  const [speechAttempted, setSpeechAttempted] = useState(false);
   const [listening, setListening] = useState(false);
 
   const askedRef = useRef([]);
   const controllerRef = useRef(null);
   const recognitionRef = useRef(null);
+  const transcriptRef = useRef('');
   const startedRef = useRef(false);
   const startRoundRef = useRef(null);
   const levelRef = useRef(level);
   const subjectRef = useRef(subject);
 
   const speakingTarget = getSpeakingTarget(question);
+  const speechMatch = useMemo(
+    () => matchSpeech(transcript, speakingTarget),
+    [speakingTarget, transcript]
+  );
   const isSpeakingQuestion = Boolean(speakingTarget);
+  const speechMatchedCount = speechMatch.words.filter((word) => word.matched).length;
+  const speechWordCount = speechMatch.words.length;
+  const speechPercent = Math.round(speechMatch.score * 100);
+  const showSpeechMatch =
+    isSpeakingQuestion && speechWordCount > 0 && (listening || speechAttempted);
+  const speechWordClass = (matched) => {
+    if (matched) return 'text-duo-green dark:text-duo-green-dark';
+    if (!listening && speechAttempted) return 'text-duo-red dark:text-red-400';
+    return 'text-duo-text dark:text-duo-text-dark';
+  };
   const isCorrect = isSpeakingQuestion ? speechResult === true : selected === correctIndex;
   const accuracy = Math.round((score / ROUND_SIZE) * 100);
 
@@ -109,9 +125,11 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     const controller = new AbortController();
     controllerRef.current = controller;
     dispatch({ type: 'START_LOADING' });
+    transcriptRef.current = '';
     setTranscript('');
     setSpeechResult(null);
     setSpeechError('');
+    setSpeechAttempted(false);
     stopSpeaking();
     stopRecognition();
 
@@ -218,18 +236,28 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     if (!isSpeakingQuestion || !canListen() || listening || checked || loading) return;
 
     stopRecognition();
+    transcriptRef.current = '';
     setTranscript('');
     setSpeechResult(null);
     setSpeechError('');
+    setSpeechAttempted(false);
 
     const recognition = createRecognition(subjectMeta.speechLang || 'en-US');
     if (!recognition) return;
 
+    recognition.interimResults = true;
     recognition.onstart = () => setListening(true);
     recognition.onend = () => {
-      if (recognitionRef.current === recognition) {
-        recognitionRef.current = null;
-        setListening(false);
+      if (recognitionRef.current !== recognition) return;
+
+      recognitionRef.current = null;
+      setListening(false);
+
+      const heard = transcriptRef.current.trim();
+      if (heard) {
+        const match = matchSpeech(heard, speakingTarget);
+        setSpeechResult(match.passed);
+        setSpeechAttempted(true);
       }
     };
     recognition.onerror = (event) => {
@@ -243,15 +271,23 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
     };
     recognition.onresult = (event) => {
       if (recognitionRef.current !== recognition) return;
-      const finalResult = Array.from(event.results)
-        .reverse()
-        .find((result) => result.isFinal);
-      if (!finalResult) return;
-      const heard = finalResult[0].transcript.trim();
-      const correct = evaluateSpeech(heard, speakingTarget);
+
+      const results = Array.from(event.results);
+      const heard = results
+        .map((result) => result[0]?.transcript ?? '')
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      transcriptRef.current = heard;
       setTranscript(heard);
-      setSpeechResult(correct);
-      finishAnswer(correct);
+
+      if (!results.some((result) => result.isFinal)) return;
+
+      const match = matchSpeech(heard, speakingTarget);
+      setSpeechResult(match.passed);
+      setSpeechAttempted(true);
+      finishAnswer(match.passed);
     };
 
     recognitionRef.current = recognition;
@@ -442,8 +478,41 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
               {isSpeakingQuestion ? (
                 <div className="space-y-3">
                   <p className="text-sm font-bold text-duo-text/60 dark:text-duo-text-dark/60">
-                    Diga em voz alta exatamente a frase acima.
+                    Diga a frase acima com naturalidade. Pequenos deslizes são tolerados.
                   </p>
+                  {showSpeechMatch && (
+                    <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+                          Sua pronúncia
+                        </p>
+                        <p className="text-xs font-extrabold text-duo-text/50 dark:text-duo-text-dark/50">
+                          {speechMatchedCount}/{speechWordCount}
+                        </p>
+                      </div>
+                      <p className="mt-2 text-base sm:text-lg font-extrabold leading-relaxed break-words">
+                        {speechMatch.words.map((word, index) => (
+                          <span
+                            key={`${word.text}-${index}`}
+                            className={speechWordClass(word.matched)}
+                          >
+                            {word.text}
+                            {index < speechWordCount - 1 ? ' ' : ''}
+                          </span>
+                        ))}
+                      </p>
+                      <p className="mt-2 text-xs sm:text-sm font-bold text-duo-text/60 dark:text-duo-text-dark/60">
+                        {listening
+                          ? `Reconhecendo: ${speechMatchedCount} de ${speechWordCount} palavras.`
+                          : `Você acertou ${speechMatchedCount} de ${speechWordCount} palavras (${speechPercent}%).`}
+                      </p>
+                      <p className="sr-only" aria-live="polite">
+                        {!listening && speechAttempted
+                          ? `Resultado da fala: você acertou ${speechMatchedCount} de ${speechWordCount} palavras, ${speechPercent} por cento.`
+                          : ''}
+                      </p>
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={startListening}
