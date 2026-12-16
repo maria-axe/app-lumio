@@ -1,23 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
-import { boardClass, boardLabel } from '../lib/constants.js';
+import { boardDescription, boardLabel } from '../lib/constants.js';
 import ClearBoardButton from './ClearBoardButton.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { BoltIcon, BoardIcon, FlameIcon } from './Icons.jsx';
 
-// Cada quadro vira um chunk próprio, carregado só quando aberto.
 const ChatBoard = lazy(() => import('./ChatBoard.jsx'));
 const QuizBoard = lazy(() => import('./QuizBoard.jsx'));
 const MateriasBoard = lazy(() => import('./MateriasBoard.jsx'));
 const CuriosidadesBoard = lazy(() => import('./CuriosidadesBoard.jsx'));
 const DialogosBoard = lazy(() => import('./DialogosBoard.jsx'));
 const MemoriaBoard = lazy(() => import('./MemoriaBoard.jsx'));
+const CacaPalavrasBoard = lazy(() => import('./CacaPalavrasBoard.jsx'));
 
 function BoardLoading() {
   return (
-    <div className="flex flex-1 items-center justify-center p-6 text-sm font-bold text-duo-text/50 dark:text-duo-text-dark/50">
-      Carregando quadro…
+    <div className="flex flex-1 items-center justify-center p-6 text-sm text-duo-text/75 dark:text-duo-text-dark/65">
+      Carregando...
     </div>
   );
 }
@@ -36,6 +36,8 @@ function renderBoard(board, clearSignal) {
       return <DialogosBoard subject={board.subject} clearSignal={clearSignal} />;
     case 'memoria':
       return <MemoriaBoard subject={board.subject} clearSignal={clearSignal} />;
+    case 'caca-palavras':
+      return <CacaPalavrasBoard subject={board.subject} clearSignal={clearSignal} />;
     default:
       return null;
   }
@@ -61,7 +63,9 @@ export default function BoardPage() {
       ? ui.materia(board.subject).label
       : board.kind === 'curiosidades'
         ? 'Mundo'
-        : `${currentSubject.flag} ${currentSubject.label}`;
+        : board.kind === 'caca-palavras'
+          ? 'Vocabulário'
+          : currentSubject.label;
 
   return (
     <section
@@ -71,65 +75,47 @@ export default function BoardPage() {
       role="region"
       aria-label={boardLabel(board.kind)}
     >
-      <div
-        className={`w-full flex-1 min-h-0 flex flex-col overflow-hidden bg-white dark:bg-duo-surface-dark transition-colors ${boardClass(board.kind)}`}
-      >
-        <div className="px-4 sm:px-5 py-3.5 border-b-2 border-duo-border dark:border-duo-border-dark bg-gradient-to-r from-sky-50 to-white dark:from-[#1E3138] dark:to-duo-surface-dark flex items-center justify-between gap-2 shrink-0">
+      <div className="w-full flex-1 min-h-0 flex flex-col overflow-hidden bg-duo-bg dark:bg-duo-bg-dark">
+        <div className="px-4 sm:px-6 py-3 border-b border-duo-border dark:border-duo-border-dark bg-white/60 dark:bg-duo-surface-dark/60 backdrop-blur flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="w-10 h-10 shrink-0 rounded-xl border-2 flex items-center justify-center board-icon">
-              <BoardIcon kind={board.kind} />
+            <button
+              type="button"
+              onClick={ui.closeBoard}
+              title="Voltar"
+              aria-label="Voltar para atividades"
+              className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span className="w-9 h-9 shrink-0 rounded-lg border border-duo-blue/30 bg-duo-blue/[0.08] text-duo-blue flex items-center justify-center">
+              <BoardIcon kind={board.kind} className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <h1 className="font-extrabold text-base leading-tight truncate board-accent">
+              <h1 className="font-semibold text-sm sm:text-base leading-tight truncate text-duo-text dark:text-duo-text-dark">
                 {boardLabel(board.kind)}
               </h1>
-              <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 truncate">
-                {subtitle}
+              <p className="text-xs font-medium uppercase tracking-[0.14em] text-duo-text/70 dark:text-duo-text-dark/55 truncate">
+                {subtitle} · {boardDescription(board.kind)}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {board.kind !== 'materias' && (
-              <>
-                <span
-                  className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60"
-                  title="Ofensiva"
-                >
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {board.kind !== 'materias' && board.kind !== 'curiosidades' && (
+              <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-duo-text/75 dark:text-duo-text-dark/65">
+                <span className="inline-flex items-center gap-1.5" title="Sequência">
                   <FlameIcon className="w-3.5 h-3.5 text-duo-blue" />
                   {state.streak}
                 </span>
-                <span
-                  className="flex items-center gap-1 text-xs font-extrabold text-duo-text/60 dark:text-duo-text-dark/60"
-                  title="XP do quadro"
-                >
+                <span className="inline-flex items-center gap-1.5" title="XP">
                   <BoltIcon className="w-3.5 h-3.5 text-duo-blue" />
                   {state.xp}
                 </span>
-              </>
+              </div>
             )}
             <ClearBoardButton onClear={() => setClearSignal((value) => value + 1)} />
-            <button
-              type="button"
-              onClick={ui.closeBoard}
-              title="Voltar aos quadros"
-              aria-label="Voltar aos quadros"
-              className="btn-3d flex items-center gap-1.5 rounded-xl bg-white dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark px-2.5 py-1.5 text-xs font-extrabold text-duo-text/70 dark:text-duo-text-dark/70 hover:border-duo-blue hover:text-duo-blue transition-colors"
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
-              <span className="hidden sm:inline">Voltar aos quadros</span>
-            </button>
           </div>
         </div>
 

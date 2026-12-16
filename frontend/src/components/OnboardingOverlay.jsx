@@ -71,7 +71,7 @@ export default function OnboardingOverlay() {
               <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue">
                 Etapa {step} de 4
               </span>
-              <span className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+              <span className="text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65">
                 {STEP_LABELS[step - 1]}
               </span>
             </div>
@@ -98,14 +98,14 @@ export default function OnboardingOverlay() {
                 alt=""
                 width="56"
                 height="56"
-                className="w-14 h-14 mascot shrink-0"
+                className="w-14 h-14 shrink-0"
               />
               <div className="min-w-0">
-                <h1 className="font-extrabold text-xl sm:text-2xl leading-tight">
-                  Vamos conhecer você
+                <h1 className="font-semibold text-xl sm:text-2xl leading-tight text-duo-text dark:text-duo-text-dark">
+                  Configure seu perfil
                 </h1>
-                <p className="text-xs sm:text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 leading-snug">
-                  Suas respostas ajustam as perguntas à sua idade e ao seu objetivo.
+                <p className="text-sm font-medium text-duo-text/75 dark:text-duo-text-dark/65 leading-snug">
+                  Essas informações personalizam o nível e o conteúdo das atividades.
                 </p>
               </div>
             </div>
@@ -150,7 +150,7 @@ export default function OnboardingOverlay() {
                 <select
                   value={form.objective}
                   onChange={(event) => onboarding.updateForm({ objective: event.target.value })}
-                  className={`${inputClass} select-arrow appearance-none pr-10`}
+                  className={`${inputClass} select-arrow appearance-none pr-10`} aria-label="Objetivo no app"
                 >
                   {onboarding.objectives.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -162,7 +162,7 @@ export default function OnboardingOverlay() {
               <label className="block">
                 <FieldLabel>
                   Escolaridade{' '}
-                  <span className="font-bold normal-case tracking-normal opacity-60">
+                  <span className="font-medium normal-case tracking-normal text-duo-text/70 dark:text-duo-text-dark/60">
                     (sugerida pela idade)
                   </span>
                 </FieldLabel>
@@ -171,7 +171,7 @@ export default function OnboardingOverlay() {
                   onChange={(event) =>
                     onboarding.updateForm({ schooling: event.target.value, schoolingTouched: true })
                   }
-                  className={`${inputClass} select-arrow appearance-none pr-10`}
+                  className={`${inputClass} select-arrow appearance-none pr-10`} aria-label="Objetivo no app"
                 >
                   {onboarding.schoolingOptions.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -183,9 +183,9 @@ export default function OnboardingOverlay() {
             </div>
 
             <fieldset>
-              <legend className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 mb-2">
+              <legend className="text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65 mb-2">
                 Temas preferidos{' '}
-                <span className="font-bold normal-case tracking-normal opacity-60">
+                <span className="font-medium normal-case tracking-normal text-duo-text/70 dark:text-duo-text-dark/60">
                   (até 3, opcional)
                 </span>
               </legend>
@@ -229,27 +229,26 @@ export default function OnboardingOverlay() {
         {step === 2 && (
           <div className="p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-4">
-              <img
-                src={onboarding.avatarPreview || onboarding.formMascot}
-                alt="Prévia do seu vaga-lume"
-                width="112"
-                height="112"
-                className="w-28 h-28 shrink-0 mascot"
-              />
+                <img
+                  src={onboarding.avatarPreview || onboarding.formMascot}
+                  alt="Prévia do avatar"
+                  width="112"
+                  height="112"
+                  className="w-28 h-28 shrink-0"
+                />
               <div className="min-w-0">
-                <h1 className="font-extrabold text-xl sm:text-2xl leading-tight">
-                  Crie seu vaga-lume
+                <h1 className="font-semibold text-xl sm:text-2xl leading-tight text-duo-text dark:text-duo-text-dark">
+                  Personalize seu avatar
                 </h1>
-                <p className="text-xs sm:text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 leading-snug">
-                  Roupas e acessórios mudam só o seu avatar: não alteram seu nível nem o conteúdo
-                  dos desafios.
+                <p className="text-sm font-medium text-duo-text/75 dark:text-duo-text-dark/65 leading-snug">
+                  A personalização é visual e não altera o nível nem o conteúdo das atividades.
                 </p>
               </div>
             </div>
 
             {onboarding.avatarOptions.map((group) => (
               <fieldset key={group.id}>
-                <legend className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 mb-2">
+                <legend className="text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65 mb-2">
                   {group.label}
                 </legend>
                 <div className="flex flex-wrap gap-2">
@@ -294,10 +293,10 @@ export default function OnboardingOverlay() {
         {step === 3 && (
           <div className="p-5 sm:p-6 space-y-4">
             <div>
-              <h1 className="font-extrabold text-xl sm:text-2xl leading-tight">
+              <h1 className="font-semibold text-xl sm:text-2xl leading-tight text-duo-text dark:text-duo-text-dark">
                 Qual quadro vamos começar?
               </h1>
-              <p className="text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+              <p className="text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                 Você poderá trocar depois.
               </p>
             </div>
@@ -317,7 +316,7 @@ export default function OnboardingOverlay() {
                   </span>
                   <span className="min-w-0">
                     <span className="block font-extrabold">{boardLabel(board.kind)}</span>
-                    <span className="block text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+                    <span className="block text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                       {boardDescription(board.kind)}
                     </span>
                   </span>
@@ -340,7 +339,7 @@ export default function OnboardingOverlay() {
         )}
 
         {DISPLAY_STEPS.includes(step) && (
-          <div className="px-5 sm:px-6 pb-5 text-center text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+          <div className="px-5 sm:px-6 pb-5 text-center text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             Etapa {step} de 4
           </div>
         )}
@@ -357,7 +356,7 @@ const secondaryButton =
 
 function FieldLabel({ children }) {
   return (
-    <span className="block text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 mb-1">
+    <span className="block text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65 mb-1">
       {children}
     </span>
   );

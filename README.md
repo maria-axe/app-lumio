@@ -1,11 +1,11 @@
 # Lumio
 
 <p align="center">
-  <img src="frontend/public/img/logo.svg?v=2" alt="Lumio — aprenda se divertindo" width="360" />
+  <img src="frontend/public/img/logo.svg?v=2" alt="Lumio — plataforma de estudos com IA" width="360" />
 </p>
 
 <p align="center">
-  <strong>Aprenda se divertindo, um quadro por vez.</strong> Um MVP local de estudos com IA, organizado em <strong>quadros</strong>.
+  <strong>Plataforma de estudos com IA.</strong> MVP local para prática de idiomas e conteúdos escolares, organizado em <strong>quadros</strong>.
 </p>
 
 > **Resumo:** React + Express, sem banco e sem login. O perfil fica no `localStorage`; o conteúdo é gerado pelo Gemini, com fallback automático para Groq. As chaves de API ficam apenas no servidor.
@@ -20,6 +20,7 @@ Quadros atuais:
 | `curiosidades` | Curiosidades | 10 perguntas de cultura geral |
 | `dialogos` | Diálogos | conversa entre duas pessoas com 2 perguntas de compreensão |
 | `memoria` | Memória | jogo de pares palavra ↔ significado com desenhos SVG locais; sem IA na rodada, mas com teste de nível |
+| `caca-palavras` | Caça-Palavras | encontrar palavras na grade para treinar vocabulário (sem IA na rodada) |
 
 Idiomas: Inglês, Espanhol e Francês. Nível CEFR por idioma: `A1`–`C2`, limitado pela idade do perfil. Gamificação com XP, ofensiva e meta diária, também por matéria/sujeito.
 
@@ -29,15 +30,15 @@ Idiomas: Inglês, Espanhol e Francês. Nível CEFR por idioma: `A1`–`C2`, limi
 
 ```mermaid
 flowchart LR
-  A["Estudante"] --> B["Onboarding"]
+  A["Estudante"] --> B["Onboarding (modal)"]
   B --> C["Home / quadros"]
   C --> D{"É idioma?"}
   D -- sim --> E["PlacementGate"]
   D -- não --> F["Board"]
   E --> F
   F --> G["lib/api.js"]
-  G --> H["Express routes"]
-  H --> I["services + prompts"]
+  G --> H["Express route / Worker"]
+  H --> I["api-handlers + services"]
   I --> J["Gemini"]
   J -- falha ou cota --> K["Groq"]
   F --> L["ProgressContext"]
@@ -75,7 +76,7 @@ flowchart LR
 
 | Ferramenta | Versão / forma de uso | Papel no Lumio | Onde ver |
 |---|---|---|---|
-| Node.js | `>=20.3` — validado em `22.19.0` | runtime do backend, build do Vite e APIs nativas (`fetch`, `AbortSignal.any`) | `package.json`, `server/` |
+| Node.js | `>=20.3` — validado em `22.19.0` | runtime do backend, build do Vite e APIs nativas (`fetch`, `AbortSignal`) | `package.json`, `server/` |
 | Express | `^4.19.2` | API REST, `express.json`, `express.static` e rota `/board/:id` | `server/index.js` |
 | dotenv | `^16.4.5` | carrega `.env` no startup do servidor | `server/index.js` |
 | React | `^18.3.1` | interface em componentes e contexts | `frontend/src/` |
@@ -87,12 +88,12 @@ flowchart LR
 | Autoprefixer | `^10.4.20` | compatibilidade de CSS | `frontend/postcss.config.js` |
 | Google Gemini API | REST `generativelanguage.googleapis.com/v1beta` | geração de chat, quiz, matérias, curiosidades, diálogos e placement | `server/services/gemini-client.js` |
 | Groq API | REST OpenAI-compatible `api.groq.com/openai/v1/chat/completions` | fallback quando Gemini falha ou está sem cota | `server/services/groq-client.js` |
-| Web Speech API | `speechSynthesis` | narração/ listening no navegador | `frontend/src/lib/sound.js` |
+| Web Speech API | `speechSynthesis` / `SpeechRecognition` | narração (listening) e captura de fala (speaking) no navegador | `frontend/src/lib/sound.js` |
 | Web Audio API | `AudioContext` | efeitos de acerto, erro e vitória | `frontend/src/lib/sound.js` |
 | `localStorage` | API nativa | perfil, XP, níveis, tema, som e estado dos quadros | `frontend/src/lib/storage.js` |
-| `node:crypto` | `createHmac`, `timingSafeEqual` | token HMAC do teste de nível | `server/services/placement.js` |
-| Helmet | `^8.3.0` | headers de segurança (CSP, HSTS, `nosniff`, `frame-ancestors`) no Express e no Worker | `server/index.js`, `worker/index.js` |
-| express-rate-limit | `^8.7.5` | limite de requisições por IP em `/api/*` | `server/index.js` |
+| `node:crypto` (Web Crypto) | HMAC SHA-256 | token assinado do teste de nível (sem expor gabarito) | `server/services/placement.js` |
+| Helmet | `^8.3.0` | headers de segurança (CSP, `nosniff`, frame/referrer policy) no Express | `server/index.js` |
+| express-rate-limit | `^8.7.5` | limite de requisições por IP em `/api/*` (Express) | `server/index.js` |
 | ESLint | `^9.39.5` | lint de backend e frontend com regras de React/Hooks | `eslint.config.js` |
 | Prettier | `^3.10.2` | formatação consistente de código | `.prettierrc.json` |
 
@@ -106,8 +107,8 @@ Use esta tabela para localizar uma decisão, copiar o padrão ou estudar o porqu
 
 | Tema | Onde está | O que foi feito | Como aplicar em outro projeto |
 |---|---|---|---|
-| Shell em colunas | `AppShell.jsx`, `Sidebar.jsx`, `Topbar.jsx`, `Footer.jsx` | sidebar full-height própria; topbar/footer na coluna de conteúdo; hambúrguer só no mobile | prefira `flex` com coluna lateral e coluna de conteúdo em vez de `padding-left` global |
-| Navegação sem router | `UiContext.jsx` | rotas `/` e `/board/:id` via History API (`pushState`, `popstate`) | centralize `route`/`activeBoard` num context e sincronize com a URL |
+| Shell minimal | `AppShell.jsx`, `Topbar.jsx` | topbar fixa + conteúdo; sem sidebar/menu lateral; Home como launcher de atividades | prefira shell simples e previsível; navegação principal visível sem gaveta |
+| Navegação sem router | `NavigationContext.jsx` (+ `useUi`) | rotas `/` e `/board/:id` via History API (`pushState`, `popstate`) | centralize `route`/`activeBoard` num context e sincronize com a URL |
 | Onboarding adaptativo | `OnboardingOverlay.jsx`, `student-context.js` | perfil normalizado e injetado em todos os prompts | sanitize e transforme perfil em contexto antes de montar o prompt |
 | Teste de nível | `PlacementGate.jsx`, `PlacementContext.jsx`, `routes/placement.js`, `services/placement.js` | 6 perguntas `A1`–`C2`, token HMAC sem gabarito, clamp por idade | nunca envie respostas corretas ao cliente; use HMAC + TTL |
 | Instalação PWA | `InstallPrompt.jsx`, `installPrompt.js` | captura `beforeinstallprompt`, mostra faixa compacta no topo e chama `prompt()` no clique; `Agora não` adia 7 dias | guarde o evento e só chame `prompt()` em resposta a gesto do usuário |
@@ -116,7 +117,7 @@ Use esta tabela para localizar uma decisão, copiar o padrão ou estudar o porqu
 | Progresso da rodada | `BoardUi.jsx`, boards de pergunta | barra avança e fica verde só após `Verificar`; `answered` separado de `current` | meça conclusão, não carregamento da pergunta |
 | Chamadas de IA | `api.js`, `routes/*`, `services/*`, `gemini-client.js`, `groq-client.js` | fetch centralizado, validação HTTP, prompt/schema/parser no service, fallback Gemini → Groq | mantenha controller/route fino e regra de negócio no service |
 | Qualidade das perguntas | `question-check.js` | validação de acento, sinal de `?` e redação antes de responder | trate saída de LLM como dado não confiável |
-| Memória sem IA | `memory-decks.js`, `WordArt.jsx`, `MemoriaBoard.jsx` | decks locais, pares com mesmo SVG nas duas cartas, rotação via `memory_seen` | use estado local quando a rodada não precisar de geração |
+| Memória/Caça-palavras sem IA | `memory-decks.js`, `word-search.js`, `WordArt.jsx`, `MemoriaBoard.jsx`, `CacaPalavrasBoard.jsx` | rodadas locais (decks/grade), sem custo de IA | use estado local quando a rodada não precisar de geração |
 | XP e metas | `ProgressContext.jsx` | progresso agregado por `subject`, datas locais, bônus de rodada | separe estado por domínio e agregue no getter |
 | Áudio e voz | `sound.js` | Web Audio para efeitos, `speechSynthesis` para narração e `SpeechRecognition` para responder speaking | isole APIs do navegador num módulo e exponha funções simples |
 | Tema e acessibilidade | `styles.css`, `tailwind.config.js` | `darkMode: 'class'`, tokens de acento e `prefers-reduced-motion` | coloque tokens em CSS e não espalhe cores hardcoded |
@@ -127,7 +128,7 @@ Use esta tabela para localizar uma decisão, copiar o padrão ou estudar o porqu
 ## Roteiro de estudo
 
 1. **Suba o projeto**: `npm install`, `cp .env.example .env`, preencha uma chave e rode `npm run server:dev` + `npm run dev`.
-2. **Entenda o mapa**: leia `frontend/src/lib/constants.js` e veja os seis boards em `CORE_BOARDS`.
+2. **Entenda o mapa**: leia `frontend/src/lib/constants.js` e veja os boards em `CORE_BOARDS` (inclui caça-palavras).
 3. **Siga uma requisição**: de `ChatBoard.jsx` → `lib/api.js` → `server/routes/chat.js` → `server/services/gemini.js` → `gemini-client.js`.
 4. **Estude o gate**: leia `PlacementGate.jsx`, depois `POST /api/placement/start` e `/finish`. Compare o token com o gabarito que **não** vai para o browser.
 5. **Estude resiliência**: em `gemini-client.js`, observe retry, timeout, abort e a passagem para `groq-client.js`.
@@ -240,7 +241,7 @@ O mascote é **Lumi**, um vaga-lume: o halo, as antenas e a faísca representam 
   <img src="frontend/public/img/app-icon.svg" alt="Ícone do Lumio com Lumi" width="72" />
 </p>
 
-Os SVGs são locais e versionados em `frontend/public/img/`. A mesma linguagem visual aparece no favicon, nos logos e no avatar gerado por `avatar.js`; nos logos, Lumi usa o boneco adulto azul sem roupa ou acessório e segura um livro no lugar da camiseta. Não há screenshots versionados; os assets acima são exatamente os usados pelo app.
+Os SVGs são locais e versionados em `frontend/public/img/`. A mesma linguagem visual aparece no favicon, nos logos e no avatar gerado por `avatar.js`. O layout atual usa paleta neutra com acento azul e foco visível para acessibilidade (modo claro com contraste reforçado). Não há screenshots versionados; os assets acima são os usados pelo app.
 
 ---
 
@@ -303,20 +304,21 @@ app-lumio/
 │       │   ├── sound.js            # Web Audio + Web Speech API
 │       │   ├── placement.js        # regras do teste de nível
 │       │   ├── memory-decks.js     # decks locais do jogo de memória
+│       │   ├── word-search.js      # geração local do caça-palavras
 │       │   ├── installPrompt.js    # beforeinstallprompt + popup de instalação
 │       │   └── storage.js          # wrappers do localStorage
 │       ├── contexts/
 │       │   ├── AppProviders.jsx
+│       │   ├── PreferencesContext.jsx
+│       │   ├── LevelsContext.jsx
+│       │   ├── NavigationContext.jsx
+│       │   ├── UiContext.jsx       # composição (compat)
 │       │   ├── OnboardingContext.jsx
-│       │   ├── UiContext.jsx
 │       │   ├── PlacementContext.jsx
 │       │   └── ProgressContext.jsx
 │       └── components/
 │           ├── AppShell.jsx
-│           ├── Sidebar.jsx
 │           ├── Topbar.jsx
-│           ├── MobileMenu.jsx
-│           ├── Footer.jsx
 │           ├── HomePage.jsx
 │           ├── InstallPrompt.jsx
 │           ├── SplashScreen.jsx
@@ -325,6 +327,7 @@ app-lumio/
 │           ├── BoardPage.jsx
 │           ├── BoardUi.jsx
 │           ├── ClearBoardButton.jsx
+│           ├── ErrorBoundary.jsx
 │           ├── Icons.jsx
 │           ├── ChatBoard.jsx
 │           ├── QuizBoard.jsx
@@ -332,6 +335,7 @@ app-lumio/
 │           ├── CuriosidadesBoard.jsx
 │           ├── DialogosBoard.jsx
 │           ├── MemoriaBoard.jsx
+│           ├── CacaPalavrasBoard.jsx
 │           └── WordArt.jsx             # desenhos SVG locais dos pares de memória
 │
 ├── .env                            # segredos locais (não versionar)
@@ -430,19 +434,20 @@ No celular, abra a URL do Worker e use `Adicionar à tela inicial` (Safari) ou `
 ```text
 Navegador
   React 18 (frontend/dist/)
-    contexts: Onboarding, Ui, Placement, Progress
-    components: AppShell, Sidebar, Topbar, MobileMenu, Footer, BoardPage, BoardUi, PlacementGate, OnboardingOverlay, ClearBoardButton, Icons, WordArt, seis boards
-    lib: api, avatar, constants, profile, sound, placement, memory-decks, storage
+    contexts: Preferences, Levels, Navigation, Onboarding, Placement, Progress (+ UiContext compat)
+    components: AppShell, Topbar, HomePage, BoardPage, BoardUi, PlacementGate, OnboardingOverlay, boards
+    lib: api, avatar, constants, profile, sound, placement, memory-decks, word-search, storage
   localStorage
         |
-        | POST /api/< board >
+        | POST /api/<board>
         v
-Express (server/index.js)
-  routes/*        -> validação HTTP e erro
-  services/*      -> prompt, schema, parser, regra de negócio
-  gemini-client   -> modelos Gemini, fallback para Groq, timeout, parse
-  groq-client     -> chat completions, schema JSON, fallback de modelos
-  student-context -> adaptação ao perfil
+Express (server/index.js)  OU  Cloudflare Worker (worker/)
+  routes/* (Express) / worker/api.js
+        -> server/api-handlers.js (validação/contrato compartilhado)
+        -> services/* (prompt, schema, parser, regra)
+        -> gemini-client.js -> Groq fallback
+  local: rate limit + helmet + signalFromRequest (abort no disconnect)
+  worker: rate limit por IP + security headers
         |
         +--> Google Gemini API
         `--> Groq API (quando GROQ_API_KEY existe)
@@ -458,17 +463,18 @@ O navegador nunca chama Gemini ou Groq diretamente. As chaves ficam apenas no se
 
 | Rota | Significado |
 |---|---|
-| `/` | home: sidebar full-height no desktop, expansível com labels e botão de fechar; reabertura por alça na borda esquerda; topbar e footer na coluna de conteúdo, sem sobrepor a sidebar; menu hambúrguer no mobile, hero "Continuar de onde parou" e grid de quadros |
+| `/` | home: launcher com "Continuar" + grid de atividades (sem sidebar/footer informativo) |
 | `/board/chat` | quadro Chat |
 | `/board/quiz` | quadro Idiomas |
 | `/board/materias` | quadro Matérias |
 | `/board/curiosidades` | quadro Curiosidades |
 | `/board/dialogos` | quadro Diálogos |
 | `/board/memoria` | quadro Memória |
+| `/board/caca-palavras` | quadro Caça-Palavras |
 
-`express.static(frontend/dist/)` serve `index.html` em `/` e `/index.html`; `GET /board/:id` é a única rota explícita da SPA. Não existe catch-all/fallback genérico para qualquer path. Navegação usa History API via `UiContext` (`history.pushState`/`replaceState` e `popstate`).
+`express.static(frontend/dist/)` serve o build; `GET *` faz fallback para `index.html` (SPA). Navegação usa History API via `NavigationContext` (`history.pushState`/`replaceState` e `popstate`).
 
-A topbar tem altura fixa `h-16` (`Topbar.jsx`); o footer é flexível (`min-h-10 shrink-0`, `Footer.jsx`) e ambos ficam na coluna de conteúdo. Em `/board/:id`, o painel usa `h-[calc(100vh-8.75rem)]` no mobile e `lg:h-[calc(100vh-8.5rem)]` (`BoardPage.jsx`).
+A topbar é sticky (`Topbar.jsx`); não há sidebar/footer. Em `/board/:id`, o board ocupa a área útil (`BoardPage.jsx`) com header enxuto e botão de voltar.
 
 ### Registry dos quadros
 
@@ -482,6 +488,7 @@ A topbar tem altura fixa `h-16` (`Topbar.jsx`); o footer é flexível (`min-h-10
   { id: 'curiosidades',  kind: 'curiosidades',  subject: 'curiosidades' },
   { id: 'dialogos',      kind: 'dialogos',      subject: 'english' },
   { id: 'memoria',       kind: 'memoria',       subject: 'english' },
+  { id: 'caca-palavras', kind: 'caca-palavras', subject: 'english' },
 ]
 ```
 
@@ -627,20 +634,12 @@ export const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 
 ### Contexts
 
-#### `UiContext`
+`AppProviders.jsx` compõe: `Onboarding -> Preferences -> Levels -> Navigation -> Placement -> Progress`.
 
-- `boards`: seis boards canônicos;
-- `activeBoard`: `{ id, subject, kind }` ou `null`;
-- `route`: `'home' | 'board'`;
-- `lastBoardId` e getter `continueBoard`;
-- `levels`: nível CEFR por idioma;
-- `levelAllowed(level)` e `levelOptions()`;
-- `theme`, `sound`, `sidebarOpen`, `mobileMenuOpen`;
-- `subject(id)`, `materia(id)`, `level(subject)`, `setLevel(subject, level)`;
-- `setBoardSubject(board, subject)` → salva em `boards_list`;
-- `openBoard(boardOrId)`, `goHome()`, `closeBoard()`, `syncFromLocation()`; `closeMobileMenu()`/`toggleMobileMenu()`; `openSidebar()`/`closeSidebar()`;
-- `toggleTheme()`, `toggleSound()`;
-- escuta `popstate`.
+- **`usePreferences()`** (`PreferencesContext`): `theme`, `sound`, `toggleTheme/toggleSound` (persistidos).
+- **`useLevels()`** (`LevelsContext`): `levels`, `level()`, `levelAllowed()`, `setLevel()`, `levelOptions()` (limite por idade).
+- **`useNavigation()`** (`NavigationContext`): `boards`, `activeBoard`, `route`, `lastBoardId/continueBoard`, `openBoard/goHome/closeBoard`, `setBoardSubject()`, `syncFromLocation()`.
+- **`useUi()`** (`UiContext`): hook de compatibilidade que agrega `Preferences + Navigation + Levels`.
 
 `SUBJECTS` em `frontend/src/lib/constants.js` inclui `label`, `flag`, `greeting`, `speechLang` e `type: 'language'`. `MATERIAS` é `{ portugues, matematica, historia, geografia, ciencias }`.
 
@@ -858,7 +857,7 @@ Validação: exatamente 2 speakers, 6 turns alternando `0,1,0,1,0,1`, 2 question
 | `progress` | `{ subjects: { <subject>: { xp, streak, ... } } }` |
 | `theme` | `light` ou `dark` |
 | `sound` | `on` ou `off` |
-| `sidebar_open` | `open` ou `closed`; estado da sidebar no desktop |
+| `sidebar_open` | `open` ou `closed` (legado; sem sidebar na UI atual) |
 | `board_languages` | legado; lido como fallback, não escrito pelo fluxo atual |
 
 O botão **Limpar quadro** está no cabeçalho de qualquer quadro. Ele pede confirmação e limpa só o estado daquele quadro: no chat apaga o histórico do idioma atual; nos demais reinicia a rodada e descarta as perguntas já usadas na sessão; em `memoria` reinicia o jogo com novas palavras/desenhos sem apagar `memory_best` nem `memory_seen`. Não apaga perfil, XP global, níveis, tema, som, `last_board`, `boards_list`, `placement` nem dados de outros quadros. Não recarrega a página nem volta para a home. Não apaga nada no servidor; não há banco nem conta de usuário.
@@ -962,10 +961,10 @@ Edite `OBJECTIVE_LABELS`, `SCHOOLING_LABELS`, `INTEREST_LABELS`, `AGE_BANDS` em 
 - [ ] Testes automatizados
 - [ ] Contas de usuário e histórico em banco
 - [ ] Feedback real de pronúncia
-- [ ] CSP, rate limiting e autenticação para produção
+- [ ] CSP mais restrita (nonce/hash), rate limit distribuído no Worker e autenticação para produção
 - [x] Migração React: scaffold Vite, Tailwind build e proxy `/api`
 - [x] Tokens CSS e contexts `Onboarding`, `Ui`, `Placement` e `Progress`
-- [x] Shell, onboarding com avatar, home e seis boards
+- [x] Shell, onboarding com avatar, home e boards (chat, idiomas, matérias, curiosidades, diálogos, memória, caça-palavras)
 - [x] Express servindo somente `frontend/dist/`; remoção da UI Alpine
 - [x] Botão **Limpar quadro** com escopo por board
 - [x] Teste de nivelamento para `chat`, `quiz`, `dialogos` e `memoria`, com token HMAC e resultado persistido
@@ -979,7 +978,7 @@ O frontend React é o único frontend do projeto.
 - `frontend/` contém Vite 8, React 18, Tailwind 3 via PostCSS e os SVGs do app.
 - `src/lib/` tem `storage.js`, `placement.js`, `memory-decks.js`, `avatar.js`, `profile.js`, `constants.js`, `api.js`, `sound.js` e `installPrompt.js`.
 - `src/contexts/` tem `OnboardingProvider`, `UiProvider`, `PlacementProvider` e `ProgressProvider`.
-- `src/components/` tem `AppShell`, `Sidebar`, `Topbar`, `MobileMenu`, `Footer`, `OnboardingOverlay`, `PlacementGate`, `InstallPrompt`, `SplashScreen`, `HomePage`, `BoardPage`, `BoardUi`, `Icons`, `ClearBoardButton`, `WordArt` e os seis boards.
+- `src/components/` tem `AppShell`, `Topbar`, `HomePage`, `BoardPage`, `BoardUi`, `OnboardingOverlay`, `PlacementGate`, `InstallPrompt`, `SplashScreen`, `ErrorBoundary`, `ClearBoardButton`, `Icons`, `WordArt` e os boards (inclui `CacaPalavrasBoard`). `Sidebar.jsx`/`MobileMenu.jsx`/`Footer.jsx` podem existir como legado, mas não fazem parte do shell atual.
 - `src/styles.css` traz os tokens de tema, acentos dos boards, animações e estados de reduced motion.
 - `npm run dev` sobe o Vite em `5173` e faz proxy de `/api` para o Express em `3000` (`npm run server:dev`).
 - `npm run frontend:build` gera `frontend/dist/`; `npm start` serve esse build.

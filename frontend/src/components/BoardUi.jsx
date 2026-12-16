@@ -6,27 +6,26 @@ const CONFETTI = Array.from({ length: 28 }, (_, index) => ({
   delay: (index % 7) * 90,
   duration: 1200 + (index % 5) * 250,
   rotate: (index * 47) % 360,
-  color: ['#58CC02', '#1CB0F6', '#FFC800', '#FF4B4B', '#CE82FF'][index % 5],
+  color: ['#1CB0F6', '#7DD3FC', '#0B6FA8', '#BAE6FD', '#38BDF8'][index % 5],
 }));
 
 const OPTION_ACCENTS = {
   blue: {
     selected: 'border-duo-blue bg-duo-blue/10',
     badge: 'border-duo-blue bg-duo-blue text-white',
-    hover: 'hover:border-duo-blue',
+    hover: 'hover:border-duo-blue/60',
   },
   teal: {
-    selected: 'border-[#00A6A6] bg-[#00A6A6]/10',
-    badge: 'border-[#00A6A6] bg-[#00A6A6] text-white',
-    hover: 'hover:border-[#00A6A6]',
+    selected: 'border-duo-blue bg-duo-blue/10',
+    badge: 'border-duo-blue bg-duo-blue text-white',
+    hover: 'hover:border-duo-blue/60',
   },
 };
 
 export const primaryButton =
-  'btn-action w-full bg-duo-blue text-white font-extrabold uppercase tracking-wide text-sm rounded-2xl border-b-4 border-duo-blue-dark px-6 py-3 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0';
+  'action-primary w-full font-semibold tracking-wide text-sm px-5 py-3 transition disabled:opacity-40 disabled:cursor-not-allowed';
 
-export const tealButton =
-  'btn-action w-full bg-[#00A6A6] text-white font-extrabold uppercase tracking-wide text-sm rounded-2xl border-b-4 border-[#007F7F] px-6 py-3 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0';
+export const tealButton = primaryButton;
 
 export function LoadingState({ mascot, title, hint }) {
   return (
@@ -37,7 +36,7 @@ export function LoadingState({ mascot, title, hint }) {
       <img src={mascot} alt="" width="56" height="56" className="w-14 h-14 mascot mascot-loading" />
       <p className="font-extrabold">{title}</p>
       {hint && (
-        <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">{hint}</p>
+        <p className="text-sm text-duo-text/75 dark:text-duo-text-dark/65">{hint}</p>
       )}
     </div>
   );
@@ -47,7 +46,7 @@ export function ErrorState({ error, onRetry, teal = false }) {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
       <div
-        className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold max-w-sm"
+        className="bg-duo-red/10 border border-duo-red/40 text-duo-red rounded-xl px-4 py-3 text-sm font-semibold max-w-sm"
         role="alert"
       >
         {error}
@@ -85,12 +84,12 @@ export function MascotBubble({ mascot, children }) {
   return (
     <div className="flex items-start gap-2">
       <div
-        className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
+        className="w-9 h-9 rounded-lg bg-duo-blue/10 border border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
         aria-hidden="true"
       >
         <img src={mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
       </div>
-      <div className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3 text-sm font-bold leading-relaxed transition-colors">
+      <div className="bg-white/70 dark:bg-white/[0.03] border border-duo-border dark:border-duo-border-dark rounded-xl rounded-bl-sm px-4 py-3 text-sm leading-relaxed text-duo-text dark:text-duo-text-dark">
         {children}
       </div>
     </div>
@@ -121,12 +120,12 @@ export function RoundProgress({
 
   return (
     <div
-      className={`px-4 sm:px-5 border-b-2 border-duo-border dark:border-duo-border-dark transition-colors ${compact ? 'py-1.5 sm:py-2.5' : 'py-2.5'}`}
+      className={`px-4 sm:px-5 border-b border-duo-border dark:border-duo-border-dark transition-colors ${compact ? 'py-1.5 sm:py-2.5' : 'py-2.5'}`}
     >
       <div
-        className={`flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50 ${compact ? 'mb-1 sm:mb-1.5' : 'mb-1.5'}`}
+        className={`flex items-center justify-between text-xs font-medium uppercase tracking-[0.12em] text-duo-text/75 dark:text-duo-text-dark/60 ${compact ? 'mb-1 sm:mb-1.5' : 'mb-1.5'}`}
       >
-        <span className={goalReached ? 'text-duo-green' : ''} title={`Meta diária de ${label}`}>
+        <span className={goalReached ? 'text-duo-blue' : ''} title={`Meta diária de ${label}`}>
           Meta {state.todayXp}/{state.dailyGoal} XP
         </span>
         <span>
@@ -134,7 +133,7 @@ export function RoundProgress({
         </span>
       </div>
       <div
-        className={`${compact ? 'h-2.5 sm:h-3.5' : 'h-3.5'} rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden transition-shadow duration-300 ${goalReached ? 'bar-goal-glow' : ''}`}
+        className={`${compact ? 'h-2 sm:h-2.5' : 'h-2.5'} rounded-full bg-duo-border/80 dark:bg-duo-border-dark overflow-hidden ${goalReached ? 'bar-goal-glow' : ''}`}
         role="progressbar"
         aria-label={`Progresso de ${label}`}
         aria-valuemin={0}
@@ -143,7 +142,7 @@ export function RoundProgress({
       >
         <div
           ref={barRef}
-          className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${done > 0 || goalReached ? 'bg-duo-green' : barClass}`}
+          className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${done > 0 || goalReached ? 'bg-duo-blue' : barClass}`}
           style={{ width: `${(done / total) * 100}%` }}
         />
       </div>
@@ -156,19 +155,19 @@ export function Options({ options, selected, checked, correctIndex, onChoose, ac
 
   const optionClass = (index) => {
     if (checked) {
-      if (index === correctIndex) return 'border-duo-green bg-duo-green/10 text-duo-green';
-      if (index === selected) return 'border-duo-red bg-duo-red/10 text-duo-red';
-      return 'border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark opacity-60';
+      if (index === correctIndex) return 'border-duo-green/60 bg-duo-green/10 text-duo-green';
+      if (index === selected) return 'border-duo-red/60 bg-duo-red/10 text-duo-red';
+      return 'border-duo-border dark:border-duo-border-dark bg-white/40 dark:bg-white/[0.02] opacity-60';
     }
-    if (index === selected) return `border-2 ${styles.selected}`;
-    return `border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark ${styles.hover}`;
+    if (index === selected) return `border ${styles.selected}`;
+    return `border border-duo-border dark:border-duo-border-dark bg-white/60 dark:bg-white/[0.02] ${styles.hover}`;
   };
 
   const badgeClass = (index) => {
     if (checked && index === correctIndex) return 'border-duo-green bg-duo-green text-white';
     if (checked && index === selected) return 'border-duo-red bg-duo-red text-white';
-    if (index === selected) return `border-2 ${styles.badge}`;
-    return 'border-duo-border dark:border-duo-border-dark text-duo-text/60 dark:text-duo-text-dark/60';
+    if (index === selected) return `border ${styles.badge}`;
+    return 'border-duo-border dark:border-duo-border-dark text-duo-text/75 dark:text-duo-text-dark/65';
   };
 
   return (
@@ -180,10 +179,10 @@ export function Options({ options, selected, checked, correctIndex, onChoose, ac
           onClick={() => onChoose(index)}
           disabled={checked}
           data-option
-          className={`w-full flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition disabled:cursor-default ${optionClass(index)}`}
+          className={`w-full flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition disabled:cursor-default ${optionClass(index)}`}
         >
           <span
-            className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${badgeClass(index)}`}
+            className={`w-7 h-7 rounded-md border border-duo-border dark:border-duo-border-dark flex items-center justify-center text-xs font-semibold shrink-0 transition-colors ${badgeClass(index)}`}
           >
             {index + 1}
           </span>
@@ -214,12 +213,12 @@ export function Feedback({
 
   return (
     <div
-      className={`px-4 sm:px-5 py-3 border-t-2 transition-colors ${
+      className={`px-4 sm:px-5 py-3 border-t transition-colors ${
         checked
           ? isCorrect
-            ? 'bg-duo-green/10 border-duo-green/40'
-            : 'bg-duo-red/10 border-duo-red/40'
-          : 'bg-white dark:bg-duo-surface-dark border-duo-border dark:border-duo-border-dark'
+            ? 'bg-duo-green/[0.07] border-duo-green/30'
+            : 'bg-duo-red/[0.07] border-duo-red/30'
+          : 'bg-white/60 dark:bg-duo-surface-dark/60 border-duo-border dark:border-duo-border-dark'
       }`}
     >
       <Announce message={announcement} />
@@ -237,20 +236,20 @@ export function Feedback({
         ) : (
           <>
             <div
-              className={`flex items-center gap-2 font-extrabold ${isCorrect ? 'text-duo-green' : 'text-duo-red'}`}
+              className={`flex items-center gap-2 font-semibold ${isCorrect ? 'text-duo-green' : 'text-duo-red'}`}
             >
               <FeedbackIcon correct={isCorrect} />
-              <span>{isCorrect ? 'Correto!' : 'Quase!'}</span>
+              <span>{isCorrect ? 'Correto' : 'Quase'}</span>
             </div>
             {isCorrect && xpGain > 0 && (
-              <span className="inline-block text-xs font-extrabold text-duo-green bg-duo-green/10 border-2 border-duo-green/40 rounded-full px-2 py-0.5 xp-pop">
+              <span className="inline-block text-xs font-semibold text-duo-green bg-duo-green/10 border border-duo-green/30 rounded-md px-2 py-0.5 xp-pop">
                 +{xpGain} XP
               </span>
             )}
             {noteBlock ? (
-              <div className="rounded-2xl bg-white/70 dark:bg-duo-surface-dark/70 border-2 border-duo-border dark:border-duo-border-dark px-4 py-3">
+              <div className="rounded-xl bg-white/60 dark:bg-white/[0.03] border border-duo-border dark:border-duo-border-dark px-4 py-3">
                 {noteLabel && (
-                  <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 mb-1">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55 mb-1">
                     {noteLabel}
                   </p>
                 )}
@@ -260,7 +259,7 @@ export function Feedback({
               <>
                 <p className="text-sm font-semibold">{explanation}</p>
                 {note && (
-                  <p className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+                  <p className="text-sm text-duo-text/75 dark:text-duo-text-dark/65">
                     {noteLabel}: {note}
                   </p>
                 )}
@@ -326,7 +325,7 @@ export function RoundResult({
       <TrophyIcon />
       <div>
         <p className="font-extrabold text-xl">{title}</p>
-        <p className="font-bold text-duo-text/60 dark:text-duo-text-dark/60">
+        <p className="font-bold text-duo-text/75 dark:text-duo-text-dark/65">
           {variant === 'xp' ? (
             <>
               Você acertou <span className="text-duo-green">{score}</span> de {total}
@@ -345,7 +344,7 @@ export function RoundResult({
           <>
             <Stat label="XP" value={`+${roundXp}`} valueClass="text-duo-green" />
             <Stat
-              label="Ofensiva"
+              label="Sequência"
               value={state.streak}
               valueClass="flex items-center justify-center gap-1"
               withFlame
@@ -360,11 +359,11 @@ export function RoundResult({
           <>
             <Stat label="Acertos" value={score} valueClass="text-duo-green" />
             <Stat label="Erros" value={total - score} valueClass="text-duo-red" />
-            <Stat label="Aproveitamento" value={`${accuracy}%`} valueClass="text-duo-blue" />
+            <Stat label="Aproveitamento" value={`${accuracy}%`} valueClass="text-duo-text/90 dark:text-duo-text-dark/80" />
           </>
         )}
       </div>
-      <p className="text-xs font-extrabold text-duo-green">+{roundXp} XP nesta rodada</p>
+      <p className="text-xs font-semibold text-duo-blue">+{roundXp} XP nesta rodada</p>
       <button
         type="button"
         onClick={onRestart}
@@ -416,7 +415,7 @@ function TrophyIcon() {
 function Stat({ label, value, valueClass = '', withFlame = false }) {
   return (
     <div className="min-w-0 rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-      <p className="text-xs font-extrabold uppercase leading-tight tracking-wide text-duo-text/40 dark:text-duo-text-dark/40 break-words">
+      <p className="text-xs font-semibold uppercase leading-tight tracking-wide text-duo-text/70 dark:text-duo-text-dark/55 break-words">
         {label}
       </p>
       <p className={`font-extrabold ${valueClass}`}>
