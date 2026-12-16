@@ -1,48 +1,28 @@
 import { Router } from 'express';
-import { SUBJECTS } from '../prompts.js';
-import { generatePlacement, gradePlacement, PlacementError } from '../services/placement.js';
-import { hasAiKey, missingAiKeyError } from '../services/ai-keys.js';
+import { handlePlacementStart, handlePlacementFinish, ApiHttpError } from '../api-handlers.js';
+import { signalFromRequest } from '../request-signal.js';
 
 const router = Router();
 
 router.post('/start', async (req, res) => {
-  if (!hasAiKey()) {
-    return res.status(500).json({ error: missingAiKeyError() });
-  }
-  const apiKey = process.env.GEMINI_API_KEY;
-
-  const subject = req.body?.subject;
-  if (!Object.hasOwn(SUBJECTS, subject)) {
-    return res.status(400).json({ error: 'valid subject required' });
-  }
-
   try {
-    const result = await generatePlacement({
-      subject,
-      profile: req.body?.profile,
-      apiKey,
-      signal: req.signal,
-    });
+    const result = await handlePlacementStart(req.body, { env: process.env, signal: signalFromRequest(req, res) });
     res.json(result);
   } catch (error) {
-    if (error instanceof PlacementError) {
-      console.error('Placement start error:', error.message);
+    if (error instanceof ApiHttpError) {
       return res.status(error.status).json({ error: error.message });
     }
     console.error(error);
-    res.status(502).json({ error: 'AI request failed' });
+    res.status(500).json({ error: 'Server error' });
   }
 });
 
 router.post('/finish', async (req, res) => {
   try {
-    const result = await gradePlacement({
-      token: req.body?.token,
-      answers: req.body?.answers,
-    });
+    const result = await handlePlacementFinish(req.body, { env: process.env });
     res.json(result);
   } catch (error) {
-    if (error instanceof PlacementError) {
+    if (error instanceof ApiHttpError) {
       return res.status(error.status).json({ error: error.message });
     }
     console.error(error);

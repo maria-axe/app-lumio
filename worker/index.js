@@ -26,6 +26,10 @@ const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
 };
 
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 30;
+const rateBuckets = new Map();
+
 function withSecurityHeaders(response) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
@@ -38,6 +42,46 @@ function withSecurityHeaders(response) {
   });
 }
 
+function clientIp(request) {
+  return (
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  );
+}
+
+function checkRateLimit(request) {
+  const now = Date.now();
+  const ip = clientIp(request);
+  const bucket = rateBuckets.get(ip);
+
+  if (!bucket || bucket.resetAt <= now) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return null;
+  }
+
+  bucket.count += 1;
+  if (bucket.count <= RATE_LIMIT_MAX) return null;
+
+  const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+  return withSecurityHeaders(
+    new Response(JSON.stringify({ error: 'Too many requests' }), {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Retry-After': String(retryAfter),
+      },
+    })
+  );
+}
+
+function maybeCleanupRateBuckets(now) {
+  if (rateBuckets.size < 500) return;
+  for (const [ip, bucket] of rateBuckets) {
+    if (bucket.resetAt <= now) rateBuckets.delete(ip);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -46,6 +90,12 @@ export default {
       if (pathname === '/api/health') {
         return withSecurityHeaders(json({ status: 'ok' }));
       }
+
+      const now = Date.now();
+      maybeCleanupRateBuckets(now);
+      const limited = checkRateLimit(request);
+      if (limited) return limited;
+
       try {
         return withSecurityHeaders(await handleApi(request, env));
       } catch (error) {

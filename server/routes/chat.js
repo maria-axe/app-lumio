@@ -1,36 +1,16 @@
 import { Router } from 'express';
-import { generateReply, GeminiError } from '../services/gemini.js';
-import { hasAiKey, missingAiKeyError } from '../services/ai-keys.js';
-import { resolveLevel, resolveSubject } from '../prompts.js';
+import { handleChat, ApiHttpError } from '../api-handlers.js';
+import { signalFromRequest } from '../request-signal.js';
 
 const router = Router();
 
 router.post('/', async (req, res) => {
-  const { messages } = req.body ?? {};
-
-  if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: 'messages array required' });
-  }
-
-  if (!hasAiKey()) {
-    return res.status(500).json({ error: missingAiKeyError() });
-  }
-  const apiKey = process.env.GEMINI_API_KEY;
-
   try {
-    const reply = await generateReply({
-      messages,
-      level: resolveLevel(req.body?.level, req.body?.profile),
-      subject: resolveSubject(req.body?.subject),
-      profile: req.body?.profile,
-      apiKey,
-      signal: req.signal,
-    });
-    res.json({ reply });
+    const result = await handleChat(req.body, { env: process.env, signal: signalFromRequest(req, res) });
+    res.json(result);
   } catch (error) {
-    if (error instanceof GeminiError) {
-      console.error('Gemini error:', error.message);
-      return res.status(502).json({ error: 'AI request failed' });
+    if (error instanceof ApiHttpError) {
+      return res.status(error.status).json({ error: error.message });
     }
     console.error(error);
     res.status(500).json({ error: 'Server error' });
