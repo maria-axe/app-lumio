@@ -53,6 +53,7 @@ export const CORE_BOARDS = [
   { id: 'curiosidades', kind: 'curiosidades', subject: 'curiosidades' },
   { id: 'dialogos', kind: 'dialogos', subject: 'english' },
   { id: 'memoria', kind: 'memoria', subject: 'english' },
+  { id: 'caca-palavras', kind: 'caca-palavras', subject: 'english' },
 ];
 
 export const BOARD_PATH = /^\/board\/([a-z0-9-]+)\/?$/;
@@ -77,7 +78,8 @@ export function normalizeBoards(savedBoards, languages = {}) {
       board.kind === 'chat' ||
       board.kind === 'quiz' ||
       board.kind === 'dialogos' ||
-      board.kind === 'memoria'
+      board.kind === 'memoria' ||
+      board.kind === 'caca-palavras'
     ) {
       if (Object.hasOwn(SUBJECTS, stored?.subject)) subject = stored.subject;
       else if (Object.hasOwn(SUBJECTS, languages[board.id])) subject = languages[board.id];
@@ -116,6 +118,7 @@ const BOARD_LABELS = {
   curiosidades: 'Curiosidades',
   dialogos: 'Diálogos',
   memoria: 'Memória',
+  'caca-palavras': 'Caça-Palavras',
 };
 
 const BOARD_DESCRIPTIONS = {
@@ -125,6 +128,7 @@ const BOARD_DESCRIPTIONS = {
   curiosidades: 'Quiz de curiosidades do mundo',
   dialogos: 'Duas pessoas conversando, com perguntas depois',
   memoria: 'Combine palavras com seus significados',
+  'caca-palavras': 'Encontre palavras escondidas na grade e treine seu vocabulário',
 };
 
 const BOARD_CLASSES = {
@@ -134,6 +138,7 @@ const BOARD_CLASSES = {
   curiosidades: 'board-curiosidades',
   dialogos: 'board-dialogos',
   memoria: 'board-memoria',
+  'caca-palavras': 'board-caca-palavras',
 };
 
 export function boardLabel(kind) {

@@ -160,7 +160,7 @@ export default function MateriasBoard({ subject: initialSubject, clearSignal = 0
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight">Matérias · {materiaMeta.label}</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+            <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
               Ensino fundamental
             </p>
           </div>

@@ -301,7 +301,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight truncate">Diálogos · conversa guiada</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+            <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
               {subjectMeta.flag} {subjectMeta.label}
               <span className="opacity-40"> · </span>
               {level}
@@ -411,7 +411,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                     >
                       {currentStep.speakerName}
                     </span>
-                    <span className="ml-auto text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+                    <span className="ml-auto text-xs font-bold text-duo-text/75 dark:text-duo-text-dark/65">
                       Fala {activeStep + 1}/{sequence.length}
                     </span>
                   </div>
@@ -419,7 +419,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                     {currentStep.text}
                   </p>
                   {showTranslation && (
-                    <p className="mt-2 text-xs sm:text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 break-words">
+                    <p className="mt-2 text-xs sm:text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65 break-words">
                       {currentStep.translation}
                     </p>
                   )}
@@ -495,7 +495,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+                <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
                   Conversa completa
                 </p>
                 {sequence.map((step, index) => (
@@ -509,7 +509,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                       <p className="text-xs font-extrabold uppercase mb-0.5">{step.speakerName}</p>
                       <p className="text-sm font-semibold break-words">{step.text}</p>
                       {showTranslation && (
-                        <p className="mt-1 text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50 break-words">
+                        <p className="mt-1 text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65 break-words">
                           {step.translation}
                         </p>
                       )}
@@ -522,7 +522,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                 <span className="text-xs font-extrabold uppercase tracking-wide text-[#007F7F] dark:text-[#2DD4BF]">
                   {current === 1 ? 'Pergunta 1/2 · Detalhe' : 'Pergunta 2/2 · Interpretação'}
                 </span>
-                <span className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+                <span className="text-xs font-bold text-duo-text/75 dark:text-duo-text-dark/65">
                   {score} acertos
                 </span>
               </div>

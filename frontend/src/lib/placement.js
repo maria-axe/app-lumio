@@ -2,7 +2,7 @@ import { maxLevelForAge } from './constants.js';
 
 export const PLACEMENT_VERSION = 1;
 
-export const LANGUAGE_BOARDS = new Set(['chat', 'quiz', 'dialogos', 'memoria']);
+export const LANGUAGE_BOARDS = new Set(['chat', 'quiz', 'dialogos', 'memoria', 'caca-palavras']);
 
 export function isLanguageBoard(boardId) {
   return LANGUAGE_BOARDS.has(boardId);

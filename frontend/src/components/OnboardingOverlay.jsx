@@ -37,13 +37,13 @@ export default function OnboardingOverlay() {
     <div
       ref={dialogRef}
       tabIndex={-1}
-      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-duo-bg dark:bg-duo-bg-dark"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-slate-900/25 dark:bg-black/50 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Editar perfil' : 'Configuração inicial'}
     >
-      <div className="w-full max-w-2xl max-h-[94vh] overflow-y-auto scroll-area rounded-3xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_60px_-12px_rgba(0,0,0,0.4)]">
-        <div className="relative px-5 sm:px-6 py-4 border-b-2 border-duo-border dark:border-duo-border-dark bg-sky-50 dark:bg-[#1E3138]">
+      <div className="w-full max-w-2xl max-h-[94vh] overflow-y-auto scroll-area rounded-3xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)]">
+        <div className="relative px-5 sm:px-6 py-4 border-b border-duo-border dark:border-duo-border-dark bg-duo-blue/[0.07] dark:bg-[#1E3138]">
           {isEditing && (
             <button
               type="button"

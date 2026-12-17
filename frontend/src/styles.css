@@ -10,9 +10,11 @@
 }
 
 body {
+  background-color: #EDF4FA;
   background-image:
-    radial-gradient(900px 420px at 10% -10%, rgba(28, 176, 246, 0.10), transparent 60%),
-    radial-gradient(700px 320px at 90% -20%, rgba(28, 176, 246, 0.05), transparent 60%);
+    radial-gradient(900px 420px at 10% -10%, rgba(28, 176, 246, 0.16), transparent 60%),
+    radial-gradient(700px 320px at 90% -20%, rgba(28, 176, 246, 0.10), transparent 60%),
+    linear-gradient(180deg, rgba(28, 176, 246, 0.08), rgba(237, 244, 250, 0) 42%);
 }
 
 .dark body {
@@ -26,6 +28,12 @@ body {
   100% { transform: scale(1); opacity: 1; }
 }
 .xp-pop { animation: xp-pop 220ms ease-out; }
+
+@keyframes menuItemIn {
+  0% { transform: translateY(8px) scale(0.98); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
 
 @keyframes mascot-float {
   0%, 100% { transform: translateY(0); }
@@ -225,4 +233,12 @@ body {
   .btn-3d, .btn-action, .board-hover, .icon-btn svg {
     transition: none !important;
   }
+}
+
+/* Mobile-only typography scale. Dark theme colors are untouched. */
+@media (max-width: 767px) {
+  html { font-size: 17px; }
+  .text-xs { font-size: 0.9375rem; line-height: 1.35; }
+  .text-sm { font-size: 1rem; line-height: 1.5; }
+  .text-base { font-size: 1.0625rem; line-height: 1.55; }
 }

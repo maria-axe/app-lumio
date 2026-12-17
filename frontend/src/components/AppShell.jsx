@@ -3,6 +3,7 @@ import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import BoardPage from './BoardPage.jsx';
+import BottomNav from './BottomNav.jsx';
 import HomePage from './HomePage.jsx';
 import InstallPrompt from './InstallPrompt.jsx';
 import OnboardingOverlay from './OnboardingOverlay.jsx';
@@ -26,10 +27,12 @@ export default function AppShell() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onboarding.visible, placement.visible, route, closeBoard]);
 
+  const isBoard = route === 'board';
+
   return (
     <div
       className={`${
-        route === 'board' ? 'h-dvh overflow-hidden' : 'min-h-screen'
+        isBoard ? 'h-dvh overflow-hidden' : 'min-h-dvh'
       } flex flex-col bg-duo-bg dark:bg-duo-bg-dark text-duo-text dark:text-duo-text-dark transition-colors`}
     >
       <a
@@ -39,9 +42,14 @@ export default function AppShell() {
         Pular para o conteúdo principal
       </a>
       <Topbar />
-      <main id="main-content" tabIndex={-1} className="flex flex-1 min-h-0 min-w-0 flex-col outline-none">
-        {route === 'board' ? <BoardPage /> : <HomePage />}
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={`flex flex-1 min-h-0 min-w-0 flex-col outline-none ${isBoard ? 'pb-20 md:pb-0' : 'pb-24 md:pb-0'}`}
+      >
+        {isBoard ? <BoardPage /> : <HomePage />}
       </main>
+      <BottomNav />
       <PlacementGate />
       <OnboardingOverlay />
       <InstallPrompt enabled={!onboarding.visible && !placement.visible} />

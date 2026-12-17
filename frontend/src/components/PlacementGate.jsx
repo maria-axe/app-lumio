@@ -84,7 +84,7 @@ export default function PlacementGate() {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-3 sm:p-5"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-900/30 dark:bg-black/60 backdrop-blur-[2px] p-3 sm:p-5"
       role="presentation"
     >
       <section
@@ -93,9 +93,9 @@ export default function PlacementGate() {
         role="dialog"
         aria-modal="true"
         aria-label="Teste de nivelamento"
-        className="w-full max-w-lg max-h-full overflow-y-auto scroll-area rounded-3xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_80px_-12px_rgba(0,0,0,0.65)]"
+        className="w-full max-w-lg max-h-full overflow-y-auto scroll-area rounded-3xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_80px_-12px_rgba(15,23,42,0.35)]"
       >
-        <header className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b-2 border-duo-border dark:border-duo-border-dark">
+        <header className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-duo-border dark:border-duo-border-dark bg-duo-blue/[0.05] dark:bg-transparent">
           <img
             src={onboarding.mascot}
             alt=""
@@ -105,7 +105,7 @@ export default function PlacementGate() {
           />
           <div className="min-w-0">
             <h2 className="font-extrabold text-base leading-tight">Teste de nivelamento</h2>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+            <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
               {placement.subject ? ui.subject(placement.subject).label : 'Escolha um idioma'}
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function PlacementGate() {
             <div className="space-y-5">
               <div>
                 <p className="font-extrabold">Qual idioma você quer praticar?</p>
-                <p className="mt-1 text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+                <p className="mt-1 text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                   {alreadyTested
                     ? 'Você já fez o teste deste idioma. Pode entrar direto.'
                     : 'Vamos aplicar um teste rápido para definir seu nível.'}
@@ -176,7 +176,7 @@ export default function PlacementGate() {
               <p className="font-extrabold">
                 {placement.test ? 'Calculando seu nível...' : 'Preparando teste...'}
               </p>
-              <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+              <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                 Isso leva alguns segundos.
               </p>
             </div>
@@ -185,7 +185,7 @@ export default function PlacementGate() {
           {placement.phase === 'test' && currentQuestion && (
             <div className="space-y-5">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+                <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65">
                   <span>
                     Pergunta {placement.index + 1}/{placement.test.questions.length}
                   </span>
@@ -201,7 +201,7 @@ export default function PlacementGate() {
                 </div>
               </div>
 
-              <p className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-4 py-4 text-sm font-bold leading-relaxed">
+              <p className="rounded-2xl border border-duo-border dark:border-duo-border-dark bg-duo-bg/80 dark:bg-duo-bg-dark px-4 py-4 text-sm font-bold leading-relaxed text-duo-text dark:text-duo-text-dark">
                 {currentQuestion.question}
               </p>
 
@@ -265,7 +265,7 @@ export default function PlacementGate() {
               </div>
               <div>
                 <p className="font-extrabold text-lg">Nível definido!</p>
-                <p className="mt-1 text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+                <p className="mt-1 text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                   Você acertou {placement.result.score} de {placement.result.total} perguntas.
                 </p>
               </div>

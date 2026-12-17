@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 
 const MESSAGES = [
-  'Acendendo o Lumi...',
-  'Preparando seus quadros...',
-  'Ajustando o brilho...',
-  'Vamos lá!',
+  'Carregando ambiente...',
+  'Preparando módulos...',
+  'Quase pronto...',
 ];
 
 const CONFETTI = [
@@ -81,7 +80,7 @@ export default function SplashScreen({ onDone }) {
             alt=""
             width="144"
             height="144"
-            className="splash-pop mascot mascot-loading h-28 w-28 sm:h-36 sm:w-36"
+            className="splash-pop h-28 w-28 sm:h-36 sm:w-36"
           />
         </div>
 
@@ -92,8 +91,8 @@ export default function SplashScreen({ onDone }) {
           style={{ animationDelay: '140ms' }}
         />
 
-        <p className="mt-2 text-sm font-extrabold text-duo-blue dark:text-duo-blue">
-          Aprenda se divertindo, um quadro por vez.
+        <p className="mt-2 text-sm font-semibold text-duo-text/60">
+          Plataforma de estudos com IA
         </p>
 
         <div className="mt-8 w-full max-w-xs">

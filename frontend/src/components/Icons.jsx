@@ -56,6 +56,18 @@ export function BoardIcon({ kind, className = 'w-5 h-5' }) {
     );
   }
 
+  if (kind === 'caca-palavras') {
+    return (
+      <svg {...props} viewBox="0 0 24 24">
+        <rect x="3" y="3" width="6" height="6" rx="1" />
+        <rect x="3" y="12" width="6" height="6" rx="1" />
+        <rect x="12" y="3" width="6" height="6" rx="1" />
+        <circle cx="15" cy="15" r="3.5" />
+        <path d="m18 18 3 3" />
+      </svg>
+    );
+  }
+
   return (
     <svg {...props} viewBox="0 0 24 24">
       <rect x="3" y="3" width="12" height="9" rx="2.5" />

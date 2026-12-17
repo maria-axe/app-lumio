@@ -330,7 +330,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight">Idiomas · {subjectMeta.label}</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+            <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
               Nível: {level}
             </p>
           </div>
@@ -483,10 +483,10 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   {showSpeechMatch && (
                     <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark p-4">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+                        <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65">
                           Sua pronúncia
                         </p>
-                        <p className="text-xs font-extrabold text-duo-text/50 dark:text-duo-text-dark/50">
+                        <p className="text-xs font-extrabold text-duo-text/75 dark:text-duo-text-dark/65">
                           {speechMatchedCount}/{speechWordCount}
                         </p>
                       </div>

@@ -49,7 +49,7 @@ export default function InstallPrompt({ enabled = true }) {
       <aside
         role="region"
         aria-labelledby="install-banner-title"
-        className="mx-auto flex max-w-3xl flex-col gap-2 rounded-2xl border-2 border-duo-blue/40 bg-white/95 p-2.5 shadow-[0_14px_34px_-14px_rgba(28,176,246,0.85)] backdrop-blur dark:border-duo-blue/40 dark:bg-duo-surface-dark/95 sm:flex-row sm:items-center sm:gap-3 sm:p-2"
+        className="mx-auto flex max-w-3xl flex-col gap-2 rounded-2xl border-2 border-duo-blue/40 bg-white p-2.5 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.28)] backdrop-blur dark:border-duo-blue/40 dark:bg-duo-surface-dark/95 sm:flex-row sm:items-center sm:gap-3 sm:p-2"
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <img
@@ -66,7 +66,7 @@ export default function InstallPrompt({ enabled = true }) {
             >
               Instale o Lumio
             </p>
-            <p className="truncate text-xs font-semibold text-duo-text/60 dark:text-duo-text-dark/60">
+            <p className="truncate text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/60">
               Tela inicial, sem Play Store · volta em 7 dias se recusar
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function InstallPrompt({ enabled = true }) {
           <button
             type="button"
             onClick={dismissInstallPrompt}
-            className="rounded-xl border-2 border-duo-border bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-text/60 transition hover:bg-duo-bg dark:border-duo-border-dark dark:bg-duo-surface-dark dark:text-duo-text-dark/60 dark:hover:bg-white/5"
+            className="rounded-xl border-2 border-duo-border bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-text/80 transition hover:bg-duo-bg dark:border-duo-border-dark dark:bg-duo-surface-dark dark:text-duo-text-dark/60 dark:hover:bg-white/5"
           >
             Agora não
           </button>

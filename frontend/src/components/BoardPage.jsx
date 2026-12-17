@@ -76,14 +76,14 @@ export default function BoardPage() {
       aria-label={boardLabel(board.kind)}
     >
       <div className="w-full flex-1 min-h-0 flex flex-col overflow-hidden bg-duo-bg dark:bg-duo-bg-dark">
-        <div className="px-4 sm:px-6 py-3 border-b border-duo-border dark:border-duo-border-dark bg-white/60 dark:bg-duo-surface-dark/60 backdrop-blur flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3 border-b border-duo-border dark:border-duo-border-dark bg-white/90 dark:bg-duo-surface-dark/60 backdrop-blur flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={ui.closeBoard}
               title="Voltar"
               aria-label="Voltar para atividades"
-              className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
+              className="hidden md:inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -104,7 +104,7 @@ export default function BoardPage() {
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {board.kind !== 'materias' && board.kind !== 'curiosidades' && (
-              <div className="hidden sm:flex items-center gap-3 text-xs font-medium text-duo-text/75 dark:text-duo-text-dark/65">
+              <div className="flex items-center gap-3 text-xs font-medium text-duo-text/75 dark:text-duo-text-dark/65">
                 <span className="inline-flex items-center gap-1.5" title="Sequência">
                   <FlameIcon className="w-3.5 h-3.5 text-duo-blue" />
                   {state.streak}

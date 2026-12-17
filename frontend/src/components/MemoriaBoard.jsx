@@ -41,26 +41,26 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
       </p>
       <div className="grid grid-cols-3 gap-2 w-full max-w-sm">
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             Tempo
           </p>
           <p className="font-extrabold text-duo-blue">{formatTime(seconds)}</p>
         </div>
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             Tentativas
           </p>
           <p className="font-extrabold text-duo-green">{attempts}</p>
         </div>
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
-          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/40 dark:text-duo-text-dark/40">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             XP
           </p>
           <p className="font-extrabold text-duo-blue">+{roundXp}</p>
         </div>
       </div>
       {best && (
-        <p className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+        <p className="text-xs font-bold text-duo-text/75 dark:text-duo-text-dark/65">
           Melhor: {best.attempts} tentativas · {formatTime(best.seconds)}
         </p>
       )}
@@ -262,7 +262,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
           </div>
           <div className="min-w-0">
             <p className="font-extrabold leading-tight">Memória · {subjectMeta.label}</p>
-            <p className="text-xs font-semibold text-duo-text/50 dark:text-duo-text-dark/50">
+            <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
               Nível: {level} · {totalPairs} pares
             </p>
           </div>
@@ -361,7 +361,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
             />
           ) : (
             <>
-              <div className="mb-2 sm:mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-duo-text/50 dark:text-duo-text-dark/50">
+              <div className="mb-2 sm:mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-duo-text/75 dark:text-duo-text-dark/65">
                 <span>
                   {matchedPairs.length} / {totalPairs} pares
                 </span>
@@ -413,7 +413,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                   );
                 })}
               </div>
-              <p className="hidden sm:block mt-3 text-center text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50">
+              <p className="hidden sm:block mt-3 text-center text-xs font-bold text-duo-text/75 dark:text-duo-text-dark/65">
                 Toque em duas cartas para encontrar o par. Ao virar uma palavra, o app a pronuncia
                 se o som estiver ativo.
               </p>

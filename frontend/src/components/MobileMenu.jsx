@@ -61,7 +61,7 @@ export default function MobileMenu() {
               className="w-10 h-10 rounded-xl shrink-0"
             />
             <div className="min-w-0">
-              <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/50 dark:text-duo-text-dark/50">
+              <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65">
                 Lumio
               </p>
               <p className="text-sm font-extrabold truncate">

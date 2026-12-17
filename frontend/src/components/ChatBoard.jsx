@@ -165,15 +165,15 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
                 alt=""
                 width="56"
                 height="56"
-                className="w-14 h-14 mascot mascot-loading"
+                className="w-14 h-14"
               />
-              <p className="font-extrabold text-base">Vamos praticar {subjectMeta.label}!</p>
-              <p className="text-sm font-semibold text-duo-text/50 dark:text-duo-text-dark/50 max-w-xs">
-                Diga{' '}
+              <p className="font-extrabold text-base">Prática de {subjectMeta.label}</p>
+              <p className="text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65 max-w-xs">
+                Envie uma mensagem para iniciar a conversa. Exemplo:{' '}
                 <span className="font-extrabold text-duo-green">
                   &quot;{subjectMeta.greeting}&quot;
-                </span>{' '}
-                para começar.
+                </span>
+                .
               </p>
             </div>
           )}
@@ -188,13 +188,13 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
                   className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0"
                   aria-hidden="true"
                 >
-                  <img
-                    src={onboarding.mascot}
-                    alt=""
-                    width="36"
-                    height="36"
-                    className="w-7 h-7 mascot"
-                  />
+                <img
+                  src={onboarding.mascot}
+                  alt=""
+                  width="36"
+                  height="36"
+                  className="w-7 h-7"
+                />
                 </div>
               )}
               <div
@@ -220,7 +220,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
                   alt=""
                   width="36"
                   height="36"
-                  className="w-7 h-7 mascot"
+                  className="w-7 h-7"
                 />
               </div>
               <div className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3">
@@ -290,7 +290,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               placeholder={`Digite em ${subjectMeta.label}...`}
               autoComplete="off"
               aria-label="Mensagem"
-              className="flex-1 min-w-0 bg-duo-bg dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark rounded-2xl px-4 py-2.5 text-sm font-semibold placeholder:text-duo-text/40 dark:placeholder:text-duo-text-dark/40 focus:border-duo-blue disabled:opacity-50 transition-colors"
+              className="flex-1 min-w-0 bg-duo-bg dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark rounded-2xl px-4 py-2.5 text-sm font-semibold placeholder:text-duo-text/60 dark:placeholder:text-duo-text-dark/40 focus:border-duo-blue disabled:opacity-50 transition-colors"
             />
             {messages.length > 0 && (
               <button
@@ -299,7 +299,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
                 disabled={loading}
                 title="Limpar conversa"
                 aria-label="Limpar conversa"
-                className="btn-3d icon-btn w-11 h-11 flex items-center justify-center rounded-2xl bg-white dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark text-duo-text/50 dark:text-duo-text-dark/50 hover:border-duo-red/50 hover:text-duo-red transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="btn-3d icon-btn w-11 h-11 flex items-center justify-center rounded-2xl bg-white dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark text-duo-text/75 dark:text-duo-text-dark/65 hover:border-duo-red/50 hover:text-duo-red transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <TrashIcon />
               </button>

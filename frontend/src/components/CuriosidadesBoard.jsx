@@ -147,7 +147,7 @@ export default function CuriosidadesBoard({ clearSignal = 0 }) {
                     {category}
                   </span>
                 )}
-                <span className="text-xs font-bold text-duo-text/50 dark:text-duo-text-dark/50 ml-auto">
+                <span className="text-xs font-bold text-duo-text/75 dark:text-duo-text-dark/65 ml-auto">
                   {answered}/{ROUND_SIZE} respondidas · {score} acertos
                 </span>
               </div>
