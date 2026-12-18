@@ -1,6 +1,18 @@
 node_modules/
 frontend/dist/
 .env
-.dev.vars*
+.env.*
 !.env.example
+.dev.vars*
 .wrangler/
+
+# Build / cache / test outputs (monorepo)
+apps/api/dist/
+apps/web/.next/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo
+
+# Local agent / temp files
+.agents/
+.tmp-*.png

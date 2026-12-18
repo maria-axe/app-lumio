@@ -4,7 +4,7 @@ import { usePlacement } from '../contexts/PlacementContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { isLanguageBoard } from '../lib/placement.js';
 import { useFocusTrap } from '../lib/useFocusTrap.js';
-import { primaryButton } from './BoardUi.jsx';
+import { Announce, SkeletonLines, primaryButton } from './BoardUi.jsx';
 import { WarningIcon } from './Icons.jsx';
 
 export default function PlacementGate() {
@@ -81,6 +81,10 @@ export default function PlacementGate() {
   const answeredAll =
     placement.answers.length > 0 && placement.answers.every((answer) => answer !== null);
   const alreadyTested = placement.isDone(placement.subject);
+  const announcement =
+    placementPhase === 'result' && placement.result
+      ? `Nível ${placement.result.level} definido. ${placement.result.score} de ${placement.result.total} acertos.`
+      : '';
 
   return (
     <div
@@ -95,6 +99,7 @@ export default function PlacementGate() {
         aria-label="Teste de nivelamento"
         className="w-full max-w-lg max-h-full overflow-y-auto scroll-area rounded-3xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_80px_-12px_rgba(15,23,42,0.35)]"
       >
+        <Announce message={announcement} />
         <header className="flex items-center gap-3 px-4 sm:px-5 py-4 border-b border-duo-border dark:border-duo-border-dark bg-duo-blue/[0.05] dark:bg-transparent">
           <img
             src={onboarding.mascot}
@@ -120,6 +125,9 @@ export default function PlacementGate() {
                   {alreadyTested
                     ? 'Você já fez o teste deste idioma. Pode entrar direto.'
                     : 'Vamos aplicar um teste rápido para definir seu nível.'}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-duo-text/60 dark:text-duo-text-dark/55">
+                  Teste gerado por IA. O nível é uma estimativa.
                 </p>
               </div>
 
@@ -165,7 +173,7 @@ export default function PlacementGate() {
           )}
 
           {placement.phase === 'loading' && (
-            <div className="py-10 flex flex-col items-center gap-3 text-center">
+            <div className="py-10 flex flex-col items-center gap-3 text-center" role="status">
               <img
                 src={onboarding.mascot}
                 alt=""
@@ -179,6 +187,7 @@ export default function PlacementGate() {
               <p className="text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/65">
                 Isso leva alguns segundos.
               </p>
+              <SkeletonLines rows={3} className="w-full max-w-sm pt-1 text-left" />
             </div>
           )}
 

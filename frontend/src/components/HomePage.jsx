@@ -73,8 +73,12 @@ export default function HomePage() {
           </div>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {ui.boards.map((board) => (
-              <li key={board.id}>
+            {ui.boards.map((board, index) => (
+              <li
+                key={board.id}
+                className="card-enter"
+                style={{ animationDelay: `${index * 45}ms` }}
+              >
                 <button
                   type="button"
                   onClick={() => ui.openBoard(board)}

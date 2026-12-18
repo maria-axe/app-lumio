@@ -19,7 +19,7 @@ function IconButton({ onClick, title, label, children }) {
       onClick={onClick}
       title={title}
       aria-label={label}
-      className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark bg-white/70 dark:bg-white/[0.03] text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
+      className="w-11 h-11 md:w-9 md:h-9 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark bg-white/70 dark:bg-white/[0.03] text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
     >
       {children}
     </button>

@@ -47,7 +47,9 @@ export default function AppShell() {
         tabIndex={-1}
         className={`flex flex-1 min-h-0 min-w-0 flex-col outline-none ${isBoard ? 'pb-20 md:pb-0' : 'pb-24 md:pb-0'}`}
       >
-        {isBoard ? <BoardPage /> : <HomePage />}
+        <div key={isBoard ? 'board' : 'home'} className="view-fade flex flex-1 min-h-0 min-w-0 flex-col">
+          {isBoard ? <BoardPage /> : <HomePage />}
+        </div>
       </main>
       <BottomNav />
       <PlacementGate />

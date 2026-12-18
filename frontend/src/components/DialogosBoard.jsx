@@ -482,7 +482,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                       onClick={() => setStep(index)}
                       aria-current={index === activeStep ? 'step' : undefined}
                       title={step.speakerName}
-                      className={`w-8 h-8 rounded-lg border-2 text-xs font-extrabold transition-colors ${
+                      className={`tap-target w-11 h-11 md:w-8 md:h-8 rounded-lg border-2 text-xs font-extrabold transition-colors ${
                         index === activeStep
                           ? 'border-[#00A6A6] bg-[#00A6A6] text-white'
                           : speakerClass(step.speaker)

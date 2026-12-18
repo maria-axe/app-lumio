@@ -17,9 +17,9 @@ function TabButton({ active, label, onClick, children }) {
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       aria-label={label}
-      className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-xs font-semibold leading-tight transition-[color,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+      className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-xs font-semibold leading-tight transition-[background-color,color,transform] duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
         active
-          ? 'text-duo-blue'
+          ? 'bg-duo-blue/10 text-duo-blue dark:bg-duo-blue/15'
           : 'text-duo-text/85 dark:text-duo-text-dark/75 hover:text-duo-blue'
       }`}
     >
@@ -106,7 +106,7 @@ export default function BottomNav() {
                   onClick={() => setOpenCategory(null)}
                   aria-label="Fechar menu"
                   tabIndex={isOpen ? 0 : -1}
-                  className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark bg-duo-bg/70 dark:bg-white/[0.05] text-duo-text/80 dark:text-duo-text-dark/75 hover:text-duo-blue hover:border-duo-blue/40 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark bg-duo-bg/70 dark:bg-white/[0.05] text-duo-text/80 dark:text-duo-text-dark/75 hover:text-duo-blue hover:border-duo-blue/40 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>

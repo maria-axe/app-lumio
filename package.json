@@ -23,7 +23,10 @@
     "frontend:preview": "npm --prefix frontend run preview",
     "worker:dev": "wrangler dev",
     "install:frontend": "npm ci --prefix frontend",
-    "deploy:cloudflare": "npm run build && wrangler deploy"
+    "deploy:cloudflare": "npm run build && wrangler deploy",
+    "sdd:api": "npm --prefix apps/api run dev",
+    "sdd:web": "npm --prefix apps/web run dev",
+    "sdd:dev": "docker compose up -d && (npm --prefix apps/api run dev & npm --prefix apps/web run dev & wait)"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

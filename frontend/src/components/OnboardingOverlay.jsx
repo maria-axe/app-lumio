@@ -50,7 +50,7 @@ export default function OnboardingOverlay() {
               onClick={onboarding.close}
               title="Fechar edição de perfil"
               aria-label="Fechar edição de perfil"
-              className="btn-3d icon-btn absolute right-4 top-4 z-10 w-9 h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue hover:text-duo-blue transition-colors"
+              className="btn-3d icon-btn absolute right-4 top-4 z-10 w-11 h-11 md:w-9 md:h-9 flex items-center justify-center rounded-xl border-2 border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue hover:text-duo-blue transition-colors"
             >
               <CloseIcon className="w-4 h-4" />
             </button>

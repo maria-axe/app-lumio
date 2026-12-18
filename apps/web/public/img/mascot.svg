@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Lumi, mentor vaga-lume do Lumio">
+  <defs>
+    <radialGradient id="hAdultAura" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hAdultTail" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="55%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </radialGradient>
+    <linearGradient id="hAdultWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="hAdultJacket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="hAdultSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEAD5"/>
+      <stop offset="100%" stop-color="#FDBA8C"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes h-wing-l { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(-3deg); } }
+    @keyframes h-wing-r { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(3deg); } }
+    @keyframes h-aura { 0%, 100% { opacity: 0.7; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes h-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } 97% { transform: scaleY(1); } }
+    @keyframes h-spark { 0%, 100% { opacity: 0.3; transform: translateY(0) scale(0.85); } 50% { opacity: 1; transform: translateY(-6px) scale(1.15); } }
+    .hw-l { transform-box: fill-box; transform-origin: 95% 75%; animation: h-wing-l 2s ease-in-out infinite; }
+    .hw-r { transform-box: fill-box; transform-origin: 5% 75%; animation: h-wing-r 2s ease-in-out infinite; }
+    .haura { transform-box: fill-box; transform-origin: 50% 50%; animation: h-aura 2.6s ease-in-out infinite; }
+    .heyes { transform-box: fill-box; transform-origin: 50% 50%; animation: h-blink 4.8s infinite; }
+    .hspark { animation: h-spark 2.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hw-l, .hw-r, .haura, .heyes, .hspark { animation: none; }
+    }
+  </style>
+
+  <!-- Bioluminescent aura -->
+  <circle class="haura" cx="80" cy="88" r="58" fill="url(#hAdultAura)"/>
+
+  <!-- Translucent firefly wings behind shoulders -->
+  <g class="hw-l">
+    <ellipse cx="42" cy="86" rx="28" ry="13" fill="url(#hAdultWing)" stroke="#BAE6FD" stroke-width="1.8"/>
+    <path d="M22 86 Q40 82 58 88" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.5"/>
+  </g>
+  <g class="hw-r">
+    <ellipse cx="118" cy="86" rx="28" ry="13" fill="url(#hAdultWing)" stroke="#BAE6FD" stroke-width="1.8"/>
+    <path d="M138 86 Q120 82 102 88" stroke="#38BDF8" stroke-width="1.2" fill="none" opacity="0.5"/>
+  </g>
+
+  <!-- Glowing firefly tail orb peeking out -->
+  <ellipse cx="106" cy="124" rx="15" ry="11" fill="url(#hAdultTail)" stroke="#D97706" stroke-width="1.8"/>
+  <ellipse cx="102" cy="120" rx="5" ry="3" fill="#FFFFFF" opacity="0.65"/>
+
+  <!-- Torso / Study Jacket -->
+  <path d="M52 102 C52 92 64 88 80 88 C96 88 108 92 108 102 L112 138 C112 143 106 146 80 146 C54 146 48 143 48 138 Z" fill="url(#hAdultJacket)" stroke="#0C4A6E" stroke-width="2.4"/>
+  <!-- Collar / White shirt V -->
+  <path d="M68 89 L80 105 L92 89 Z" fill="#F8FAFC"/>
+  <path d="M77 95 L80 112 L83 95 Z" fill="#F59E0B"/>
+
+  <!-- Glowing Antennae -->
+  <path d="M65 30 C60 17 53 12 46 11 M95 30 C100 17 107 12 114 11" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="46" cy="11" r="5" fill="#FDE047" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="114" cy="11" r="5" fill="#FDE047" stroke="#D97706" stroke-width="1.4"/>
+
+  <!-- Hair back & bangs (humanoid) -->
+  <ellipse cx="80" cy="56" rx="34" ry="33" fill="#1E293B"/>
+  <!-- Ears -->
+  <circle cx="46" cy="63" r="6" fill="url(#hAdultSkin)" stroke="#C28860" stroke-width="1.6"/>
+  <circle cx="114" cy="63" r="6" fill="url(#hAdultSkin)" stroke="#C28860" stroke-width="1.6"/>
+
+  <!-- Human Face -->
+  <ellipse cx="80" cy="62" rx="31" ry="29" fill="url(#hAdultSkin)" stroke="#C28860" stroke-width="2"/>
+  <!-- Stylized Hair Bangs -->
+  <path d="M48 54 C50 32 68 25 83 26 C99 27 111 36 112 54 C105 43 96 40 87 44 C78 39 67 40 58 47 C54 49 51 51 48 54 Z" fill="#1E293B"/>
+  <path d="M62 34 Q72 30 82 34" stroke="#38BDF8" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="56" cy="70" rx="5" ry="3" fill="#FB7185" opacity="0.35"/>
+  <ellipse cx="104" cy="70" rx="5" ry="3" fill="#FB7185" opacity="0.35"/>
+
+  <!-- Expressive Eyes -->
+  <g class="heyes">
+    <ellipse cx="67" cy="61" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+    <ellipse cx="93" cy="61" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+    <circle cx="68" cy="62" r="4.3" fill="#0F172A"/>
+    <circle cx="94" cy="62" r="4.3" fill="#0F172A"/>
+    <circle cx="69.5" cy="59.8" r="1.7" fill="#FFFFFF"/>
+    <circle cx="95.5" cy="59.8" r="1.7" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Modern Round Glasses -->
+  <g fill="none" stroke="#0F172A" stroke-width="2.2">
+    <circle cx="67" cy="61" r="10"/>
+    <circle cx="93" cy="61" r="10"/>
+    <path d="M77 60 Q80 57 83 60"/>
+    <path d="M49 59 L57 60 M103 60 L111 59"/>
+  </g>
+
+  <!-- Friendly Smile -->
+  <path d="M72 75 Q80 82 88 75" stroke="#9A3412" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+  <!-- Hands + Open Glowing Study Book -->
+  <circle cx="51" cy="121" r="6.5" fill="url(#hAdultSkin)" stroke="#C28860" stroke-width="1.8"/>
+  <circle cx="109" cy="121" r="6.5" fill="url(#hAdultSkin)" stroke="#C28860" stroke-width="1.8"/>
+
+  <g>
+    <path d="M53 114 L80 119 L107 114 L107 139 L80 144 L53 139 Z" fill="#10B981" stroke="#047857" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M56 116 L80 121 L104 116 L104 136 L80 141 L56 136 Z" fill="#FFFFFF"/>
+    <path d="M80 121 V141" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M61 124 h13 M61 129 h11 M86 124 h13 M86 129 h11" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating Firefly Sparks -->
+  <circle class="hspark" cx="24" cy="48" r="3" fill="#FDE047"/>
+  <circle class="hspark" cx="136" cy="54" r="2.5" fill="#FEF08A"/>
+  <path class="hspark" d="M132 104 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z" fill="#FDE047"/>
+</svg>

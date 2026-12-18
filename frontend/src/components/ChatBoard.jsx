@@ -5,6 +5,7 @@ import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useLevels } from '../contexts/LevelsContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
+import { Announce, SkeletonLines } from './BoardUi.jsx';
 import { TrashIcon, WarningIcon } from './Icons.jsx';
 
 export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) {
@@ -19,6 +20,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [announcement, setAnnouncement] = useState('');
   const [confirmingClear, setConfirmingClear] = useState(false);
 
   const messagesRef = useRef(messages);
@@ -42,6 +44,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
       controllerRef.current = null;
       setMessages([]);
       setError('');
+      setAnnouncement('');
       setConfirmingClear(false);
       setLoading(false);
       storage.saveHistory(nextSubject, []);
@@ -64,6 +67,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
     setMessages(messagesRef.current);
     setInput('');
     setError('');
+    setAnnouncement('');
     setConfirmingClear(false);
     scrollToBottom();
     return () => controllerRef.current?.abort();
@@ -120,6 +124,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
     setMessages(next);
     setInput('');
     setError('');
+    setAnnouncement('Mensagem enviada. Aguardando resposta.');
     setConfirmingClear(false);
     setLoading(true);
     storage.saveHistory(subject, next);
@@ -137,10 +142,12 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
       const withReply = [...messagesRef.current, { role: 'assistant', content: reply }];
       messagesRef.current = withReply;
       setMessages(withReply);
+      setAnnouncement('Resposta recebida.');
       progress.registerPractice(subject);
     } catch (err) {
       if (err?.name === 'AbortError' || controllerRef.current !== controller) return;
       setError(err.message || 'Erro ao enviar mensagem');
+      setAnnouncement('Erro ao enviar mensagem.');
     } finally {
       if (controllerRef.current === controller) {
         controllerRef.current = null;
@@ -153,6 +160,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
+      <Announce message={announcement} />
       <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 space-y-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors"
@@ -170,7 +178,8 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               <p className="font-extrabold text-base">Prática de {subjectMeta.label}</p>
               <p className="text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/65 max-w-xs">
                 Envie uma mensagem para iniciar a conversa. Exemplo:{' '}
-                <span className="font-extrabold text-duo-green">
+                  <span className="font-extrabold text-duo-green dark:text-duo-green-dark">
+
                   &quot;{subjectMeta.greeting}&quot;
                 </span>
                 .
@@ -223,21 +232,12 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
                   className="w-7 h-7"
                 />
               </div>
-              <div className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3">
-                <span className="flex gap-1" role="status" aria-label="Digitando">
-                  <span
-                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
-                    style={{ animationDelay: '0ms' }}
-                  />
-                  <span
-                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
-                    style={{ animationDelay: '150ms' }}
-                  />
-                  <span
-                    className="w-2 h-2 bg-duo-blue rounded-full animate-bounce"
-                    style={{ animationDelay: '300ms' }}
-                  />
-                </span>
+              <div
+                className="bg-duo-bg dark:bg-[#26373F] border-2 border-duo-border dark:border-duo-border-dark rounded-2xl rounded-bl-md px-4 py-3 w-56 max-w-[70vw]"
+                role="status"
+                aria-label="Resposta sendo gerada"
+              >
+                <SkeletonLines rows={3} />
               </div>
             </div>
           )}
@@ -249,6 +249,12 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
             >
               {error}
             </div>
+          )}
+
+          {!loading && !error && announcement === 'Resposta recebida.' && (
+            <p className="text-xs font-extrabold text-duo-green" role="status">
+              Resposta recebida
+            </p>
           )}
         </div>
       </div>
@@ -267,19 +273,23 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               <button
                 type="button"
                 onClick={clear}
-                className="btn-action text-xs font-extrabold uppercase tracking-wide text-white bg-duo-red rounded-xl px-3 py-1.5 border-b-2 border-red-700 hover:brightness-105 active:border-b-0 active:translate-y-0.5 transition"
+                className="tap-target btn-action text-xs font-extrabold uppercase tracking-wide text-white bg-duo-red rounded-xl px-3 py-1.5 border-b-2 border-red-700 hover:brightness-105 active:border-b-0 active:translate-y-0.5 transition"
               >
                 Limpar
               </button>
               <button
                 type="button"
                 onClick={cancelClear}
-                className="text-xs font-extrabold uppercase tracking-wide text-duo-text/60 dark:text-duo-text-dark/60 rounded-xl px-3 py-1.5 border-2 border-duo-border dark:border-duo-border-dark hover:border-duo-text/30 transition"
+                className="tap-target text-xs font-extrabold uppercase tracking-wide text-duo-text/60 dark:text-duo-text-dark/60 rounded-xl px-3 py-1.5 border-2 border-duo-border dark:border-duo-border-dark hover:border-duo-text/30 transition"
               >
                 Cancelar
               </button>
             </div>
           )}
+
+          <p className="mb-2 text-xs font-semibold text-duo-text/65 dark:text-duo-text-dark/55">
+            Conteúdo gerado por IA. Revise antes de usar.
+          </p>
 
           <div className="flex gap-2">
             <input
@@ -307,7 +317,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="btn-action bg-duo-blue text-white font-extrabold uppercase tracking-wide text-xs rounded-2xl border-b-4 border-duo-blue-dark px-4 py-2.5 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
+              className="tap-target btn-action bg-duo-blue text-white font-extrabold uppercase tracking-wide text-xs rounded-2xl border-b-4 border-duo-blue-dark px-4 py-2.5 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
             >
               Enviar
             </button>

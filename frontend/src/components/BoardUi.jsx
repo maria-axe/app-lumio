@@ -42,6 +42,19 @@ export function LoadingState({ mascot, title, hint }) {
   );
 }
 
+export function SkeletonLines({ rows = 3, className = '' }) {
+  return (
+    <div className={`space-y-2 ${className}`} aria-hidden="true">
+      {Array.from({ length: rows }, (_, index) => (
+        <div
+          key={index}
+          className={`skeleton-line h-3 rounded-full ${index === rows - 1 ? 'w-2/3' : index % 2 ? 'w-4/5' : 'w-full'}`}
+        />
+      ))}
+    </div>
+  );
+}
+
 export function ErrorState({ error, onRetry, teal = false }) {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
