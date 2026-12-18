@@ -9,31 +9,59 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lumio
+          POSTGRES_PASSWORD: lumio_password
+          POSTGRES_DB: lumio_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://lumio:lumio_password@localhost:5432/lumio_db?schema=public
+      REDIS_URL: redis://localhost:6379
+
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - name: Install server dependencies
-        run: npm ci
+      - name: Install API dependencies
+        run: npm --prefix apps/api ci
 
-      - name: Install frontend dependencies
-        run: npm ci --prefix frontend
+      - name: Install Web dependencies
+        run: npm --prefix apps/web ci
 
-      - name: Syntax check backend
-        run: npm run check
+      - name: Generate Prisma Client & push schema
+        run: |
+          npm --prefix apps/api run prisma:generate
+          npm --prefix apps/api run prisma:push
 
-      - name: Lint
-        run: npm run lint
+      - name: Typecheck API & Web
+        run: |
+          npm --prefix apps/api run typecheck
+          npm --prefix apps/web run typecheck
 
-      - name: Check formatting
-        run: npm run format:check
+      - name: Run API Jest tests
+        run: npm --prefix apps/api test
 
-      - name: Run tests
-        run: npm test
-
-      - name: Build frontend
-        run: npm --prefix frontend run build
+      - name: Build Next.js Web
+        run: npm --prefix apps/web run build

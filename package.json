@@ -1,46 +1,19 @@
 {
   "name": "lumio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=20.3"
   },
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "npm run frontend:dev",
-    "server:dev": "node --watch server/index.js",
-    "build": "npm run frontend:build",
-    "preview": "npm run frontend:preview",
-    "test": "npm --prefix frontend test",
-    "check": "find server worker -name '*.js' -print0 | xargs -0 -n1 node --check",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "frontend:dev": "npm --prefix frontend run dev",
-    "frontend:build": "npm run install:frontend && npm --prefix frontend run build",
-    "frontend:preview": "npm --prefix frontend run preview",
-    "worker:dev": "wrangler dev",
-    "install:frontend": "npm ci --prefix frontend",
-    "deploy:cloudflare": "npm run build && wrangler deploy",
+    "dev": "npm run sdd:dev",
     "sdd:api": "npm --prefix apps/api run dev",
     "sdd:web": "npm --prefix apps/web run dev",
-    "sdd:dev": "docker compose up -d && (npm --prefix apps/api run dev & npm --prefix apps/web run dev & wait)"
-  },
-  "dependencies": {
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-rate-limit": "^8.7.5",
-    "helmet": "^8.3.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2",
-    "wrangler": "^4.168.0"
+    "sdd:dev": "docker compose up -d && (npm --prefix apps/api run dev & npm --prefix apps/web run dev & wait)",
+    "typecheck": "npm --prefix apps/api run typecheck && npm --prefix apps/web run typecheck",
+    "test": "npm --prefix apps/api test",
+    "test:e2e": "npm --prefix apps/web run test:e2e",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build"
   }
 }
