@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   description: 'Lumio — plataforma de estudos com IA para prática de idiomas e conteúdos escolares.',
   applicationName: 'Lumio',
   icons: {
-    icon: '/img/app-icon.svg',
-    apple: '/img/icon-192.png',
+    icon: '/img/app-icon.svg?v=2',
+    apple: '/img/icon-192.png?v=2',
   },
   appleWebApp: {
     capable: true,

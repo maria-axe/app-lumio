@@ -6,15 +6,6 @@ const MESSAGES = [
   'Quase pronto...',
 ];
 
-const CONFETTI = [
-  { left: '12%', color: '#58CC02', delay: '0ms', duration: '1500ms' },
-  { left: '24%', color: '#1CB0F6', delay: '180ms', duration: '1700ms' },
-  { left: '38%', color: '#FFC800', delay: '80ms', duration: '1600ms' },
-  { left: '62%', color: '#CE82FF', delay: '260ms', duration: '1800ms' },
-  { left: '76%', color: '#FF4B4B', delay: '120ms', duration: '1550ms' },
-  { left: '88%', color: '#00A6A6', delay: '320ms', duration: '1750ms' },
-];
-
 export default function SplashScreen({ onDone }) {
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState(false);
@@ -52,56 +43,43 @@ export default function SplashScreen({ onDone }) {
       role="status"
       aria-live="polite"
       aria-label="Carregando Lumio"
-      className={`fixed inset-0 z-[100] overflow-hidden bg-gradient-to-br from-[#EAF8FF] via-white to-[#F0FFF0] transition-opacity duration-300 ${leaving ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      className={`fixed inset-0 z-[100] overflow-hidden bg-duo-bg dark:bg-duo-bg-dark transition-opacity duration-300 ${
+        leaving ? 'pointer-events-none opacity-0' : 'opacity-100'
+      }`}
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <span className="splash-blob absolute -left-16 top-10 h-56 w-56 rounded-full bg-duo-blue/25 blur-3xl" />
-        <span className="splash-blob absolute -right-14 top-1/3 h-64 w-64 rounded-full bg-duo-green/20 blur-3xl [animation-delay:700ms]" />
-        <span className="splash-blob absolute bottom-[-4rem] left-1/3 h-56 w-56 rounded-full bg-duo-yellow/25 blur-3xl [animation-delay:1300ms]" />
-      </div>
-
       <div className="relative flex h-full w-full flex-col items-center justify-center px-6 text-center">
-        <div className="relative">
-          {CONFETTI.map((piece) => (
-            <span
-              key={piece.left}
-              className="confetti-piece"
-              aria-hidden="true"
-              style={{
-                left: piece.left,
-                backgroundColor: piece.color,
-                animationDelay: piece.delay,
-                animationDuration: piece.duration,
-              }}
-            />
-          ))}
-          <img
-            src="/img/app-icon.svg"
-            alt=""
-            width="144"
-            height="144"
-            className="splash-pop h-28 w-28 sm:h-36 sm:w-36 rounded-3xl object-contain shadow-xl"
-          />
-        </div>
-
         <img
-          src="/img/logo.svg"
-          alt="Lumio"
-          className="splash-pop mt-4 h-12 w-auto sm:h-14"
-          style={{ animationDelay: '140ms' }}
+          src="/img/app-icon.svg"
+          alt=""
+          width="112"
+          height="112"
+          className="splash-pop h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-contain shadow-lg"
         />
 
-        <p className="mt-2 text-sm font-semibold text-duo-text/60 dark:text-duo-text-dark/70">
-          Seu espaço de estudos, um quadro por vez.
+        <h1
+          className="splash-pop mt-5 text-3xl sm:text-4xl font-black tracking-tight text-duo-text dark:text-duo-text-dark"
+          style={{ animationDelay: '100ms' }}
+        >
+          Lumio
+        </h1>
+
+        <p
+          className="splash-pop mt-1.5 text-sm font-semibold text-duo-text/75 dark:text-duo-text-dark/75"
+          style={{ animationDelay: '160ms' }}
+        >
+          Aprenda se divertindo, um quadro por vez.
         </p>
 
-        <div className="mt-8 w-full max-w-xs">
-          <div className="h-3 overflow-hidden rounded-full border-2 border-duo-blue/20 bg-white/80 shadow-[0_8px_20px_-12px_rgba(28,176,246,0.9)]">
-            <div className="splash-bar relative h-full w-full rounded-full bg-gradient-to-r from-duo-blue via-duo-green to-duo-yellow">
-              <span className="splash-shine absolute inset-y-0 w-1/3 bg-white/60 blur-sm" />
+        <div className="mt-7 w-full max-w-[240px]">
+          <div className="h-2 overflow-hidden rounded-full bg-duo-border/60 dark:bg-white/10">
+            <div
+              className="splash-bar relative h-full w-full rounded-full"
+              style={{ backgroundColor: 'var(--lumio-accent, #085F8C)' }}
+            >
+              <span className="splash-shine absolute inset-y-0 w-1/3 bg-white/45 blur-xs" />
             </div>
           </div>
-          <p className="mt-3 text-xs font-extrabold tracking-wide text-duo-text/50">
+          <p className="mt-3 text-xs font-bold tracking-wide text-duo-text/70 dark:text-duo-text-dark/70">
             {MESSAGES[step]}
           </p>
         </div>

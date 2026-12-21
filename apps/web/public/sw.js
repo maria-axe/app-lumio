@@ -1,12 +1,12 @@
-const CACHE_NAME = 'lumio-pwa-v1';
+const CACHE_NAME = 'lumio-pwa-v2';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
   OFFLINE_URL,
   '/manifest.webmanifest',
-  '/img/app-icon.svg',
-  '/img/icon-192.png',
-  '/img/icon-512.png',
+  '/img/app-icon.svg?v=2',
+  '/img/icon-192.png?v=2',
+  '/img/icon-512.png?v=2',
 ];
 
 self.addEventListener('install', (event) => {
