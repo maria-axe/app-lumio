@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/web/public/img/mascot-3d.jpg" alt="Lumi — Mascote Vaga-lume 3D do Lumio" width="128" style="border-radius: 24px;" />
+  <img src="apps/web/public/img/app-icon.svg" alt="Lumi — Mascote Vaga-lume do Lumio" width="112" />
 </p>
 
 <h1 align="center">
@@ -36,6 +36,10 @@
   <a href="#-documentação">Documentação</a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/lumio-preview.png" alt="Lumio — Interface de cadastro e quadros de estudo" width="820" />
+</p>
+
 ---
 
 ## 🎯 O que faz
@@ -43,7 +47,8 @@
 O **Lumio** une uma experiência de estudos **mobile-first acessível (WCAG 2.2)** com uma arquitetura **Full Stack orientada a especificações (`specs/`)**:
 
 - **7 Quadros de Estudo:** Chat com **SSE Streaming**, Quiz de Idiomas, Matérias Escolares, Curiosidades, Diálogos protegidos por **CASL (`PRO`)**, Memória e Caça-Palavras.
-- **UX de Estudo Moderna:** Cronômetro **Pomodoro** integrado, **5 temas completos** (Claro/Escuro com menu translúcido), **Lumi 3D personalizável** e Teste de Nivelamento (`A1`–`C2` com HMAC-SHA256).
+- **UX de Estudo & Personalização:** Cronômetro **Pomodoro** integrado, **9 temas completos** (Arco-íris + Rosa + Preto, em Claro e Escuro com contraste WCAG AA/AAA), **15 temas de interesse** e **Lumi vetorial animado** (6 opções por categoria: cor, roupa, cor da roupa, sapato, cor do sapato e acessório, com animação escrevendo no bloco de notas).
+- **PWA Instalável:** Manifesto atualizado, Service Worker versionado (`lumio-pwa-v1`), página `offline.html` e suporte a instalação no Android, Desktop e iOS Safari.
 - **Governança & Resiliência:** Controle **RBAC/ABAC (CASL)**, Locks no **PostgreSQL** (`FOR UPDATE` e Optimistic Lock), **Redis** (Cache-Aside, Rate Limit e Idempotência), **Circuit Breaker**, **Pub/Sub + DLQ**, **Genkit + HITL + FinOps** e **SAP Mock Adapter** (`Pipeline + Strategy`).
 - **Lab SDD (`/lab`):** Painel técnico interativo para inspecionar métricas, locks, cache, permissões e streaming em tempo real.
 
