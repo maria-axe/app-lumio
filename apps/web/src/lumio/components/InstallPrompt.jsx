@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   dismissInstallPrompt,
   getInstallPromptSnapshot,
@@ -8,18 +8,30 @@ import {
   wasInstallDismissedRecently,
 } from '../lib/installPrompt.js';
 
+function detectIosSafari() {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/.test(ua);
+  const isOtherBrowser = /CriOS|FxiOS|EdgiOS/.test(ua);
+  return isIos && !isOtherBrowser;
+}
+
 export default function InstallPrompt({ enabled = true }) {
   const state = useSyncExternalStore(
     subscribeInstallPrompt,
     getInstallPromptSnapshot,
     getInstallPromptSnapshot
   );
-  const visible =
-    enabled &&
-    state.canInstall &&
-    !state.installed &&
-    !isStandalone() &&
-    !wasInstallDismissedRecently();
+  const [iosTip, setIosTip] = useState(false);
+
+  useEffect(() => {
+    setIosTip(detectIosSafari());
+  }, []);
+
+  const dismissed = wasInstallDismissedRecently();
+  const canShowNative = state.canInstall && !state.installed;
+  const canShowIos = iosTip && !canShowNative;
+  const visible = enabled && !isStandalone() && !dismissed && (canShowNative || canShowIos);
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -67,25 +79,29 @@ export default function InstallPrompt({ enabled = true }) {
               Instale o Lumio
             </p>
             <p className="truncate text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/60">
-              Tela inicial, sem Play Store · volta em 7 dias se recusar
+              {canShowIos
+                ? "No iPhone/iPad: toque em Compartilhar e 'Adicionar à Tela de Início'"
+                : 'Tela inicial, sem Play Store · acesso rápido e modo offline'}
             </p>
           </div>
         </div>
 
         <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            onClick={handleInstall}
-            className="rounded-xl border-2 border-b-4 border-duo-green-dark bg-duo-green px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-[0_8px_18px_-10px_rgba(88,204,2,0.9)] transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
-          >
-            Instalar
-          </button>
+          {!canShowIos && (
+            <button
+              type="button"
+              onClick={handleInstall}
+              className="rounded-xl border-2 border-b-4 border-duo-green-dark bg-duo-green px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-[0_8px_18px_-10px_rgba(88,204,2,0.9)] transition hover:brightness-105 active:translate-y-0.5 active:border-b-2"
+            >
+              Instalar
+            </button>
+          )}
           <button
             type="button"
             onClick={dismissInstallPrompt}
             className="rounded-xl border-2 border-duo-border bg-white px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-duo-text/80 transition hover:bg-duo-bg dark:border-duo-border-dark dark:bg-duo-surface-dark dark:text-duo-text-dark/60 dark:hover:bg-white/5"
           >
-            Agora não
+            {canShowIos ? 'Entendi' : 'Agora não'}
           </button>
         </div>
       </aside>

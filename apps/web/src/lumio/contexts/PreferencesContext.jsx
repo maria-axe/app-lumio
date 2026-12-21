@@ -73,7 +73,16 @@ export function PreferencesProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
-  }, [accent]);
+    const active = ACCENT_THEMES.find((item) => item.id === accent);
+    const metaColor = theme === 'dark' ? '#0B1120' : active?.swatch || '#0EA5E9';
+    let meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', metaColor);
+  }, [accent, theme]);
 
   useEffect(() => {
     storage.saveSidebarOpen(sidebarOpen);

@@ -1,16 +1,34 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '../lumio/styles.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F8FBFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
+  ],
+};
 
 export const metadata: Metadata = {
   title: 'Lumio | Plataforma de estudos',
   description: 'Lumio — plataforma de estudos com IA para prática de idiomas e conteúdos escolares.',
+  applicationName: 'Lumio',
   icons: {
     icon: '/img/app-icon.svg',
     apple: '/img/icon-192.png',
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Lumio',
+  },
   manifest: '/manifest.webmanifest',
 };
+
+const isProd = process.env.NODE_ENV === 'production';
 
 const themeScript = `
 (function () {
@@ -22,23 +40,16 @@ const themeScript = `
     document.documentElement.classList.toggle('dark', dark);
     var accent = localStorage.getItem('lumio_accent');
     document.documentElement.dataset.accent = accent || 'ocean';
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (keys) {
-        keys.forEach(function (k) { caches.delete(k); });
-      });
-    }
-    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-      var reloaded = sessionStorage.getItem('lumio_sw_evicted');
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (!reloaded) {
-          sessionStorage.setItem('lumio_sw_evicted', '1');
-          window.location.reload();
-        }
-      });
-      navigator.serviceWorker
-        .register('/sw.js?evict=' + Date.now(), { updateViaCache: 'none' })
-        .then(function (reg) { return reg.update(); })
-        .catch(function () {});
+    if ('serviceWorker' in navigator) {
+      if (${isProd ? 'true' : 'false'}) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+        });
+      } else {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) { reg.unregister(); });
+        });
+      }
     }
   } catch (error) {}
 })();
