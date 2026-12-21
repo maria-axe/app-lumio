@@ -143,7 +143,7 @@ export default function CuriosidadesBoard({ clearSignal = 0 }) {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 {category && (
-                  <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue">
+                  <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue dark:text-duo-blue-dark">
                     {category}
                   </span>
                 )}
@@ -160,7 +160,7 @@ export default function CuriosidadesBoard({ clearSignal = 0 }) {
                 aria-valuenow={answered}
               >
                 <div
-                  className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${answered > 0 ? 'bg-duo-green' : 'bg-duo-blue'}`}
+                  className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${answered > 0 ? 'bg-duo-green' : 'bg-duo-blue dark:bg-duo-blue-dark'}`}
                   style={{ width: `${(answered / ROUND_SIZE) * 100}%` }}
                 />
               </div>

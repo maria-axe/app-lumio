@@ -221,7 +221,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap font-semibold ${
                   message.role === 'user'
-                    ? 'bg-duo-blue text-white rounded-br-md border-b-4 border-duo-blue-dark'
+                    ? 'bg-duo-blue text-white dark:bg-duo-blue-dark dark:text-slate-950 rounded-br-md border-b-4 border-duo-blue-dark dark:border-duo-border-dark'
                     : 'bg-duo-bg dark:bg-[#26373F] text-duo-text dark:text-duo-text-dark rounded-bl-md border-2 border-duo-border dark:border-duo-border-dark'
                 }`}
               >
@@ -329,7 +329,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="tap-target btn-action bg-duo-blue text-white font-extrabold uppercase tracking-wide text-xs rounded-2xl border-b-4 border-duo-blue-dark px-4 py-2.5 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
+              className="tap-target btn-action bg-duo-blue text-white dark:bg-duo-blue-dark dark:text-slate-950 font-extrabold uppercase tracking-wide text-xs rounded-2xl border-b-4 border-duo-blue-dark dark:border-duo-border-dark px-4 py-2.5 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
             >
               Enviar
             </button>

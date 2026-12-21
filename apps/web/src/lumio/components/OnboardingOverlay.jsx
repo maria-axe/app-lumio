@@ -78,7 +78,7 @@ export default function OnboardingOverlay() {
             </div>
             <div className="mt-2 h-1.5 rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden">
               <div
-                className="h-full rounded-full bg-duo-blue transition-[width] duration-500"
+                className="h-full rounded-full bg-duo-blue dark:bg-duo-blue-dark transition-[width] duration-500"
                 style={{ width: `${step * 25}%` }}
               />
             </div>
@@ -383,7 +383,7 @@ function StepBar({ value }) {
   return (
     <span className="flex-1 h-1 rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden">
       <span
-        className="block h-full bg-duo-blue transition-[width] duration-500"
+        className="block h-full bg-duo-blue dark:bg-duo-blue-dark transition-[width] duration-500"
         style={{ width: `${value}%` }}
       />
     </span>

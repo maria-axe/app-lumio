@@ -202,7 +202,7 @@ export default function PlacementGate() {
                 </div>
                 <div className="h-3 rounded-full bg-duo-border dark:bg-duo-border-dark overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-duo-blue transition-[width] duration-300"
+                    className="h-full rounded-full bg-duo-blue dark:bg-duo-blue-dark transition-[width] duration-300"
                     style={{
                       width: `${((placement.index + 1) / placement.test.questions.length) * 100}%`,
                     }}

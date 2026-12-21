@@ -21,7 +21,7 @@ function IconButton({ onClick, title, label, className = '', children }) {
       onClick={onClick}
       title={title}
       aria-label={label}
-      className={`min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 w-11 h-11 md:w-9 md:h-9 inline-flex items-center justify-center rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-white/85 dark:bg-white/[0.05] text-duo-text/85 dark:text-duo-text-dark/80 hover:text-duo-blue hover:border-duo-blue/60 active:scale-95 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-all ${className}`}
+      className={`min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 w-11 h-11 md:w-9 md:h-9 inline-flex items-center justify-center rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-white/85 dark:bg-white/[0.05] text-duo-text/85 dark:text-duo-text-dark/80 hover:text-duo-blue dark:hover:text-duo-blue-dark hover:border-duo-blue/60 dark:hover:border-duo-blue-dark/60 active:scale-95 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-all ${className}`}
     >
       {children}
     </button>
@@ -128,7 +128,7 @@ export default function Topbar() {
                 aria-label="Cores do tema da página"
                 className="absolute right-0 mt-2 w-48 rounded-2xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-[#19262E] p-2.5 shadow-xl z-50"
               >
-                <p className="px-1.5 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-duo-text/65 dark:text-duo-text-dark/60">
+                <p className="px-1.5 pb-1.5 text-xs font-extrabold uppercase tracking-wider text-duo-text/75 dark:text-duo-text-dark/70">
                   Cor da página
                 </p>
                 <div className="flex flex-col gap-1">

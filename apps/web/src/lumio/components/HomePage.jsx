@@ -221,7 +221,7 @@ export default function HomePage() {
                             ? { backgroundColor: 'var(--lumio-accent, #085F8C)' }
                             : undefined
                         }
-                        className={`min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+                        className={`min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
                           focusMode === 'focus'
                             ? 'text-white'
                             : 'bg-white/70 dark:bg-white/[0.06] text-duo-text/75 dark:text-duo-text-dark/70 hover:text-duo-text'
@@ -238,7 +238,7 @@ export default function HomePage() {
                             ? { backgroundColor: 'var(--lumio-accent, #085F8C)' }
                             : undefined
                         }
-                        className={`min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+                        className={`min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
                           focusMode === 'break'
                             ? 'text-white'
                             : 'bg-white/70 dark:bg-white/[0.06] text-duo-text/75 dark:text-duo-text-dark/70 hover:text-duo-text'

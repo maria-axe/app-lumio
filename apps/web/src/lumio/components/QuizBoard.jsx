@@ -453,7 +453,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                     audioSupported ? 'Ouvir novamente' : 'Áudio não disponível neste navegador'
                   }
                   aria-label="Ouvir a frase"
-                  className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white border-b-4 border-duo-blue-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
+                  className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white dark:bg-duo-blue-dark dark:text-slate-950 border-b-4 border-duo-blue-dark dark:border-duo-border-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
                 >
                   <svg
                     className="w-6 h-6"
@@ -519,7 +519,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                     disabled={!canListen() || listening || checked || loading}
                     data-action="speak-answer"
                     aria-label="Falar a frase"
-                    className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white border-b-4 border-duo-blue-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
+                    className="btn-action w-full flex items-center justify-center gap-3 rounded-2xl bg-duo-blue text-white dark:bg-duo-blue-dark dark:text-slate-950 border-b-4 border-duo-blue-dark dark:border-duo-border-dark px-6 py-4 hover:brightness-105 active:border-b-0 active:translate-y-1 transition disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:brightness-100 disabled:active:translate-y-0"
                   >
                     <svg
                       className="w-6 h-6"

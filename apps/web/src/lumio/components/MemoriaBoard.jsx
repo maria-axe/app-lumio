@@ -394,8 +394,8 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                         matched
                           ? 'border-duo-green bg-duo-green/10 text-duo-green border-b-duo-green'
                           : revealed
-                            ? 'border-duo-blue bg-duo-blue/10 text-duo-blue border-b-duo-blue'
-                            : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text/30 dark:text-duo-text-dark/30 hover:border-duo-blue hover:text-duo-blue'
+                            ? 'border-duo-blue bg-duo-blue/10 text-duo-blue border-b-duo-blue dark:border-duo-blue-dark dark:bg-duo-blue-dark/15 dark:text-duo-blue-dark dark:border-b-duo-blue-dark'
+                            : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text/30 dark:text-duo-text-dark/30 hover:border-duo-blue hover:text-duo-blue dark:hover:border-duo-blue-dark dark:hover:text-duo-blue-dark'
                       } disabled:cursor-default`}
                     >
                       {revealed ? (

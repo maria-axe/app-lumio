@@ -13,14 +13,14 @@ const CONFETTI = Array.from({ length: 28 }, (_, index) => ({
 
 const OPTION_ACCENTS = {
   blue: {
-    selected: 'border-duo-blue bg-duo-blue/10',
-    badge: 'border-duo-blue bg-duo-blue text-white',
-    hover: 'hover:border-duo-blue/60',
+    selected: 'border-duo-blue bg-duo-blue/10 dark:border-duo-blue-dark dark:bg-duo-blue-dark/15',
+    badge: 'border-duo-blue bg-duo-blue text-white dark:border-duo-blue-dark dark:bg-duo-blue-dark dark:text-slate-950',
+    hover: 'hover:border-duo-blue/60 dark:hover:border-duo-blue-dark/60',
   },
   teal: {
-    selected: 'border-duo-blue bg-duo-blue/10',
-    badge: 'border-duo-blue bg-duo-blue text-white',
-    hover: 'hover:border-duo-blue/60',
+    selected: 'border-duo-blue bg-duo-blue/10 dark:border-duo-blue-dark dark:bg-duo-blue-dark/15',
+    badge: 'border-duo-blue bg-duo-blue text-white dark:border-duo-blue-dark dark:bg-duo-blue-dark dark:text-slate-950',
+    hover: 'hover:border-duo-blue/60 dark:hover:border-duo-blue-dark/60',
   },
 };
 
@@ -147,7 +147,7 @@ export function RoundProgress({
       <div
         className={`flex items-center justify-between text-xs font-medium uppercase tracking-[0.12em] text-duo-text/75 dark:text-duo-text-dark/60 ${compact ? 'mb-1 sm:mb-1.5' : 'mb-1.5'}`}
       >
-        <span className={goalReached ? 'text-duo-blue' : ''} title={`Meta diária de ${label}`}>
+        <span className={goalReached ? 'text-duo-blue dark:text-duo-blue-dark' : ''} title={`Meta diária de ${label}`}>
           Meta {state.todayXp}/{state.dailyGoal} XP
         </span>
         <span>
@@ -164,7 +164,7 @@ export function RoundProgress({
       >
         <div
           ref={barRef}
-          className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${done > 0 || goalReached ? 'bg-duo-blue' : barClass}`}
+          className={`bar-fill h-full rounded-full transition-[width,background-color] duration-500 ease-out ${done > 0 || goalReached ? 'bg-duo-blue dark:bg-duo-blue-dark' : barClass}`}
           style={{ width: `${(done / total) * 100}%` }}
         />
       </div>
@@ -374,7 +374,7 @@ export function RoundResult({
             <Stat
               label="Meta"
               value={goalReached ? 'Feita' : `${state.todayXp}/${state.dailyGoal}`}
-              valueClass={goalReached ? 'text-duo-green' : 'text-duo-blue'}
+              valueClass={goalReached ? 'text-duo-green dark:text-duo-green-dark' : 'text-duo-blue dark:text-duo-blue-dark'}
             />
           </>
         ) : (
@@ -385,7 +385,7 @@ export function RoundResult({
           </>
         )}
       </div>
-      <p className="text-xs font-semibold text-duo-blue">+{roundXp} XP nesta rodada</p>
+      <p className="text-xs font-semibold text-duo-blue dark:text-duo-blue-dark">+{roundXp} XP nesta rodada</p>
       <button
         type="button"
         onClick={onRestart}
@@ -418,7 +418,7 @@ function FeedbackIcon({ correct }) {
 function TrophyIcon() {
   return (
     <svg
-      className="w-16 h-16 text-duo-blue animate-bounce"
+      className="w-16 h-16 text-duo-blue dark:text-duo-blue-dark animate-bounce"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -443,7 +443,7 @@ function Stat({ label, value, valueClass = '', withFlame = false }) {
       <p className={`font-extrabold ${valueClass}`}>
         {withFlame && (
           <svg
-            className="w-4 h-4 text-duo-blue"
+            className="w-4 h-4 text-duo-blue dark:text-duo-blue-dark"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
