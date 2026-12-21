@@ -55,9 +55,9 @@ export function suggestSchooling(age) {
 }
 
 const MASCOT_BY_STAGE = {
-  baby: '/img/mascot-3d.jpg',
-  teen: '/img/mascot-3d.jpg',
-  adult: '/img/mascot-3d.jpg',
+  baby: '/img/app-icon.svg',
+  teen: '/img/app-icon.svg',
+  adult: '/img/app-icon.svg',
 };
 
 export function mascotStage(age) {

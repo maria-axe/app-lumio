@@ -76,11 +76,11 @@ export default function SplashScreen({ onDone }) {
             />
           ))}
           <img
-            src="/img/mascot-3d.jpg"
+            src="/img/app-icon.svg"
             alt=""
             width="144"
             height="144"
-            className="splash-pop h-28 w-28 sm:h-36 sm:w-36 rounded-3xl object-cover ring-2 ring-amber-300/50 shadow-xl"
+            className="splash-pop h-28 w-28 sm:h-36 sm:w-36 rounded-3xl object-contain shadow-xl"
           />
         </div>
 
@@ -91,8 +91,8 @@ export default function SplashScreen({ onDone }) {
           style={{ animationDelay: '140ms' }}
         />
 
-        <p className="mt-2 text-sm font-semibold text-duo-text/60">
-          Plataforma de estudos com IA
+        <p className="mt-2 text-sm font-semibold text-duo-text/60 dark:text-duo-text-dark/70">
+          Seu espaço de estudos, um quadro por vez.
         </p>
 
         <div className="mt-8 w-full max-w-xs">
