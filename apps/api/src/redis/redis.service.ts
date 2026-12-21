@@ -7,9 +7,16 @@ export class RedisService implements OnModuleDestroy {
   private readonly client: Redis;
 
   constructor() {
-    this.client = new Redis(process.env.REDIS_URL ?? 'redis://localhost:6379', {
-      maxRetriesPerRequest: 2,
-      lazyConnect: false,
+    const url = process.env.REDIS_URL ?? 'redis://localhost:6379';
+    const useTls = url.startsWith('rediss://');
+    this.client = new Redis(url, {
+      maxRetriesPerRequest: null,
+      enableReadyCheck: false,
+      family: 0,
+      ...(useTls ? { tls: { rejectUnauthorized: false } } : {}),
+    });
+    this.client.on('error', (err) => {
+      console.warn('[RedisService] connection warning:', err.message);
     });
   }
 
