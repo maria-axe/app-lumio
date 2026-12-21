@@ -179,7 +179,7 @@ export default function GovernanceDrawer() {
             Raio-X Completo (/lab)
           </a>
           <a
-            href="http://localhost:3001/docs"
+            href={`${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'}/docs`}
             target="_blank"
             rel="noreferrer"
             className="flex-1 text-center py-2 px-3 rounded-lg border border-duo-border dark:border-duo-border-dark text-xs font-bold hover:border-duo-blue"

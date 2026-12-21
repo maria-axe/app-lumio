@@ -1,49 +1,30 @@
 import { HttpException, HttpStatus, Injectable, Optional } from '@nestjs/common';
-import { existsSync } from 'node:fs';
-import * as path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { FinOpsBigQueryService } from '../ai/finops-bigquery.service';
 import { QuotaService } from '../quota/quota.service';
 import { NotificationsGateway } from '../realtime/notifications.gateway';
-
-interface LumioHandlers {
-  handleChat: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<{ reply: string }>;
-  handleQuiz: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-  handleMaterias: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-  handleCuriosidades: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-  handleDialogos: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-  handlePlacementStart: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-  handlePlacementFinish: (body: unknown, opts?: { env?: NodeJS.ProcessEnv }) => Promise<unknown>;
-}
-
-const dynamicImport = new Function('specifier', 'return import(specifier)') as (
-  specifier: string,
-) => Promise<LumioHandlers>;
+import {
+  ChatInput,
+  runNativeChat,
+  runNativeCuriosidades,
+  runNativeDialogos,
+  runNativeMaterias,
+  runNativePlacementFinish,
+  runNativePlacementStart,
+  runNativeQuiz,
+} from './lumio-ai.client';
 
 @Injectable()
 export class LumioService {
-  private handlersPromise: Promise<LumioHandlers> | null = null;
-
   constructor(
     private readonly quotaService: QuotaService,
     @Optional() private readonly finops?: FinOpsBigQueryService,
     @Optional() private readonly notifications?: NotificationsGateway,
   ) {}
 
-  private loadHandlers(): Promise<LumioHandlers> {
-    if (!this.handlersPromise) {
-      const fromApiDir = path.resolve(process.cwd(), '../../server/api-handlers.js');
-      const fromRootDir = path.resolve(process.cwd(), 'server/api-handlers.js');
-      const resolved = existsSync(fromApiDir) ? fromApiDir : fromRootDir;
-      this.handlersPromise = dynamicImport(pathToFileURL(resolved).href);
-    }
-    return this.handlersPromise;
-  }
-
   private async runWithErrorMapping<T>(
     board: string,
     body: unknown,
-    action: (handlers: LumioHandlers) => Promise<T>,
+    action: () => Promise<T>,
     consumeQuota = true,
   ): Promise<T> {
     const startedAt = Date.now();
@@ -53,8 +34,7 @@ export class LumioService {
     }
 
     try {
-      const handlers = await this.loadHandlers();
-      const result = await action(handlers);
+      const result = await action();
       const latencyMs = Math.max(1, Date.now() - startedAt);
 
       if (consumeQuota && this.finops) {
@@ -92,34 +72,39 @@ export class LumioService {
   }
 
   chat(body: unknown) {
-    return this.runWithErrorMapping('chat', body, (h) => h.handleChat(body, { env: process.env }));
+    return this.runWithErrorMapping('chat', body, async () => {
+      const { reply } = await runNativeChat((body ?? {}) as ChatInput);
+      return { reply };
+    });
   }
 
   quiz(body: unknown) {
-    return this.runWithErrorMapping('quiz', body, (h) => h.handleQuiz(body, { env: process.env }));
+    return this.runWithErrorMapping('quiz', body, () =>
+      runNativeQuiz((body ?? {}) as { level?: string; subject?: string; asked?: string[] }),
+    );
   }
 
   materias(body: unknown) {
-    return this.runWithErrorMapping('materias', body, (h) =>
-      h.handleMaterias(body, { env: process.env }),
+    return this.runWithErrorMapping('materias', body, () =>
+      runNativeMaterias((body ?? {}) as { subject?: string; asked?: string[] }),
     );
   }
 
   curiosidades(body: unknown) {
-    return this.runWithErrorMapping('curiosidades', body, (h) =>
-      h.handleCuriosidades(body, { env: process.env }),
+    return this.runWithErrorMapping('curiosidades', body, () =>
+      runNativeCuriosidades((body ?? {}) as { asked?: string[] }),
     );
   }
 
   dialogos(body: unknown) {
-    return this.runWithErrorMapping('dialogos', body, (h) =>
-      h.handleDialogos(body, { env: process.env }),
+    return this.runWithErrorMapping('dialogos', body, () =>
+      runNativeDialogos((body ?? {}) as { subject?: string; level?: string; used?: string[] }),
     );
   }
 
   placementStart(body: unknown) {
-    return this.runWithErrorMapping('placement', body, (h) =>
-      h.handlePlacementStart(body, { env: process.env }),
+    return this.runWithErrorMapping('placement', body, async () =>
+      runNativePlacementStart((body ?? {}) as { subject?: string }),
     );
   }
 
@@ -127,7 +112,7 @@ export class LumioService {
     return this.runWithErrorMapping(
       'placement-finish',
       body,
-      (h) => h.handlePlacementFinish(body, { env: process.env }),
+      async () => runNativePlacementFinish((body ?? {}) as { token?: string; answers?: number[] }),
       false,
     );
   }

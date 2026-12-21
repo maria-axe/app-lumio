@@ -40,7 +40,7 @@ export default function AppShell() {
     <div
       className={`${
         isBoard ? 'h-dvh overflow-hidden' : 'min-h-dvh'
-      } flex flex-col bg-gradient-to-b from-duo-bg via-[#f4f9fd] to-duo-bg dark:from-duo-bg-dark dark:via-[#16242b] dark:to-duo-bg-dark text-duo-text dark:text-duo-text-dark transition-colors`}
+      } flex flex-col bg-transparent text-duo-text dark:text-duo-text-dark transition-colors`}
     >
       <a
         href="#main-content"

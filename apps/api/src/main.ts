@@ -11,8 +11,13 @@ dotenv.config({ path: path.resolve(process.cwd(), '../../.env') });
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const rawOrigins = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
+  const origin = rawOrigins.includes(',')
+    ? rawOrigins.split(',').map((item) => item.trim()).filter(Boolean)
+    : rawOrigins;
+
   app.enableCors({
-    origin: process.env.CORS_ORIGIN ?? 'http://localhost:3000',
+    origin,
     allowedHeaders: [
       'Content-Type',
       'Authorization',
@@ -37,8 +42,8 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
 
-  const port = Number(process.env.API_PORT ?? 3001);
-  await app.listen(port);
+  const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3001);
+  await app.listen(port, '0.0.0.0');
 }
 
 bootstrap();

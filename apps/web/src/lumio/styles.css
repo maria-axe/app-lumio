@@ -2,8 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+:root[data-accent='ocean'] {
   color-scheme: light;
+  --lumio-accent-rgb: 7 89 133;
+  --lumio-accent-bright-rgb: 56 189 248;
+  --lumio-bg-rgb: 237 244 250;
+  --lumio-border-rgb: 175 197 216;
+  --lumio-bg-dark-rgb: 15 26 34;
+  --lumio-surface-dark-rgb: 26 39 48;
+  --lumio-border-dark-rgb: 51 69 82;
+  --lumio-hero-from: #0B2545;
+  --lumio-hero-via: #133C68;
+  --lumio-hero-to: #0E5A8A;
+  --lumio-accent: #075985;
+  --lumio-accent-bright: #38BDF8;
+  --lumio-accent-soft: rgba(24, 153, 214, 0.12);
+}
+:root[data-accent='emerald'] {
+  --lumio-accent-rgb: 4 120 87;
+  --lumio-accent-bright-rgb: 52 211 153;
+  --lumio-bg-rgb: 236 250 244;
+  --lumio-border-rgb: 167 216 197;
+  --lumio-bg-dark-rgb: 12 28 24;
+  --lumio-surface-dark-rgb: 20 42 36;
+  --lumio-border-dark-rgb: 43 78 68;
+  --lumio-hero-from: #064E3B;
+  --lumio-hero-via: #065F46;
+  --lumio-hero-to: #0F766E;
+  --lumio-accent: #047857;
+  --lumio-accent-bright: #34D399;
+  --lumio-accent-soft: rgba(16, 185, 129, 0.12);
+}
+:root[data-accent='violet'] {
+  --lumio-accent-rgb: 109 40 217;
+  --lumio-accent-bright-rgb: 167 139 250;
+  --lumio-bg-rgb: 245 241 254;
+  --lumio-border-rgb: 199 183 232;
+  --lumio-bg-dark-rgb: 20 16 36;
+  --lumio-surface-dark-rgb: 31 25 54;
+  --lumio-border-dark-rgb: 62 51 98;
+  --lumio-hero-from: #2E1065;
+  --lumio-hero-via: #4C1D95;
+  --lumio-hero-to: #6D28D9;
+  --lumio-accent: #6D28D9;
+  --lumio-accent-bright: #A78BFA;
+  --lumio-accent-soft: rgba(139, 92, 246, 0.12);
+}
+:root[data-accent='amber'] {
+  --lumio-accent-rgb: 180 83 9;
+  --lumio-accent-bright-rgb: 251 191 36;
+  --lumio-bg-rgb: 254 247 236;
+  --lumio-border-rgb: 230 198 158;
+  --lumio-bg-dark-rgb: 28 21 12;
+  --lumio-surface-dark-rgb: 42 32 19;
+  --lumio-border-dark-rgb: 82 63 38;
+  --lumio-hero-from: #451A03;
+  --lumio-hero-via: #78350F;
+  --lumio-hero-to: #B45309;
+  --lumio-accent: #B45309;
+  --lumio-accent-bright: #FBBF24;
+  --lumio-accent-soft: rgba(245, 158, 11, 0.14);
+}
+:root[data-accent='rose'] {
+  --lumio-accent-rgb: 190 18 60;
+  --lumio-accent-bright-rgb: 251 113 133;
+  --lumio-bg-rgb: 254 241 244;
+  --lumio-border-rgb: 232 182 194;
+  --lumio-bg-dark-rgb: 30 16 22;
+  --lumio-surface-dark-rgb: 46 24 33;
+  --lumio-border-dark-rgb: 88 47 64;
+  --lumio-hero-from: #4C0519;
+  --lumio-hero-via: #881337;
+  --lumio-hero-to: #BE123C;
+  --lumio-accent: #BE123C;
+  --lumio-accent-bright: #FB7185;
+  --lumio-accent-soft: rgba(244, 63, 94, 0.12);
 }
 .dark {
   color-scheme: dark;
@@ -19,17 +93,18 @@ html {
 }
 
 body {
-  background-color: #EDF4FA;
+  background-color: rgb(var(--lumio-bg-rgb));
   background-image:
-    radial-gradient(900px 420px at 10% -10%, rgba(28, 176, 246, 0.16), transparent 60%),
-    radial-gradient(700px 320px at 90% -20%, rgba(28, 176, 246, 0.10), transparent 60%),
-    linear-gradient(180deg, rgba(28, 176, 246, 0.08), rgba(237, 244, 250, 0) 42%);
+    radial-gradient(900px 420px at 10% -10%, rgb(var(--lumio-accent-bright-rgb) / 0.18), transparent 60%),
+    radial-gradient(700px 320px at 90% -20%, rgb(var(--lumio-accent-rgb) / 0.12), transparent 60%),
+    linear-gradient(180deg, rgb(var(--lumio-accent-bright-rgb) / 0.08), transparent 42%);
 }
 
 .dark body {
+  background-color: rgb(var(--lumio-bg-dark-rgb));
   background-image:
-    radial-gradient(900px 420px at 10% -10%, rgba(28, 176, 246, 0.16), transparent 60%),
-    radial-gradient(700px 320px at 90% -20%, rgba(28, 176, 246, 0.08), transparent 60%);
+    radial-gradient(900px 420px at 10% -10%, rgb(var(--lumio-accent-bright-rgb) / 0.16), transparent 60%),
+    radial-gradient(700px 320px at 90% -20%, rgb(var(--lumio-accent-rgb) / 0.12), transparent 60%);
 }
 
 @keyframes xp-pop {
@@ -168,7 +243,7 @@ body {
   box-shadow: 0 0 0 1px rgba(28,176,246,0.30), 0 0 18px rgba(28,176,246,0.25);
 }
 
-/* Unified blue accent for all boards (clean/consistent). */
+/* Dynamic theme accent for all boards */
 .board-chat,
 .board-quiz,
 .board-materias,
@@ -176,10 +251,10 @@ body {
 .board-dialogos,
 .board-memoria,
 .board-caca-palavras {
-  --accent: #1CB0F6;
-  --accent-soft: rgba(28, 176, 246, 0.10);
-  --accent-line: rgba(28, 176, 246, 0.35);
-  --accent-deep: #0B6FA8;
+  --accent: var(--lumio-accent-bright);
+  --accent-soft: var(--lumio-accent-soft);
+  --accent-line: rgb(var(--lumio-accent-bright-rgb) / 0.42);
+  --accent-deep: var(--lumio-accent);
 }
 .dark .board-chat,
 .dark .board-quiz,
@@ -188,7 +263,7 @@ body {
 .dark .board-dialogos,
 .dark .board-memoria,
 .dark .board-caca-palavras {
-  --accent-deep: #7DD3FC;
+  --accent-deep: var(--lumio-accent-bright);
 }
 
 .speaker-a {
@@ -221,12 +296,12 @@ body {
 }
 
 .action-primary {
-  background: #085F8C;
+  background: var(--lumio-accent);
   color: #FFFFFF;
-  border: 1px solid #0B6FA8;
+  border: 1px solid rgb(var(--lumio-accent-bright-rgb) / 0.55);
   border-bottom-width: 1px;
   border-radius: 0.75rem;
-  box-shadow: 0 8px 24px -16px rgba(28, 176, 246, 0.45);
+  box-shadow: 0 8px 24px -16px rgb(var(--lumio-accent-bright-rgb) / 0.55);
 }
 .action-primary:hover { filter: brightness(1.06); }
 .action-primary:active { transform: translateY(1px); filter: brightness(0.98); }
@@ -260,8 +335,8 @@ body {
   border-color: #2A3140;
 }
 .action-option:hover {
-  border-color: rgba(28,176,246,0.45);
-  background: rgba(28,176,246,0.06);
+  border-color: rgb(var(--lumio-accent-bright-rgb) / 0.5);
+  background: rgb(var(--lumio-accent-bright-rgb) / 0.08);
 }
 .action-option:active { transform: translateY(1px); }
 .action-option:disabled { opacity: 0.75; }
@@ -281,7 +356,7 @@ body {
 }
 .scroll-area::-webkit-scrollbar { width: 10px; height: 10px; }
 .scroll-area::-webkit-scrollbar-thumb {
-  background: rgba(28, 176, 246, 0.30);
+  background: rgb(var(--lumio-accent-bright-rgb) / 0.35);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -289,7 +364,7 @@ body {
 .scroll-area::-webkit-scrollbar-track { background: transparent; }
 
 :focus-visible {
-  outline: 2px solid #1CB0F6;
+  outline: 2px solid var(--lumio-accent-bright);
   outline-offset: 2px;
 }
 
@@ -319,11 +394,7 @@ body {
   }
 }
 
-/* Mobile-only typography scale. Dark theme colors are untouched. */
+/* Mobile touch-target & accessible typography baseline (respects browser font scaling). */
 @media (max-width: 767px) {
   .icon-btn { min-width: 2.75rem; min-height: 2.75rem; }
-  html { font-size: 17px; }
-  .text-xs { font-size: 0.9375rem; line-height: 1.35; }
-  .text-sm { font-size: 1rem; line-height: 1.5; }
-  .text-base { font-size: 1.0625rem; line-height: 1.55; }
 }

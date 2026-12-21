@@ -1,6 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { storage } from '../lib/storage.js';
 
+const ACCENT_STORAGE_KEY = 'lumio_accent';
+
+export const ACCENT_THEMES = [
+  { id: 'ocean', label: 'Azul Oceano', swatch: '#0EA5E9' },
+  { id: 'emerald', label: 'Verde Foco', swatch: '#10B981' },
+  { id: 'violet', label: 'Roxo Criativo', swatch: '#8B5CF6' },
+  { id: 'amber', label: 'Âmbar Energia', swatch: '#F59E0B' },
+  { id: 'rose', label: 'Rosa Estúdio', swatch: '#F43F5E' },
+];
+
+const ACCENT_IDS = new Set(ACCENT_THEMES.map((item) => item.id));
+
+function loadSavedAccent() {
+  try {
+    const saved = window.localStorage.getItem(ACCENT_STORAGE_KEY);
+    return saved && ACCENT_IDS.has(saved) ? saved : 'ocean';
+  } catch {
+    return 'ocean';
+  }
+}
+
 const PreferencesContext = createContext(null);
 
 export function PreferencesProvider({ children }) {
@@ -9,6 +30,7 @@ export function PreferencesProvider({ children }) {
       storage.loadTheme() ||
       (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
   );
+  const [accent, setAccentState] = useState(() => loadSavedAccent());
   const [sound, setSound] = useState(() => storage.loadSound());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(() => storage.loadSidebarOpen());
@@ -19,6 +41,16 @@ export function PreferencesProvider({ children }) {
       storage.saveTheme(next);
       return next;
     });
+  }, []);
+
+  const setAccent = useCallback((nextAccent) => {
+    if (!ACCENT_IDS.has(nextAccent)) return;
+    setAccentState(nextAccent);
+    try {
+      window.localStorage.setItem(ACCENT_STORAGE_KEY, nextAccent);
+    } catch {
+      // ignore storage quota/private mode errors
+    }
   }, []);
 
   const toggleSound = useCallback(() => {
@@ -40,16 +72,22 @@ export function PreferencesProvider({ children }) {
   }, [theme]);
 
   useEffect(() => {
+    document.documentElement.dataset.accent = accent;
+  }, [accent]);
+
+  useEffect(() => {
     storage.saveSidebarOpen(sidebarOpen);
   }, [sidebarOpen]);
 
   const value = useMemo(
     () => ({
       theme,
+      accent,
       sound,
       mobileMenuOpen,
       sidebarOpen,
       toggleTheme,
+      setAccent,
       toggleSound,
       closeMobileMenu,
       openMobileMenu,
@@ -59,10 +97,12 @@ export function PreferencesProvider({ children }) {
     }),
     [
       theme,
+      accent,
       sound,
       mobileMenuOpen,
       sidebarOpen,
       toggleTheme,
+      setAccent,
       toggleSound,
       closeMobileMenu,
       openMobileMenu,

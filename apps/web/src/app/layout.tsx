@@ -20,6 +20,8 @@ const themeScript = `
       ? saved === 'dark'
       : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.classList.toggle('dark', dark);
+    var accent = localStorage.getItem('lumio_accent');
+    document.documentElement.dataset.accent = accent || 'ocean';
     if (window.caches && caches.keys) {
       caches.keys().then(function (keys) {
         keys.forEach(function (k) { caches.delete(k); });

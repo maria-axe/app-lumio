@@ -8,6 +8,15 @@ const RING_BY_BODY = {
   orange: 'ring-amber-300/60 shadow-[0_0_24px_rgba(251,191,36,0.32)]',
 };
 
+const IMAGE_BY_OUTFIT = {
+  none: '/img/mascot-3d.jpg',
+  shirt: '/img/mascot-3d-shirt.jpg',
+  hoodie: '/img/mascot-3d-hoodie.jpg',
+  blazer: '/img/mascot-3d-blazer.jpg',
+};
+
+const HEAD_POS = { lx: 35.8, ly: 45.2, rx: 52.6, ry: 44.2, cx: 45.5, capY: 29, earL: 25.5, earR: 63.5 };
+
 export default function LumiAvatar({
   avatar,
   alt = 'Lumi, mascote do Lumio',
@@ -18,117 +27,102 @@ export default function LumiAvatar({
   const outfit = avatar?.outfit || 'none';
   const accessory = avatar?.accessory || 'none';
   const ringTone = RING_BY_BODY[body] || RING_BY_BODY.blue;
+  const src = IMAGE_BY_OUTFIT[outfit] || IMAGE_BY_OUTFIT.none;
+  const pos = HEAD_POS;
 
   return (
-    <div className={`relative overflow-hidden select-none ring-2 ${ringTone} ${className}`}>
+    <div className={`relative overflow-hidden select-none ring-2 bg-[#0B2545] ${ringTone} ${className}`}>
+      {/* Fundo original preservado sem alteração de cor */}
       <img
-        src="/img/mascot-3d.jpg"
+        src={src}
         alt={alt}
-        style={{ filter: avatarFilterFor(avatar) }}
         className={`w-full h-full object-cover transition-all duration-300 ${imgClassName}`}
       />
+      {/* Camada de cor aplicada apenas sobre o Lumi no centro, preservando o fundo azul-marinho */}
+      {body !== 'blue' && (
+        <img
+          src={src}
+          alt=""
+          aria-hidden="true"
+          style={{
+            filter: avatarFilterFor(avatar),
+            WebkitMaskImage:
+              'radial-gradient(ellipse 34% 40% at 48% 55%, #000 58%, transparent 94%)',
+            maskImage:
+              'radial-gradient(ellipse 34% 40% at 48% 55%, #000 58%, transparent 94%)',
+          }}
+          className={`pointer-events-none absolute inset-0 w-full h-full object-cover transition-all duration-300 ${imgClassName}`}
+        />
+      )}
 
-      {/* Camada vetorial sincronizada (viewBox 0..100 mapeado para mascot-3d.jpg) */}
-      <svg
-        viewBox="0 0 100 100"
-        className="pointer-events-none absolute inset-0 w-full h-full"
-        aria-hidden="true"
-      >
-        <defs>
-          {/* Recorte para a roupa ficar SEMPRE atrás do livro verde aberto */}
-          <clipPath id="lumi-above-book">
-            <path d="M0 0 H100 V64 L57 64 L49 58 L38 61 L25 58 L0 64 Z" />
-          </clipPath>
-        </defs>
-
-        {/* Roupas posicionadas apenas na gola/ombros, atrás do livro */}
-        <g clipPath="url(#lumi-above-book)">
-          {outfit === 'shirt' && (
+      {accessory !== 'none' && (
+        <svg
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute inset-0 w-full h-full"
+          aria-hidden="true"
+        >
+          {accessory === 'glasses' && (
             <g>
+              <circle cx={pos.lx} cy={pos.ly} r="7.4" fill="rgba(15,23,42,0.62)" />
+              <circle cx={pos.rx} cy={pos.ry} r="7.4" fill="rgba(15,23,42,0.62)" />
               <path
-                d="M31 54 Q46 60 61 54 L65 62 Q46 67 27 62 Z"
-                fill="#F59E0B"
-                stroke="#B45309"
-                strokeWidth="1.2"
-                opacity="0.95"
+                d={`M${pos.lx - 3.5} ${pos.ly - 3.5} L${pos.lx + 2.5} ${pos.ly + 2.5}`}
+                stroke="rgba(255,255,255,0.45)"
+                strokeWidth="1.5"
+                strokeLinecap="round"
               />
-              <path d="M39 55 L46 60 L53 55" fill="#FEF3C7" stroke="#D97706" strokeWidth="1" />
+              <path
+                d={`M${pos.rx - 3.5} ${pos.ry - 3.5} L${pos.rx + 2.5} ${pos.ry + 2.5}`}
+                stroke="rgba(255,255,255,0.45)"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
             </g>
           )}
 
-          {outfit === 'hoodie' && (
-            <g>
+          {accessory === 'headphones' && (
+            <g style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.45))' }}>
               <path
-                d="M27 52 C34 59 58 59 64 52 L67 62 C58 66 34 66 25 62 Z"
-                fill="#8B5CF6"
-                stroke="#5B21B6"
-                strokeWidth="1.2"
-                opacity="0.96"
+                d={`M${pos.earL + 1} ${pos.ly - 1} C${pos.earL + 1} 28 ${pos.cx - 12} 24.5 ${pos.cx} 24.5 C${pos.cx + 12} 24.5 ${pos.earR - 1} 28 ${pos.earR - 1} ${pos.ry - 1}`}
+                fill="none"
+                stroke="#9333EA"
+                strokeWidth="3.6"
+                strokeLinecap="round"
               />
-              <path d="M40 56 V63 M51 56 V63" stroke="#EDE9FE" strokeWidth="1.4" strokeLinecap="round" />
+              <path
+                d={`M${pos.earL + 1} ${pos.ly - 1} C${pos.earL + 1} 28 ${pos.cx - 12} 24.5 ${pos.cx} 24.5 C${pos.cx + 12} 24.5 ${pos.earR - 1} 28 ${pos.earR - 1} ${pos.ry - 1}`}
+                fill="none"
+                stroke="#D8B4FE"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                opacity="0.7"
+              />
+              <rect x={pos.earL - 3} y={pos.ly - 7} width="6.5" height="14" rx="3.2" fill="#9333EA" stroke="#581C87" strokeWidth="1" />
+              <rect x={pos.earR - 3.5} y={pos.ry - 7} width="6.5" height="14" rx="3.2" fill="#9333EA" stroke="#581C87" strokeWidth="1" />
+              <rect x={pos.earL - 1.2} y={pos.ly - 4.5} width="2.8" height="9" rx="1.4" fill="#F3E8FF" />
+              <rect x={pos.earR - 1.8} y={pos.ry - 4.5} width="2.8" height="9" rx="1.4" fill="#F3E8FF" />
             </g>
           )}
 
-          {outfit === 'blazer' && (
+          {accessory === 'cap' && (
             <g>
               <path
-                d="M27 53 L46 61 L63 53 L66 64 L46 66 L25 64 Z"
-                fill="#1E293B"
-                stroke="#0F172A"
-                strokeWidth="1.2"
-                opacity="0.96"
+                d={`M${pos.cx - 18} ${pos.capY} C${pos.cx - 16} ${pos.capY - 12} ${pos.cx + 15} ${pos.capY - 12} ${pos.cx + 18} ${pos.capY} Z`}
+                fill="#EF4444"
+                stroke="#991B1B"
+                strokeWidth="1.3"
               />
-              <path d="M37 54 L46 60 L55 54" fill="#F8FAFC" />
-              <path d="M44.5 56 L46 62 L47.5 56 Z" fill="#F59E0B" />
+              <path
+                d={`M${pos.cx - 21} ${pos.capY} Q${pos.cx} ${pos.capY - 4} ${pos.cx + 23} ${pos.capY + 1} Q${pos.cx + 6} ${pos.capY + 4} ${pos.cx - 21} ${pos.capY + 2} Z`}
+                fill="#F87171"
+                stroke="#991B1B"
+                strokeWidth="1.2"
+              />
+              <circle cx={pos.cx} cy={pos.capY - 9.5} r="1.7" fill="#FCA5A5" stroke="#991B1B" strokeWidth="1" />
             </g>
           )}
-        </g>
-
-        {/* Acessórios */}
-        {accessory === 'glasses' && (
-          <g>
-            {/* Lentes escuras alinhadas exatamente dentro dos óculos existentes */}
-            <circle cx="35.8" cy="45.8" r="7.5" fill="rgba(15,23,42,0.62)" />
-            <circle cx="52.6" cy="45.5" r="7.8" fill="rgba(15,23,42,0.62)" />
-            <path d="M32 42 L38 48" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M49 41.5 L55 47.5" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinecap="round" />
-          </g>
-        )}
-
-        {accessory === 'headphones' && (
-          <g>
-            <path
-              d="M26 45 C26 24 37 19 47 19 C57 19 68 24 68 45"
-              fill="none"
-              stroke="#A855F7"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-            <rect x="22" y="39" width="6" height="12" rx="3" fill="#A855F7" stroke="#6B21A8" strokeWidth="1" />
-            <rect x="65" y="39" width="6" height="12" rx="3" fill="#A855F7" stroke="#6B21A8" strokeWidth="1" />
-            <rect x="23.5" y="41" width="2.8" height="8" rx="1.4" fill="#F3E8FF" />
-            <rect x="66.5" y="41" width="2.8" height="8" rx="1.4" fill="#F3E8FF" />
-          </g>
-        )}
-
-        {accessory === 'cap' && (
-          <g>
-            <path
-              d="M28 32 C30 20 62 20 65 32 Z"
-              fill="#EF4444"
-              stroke="#991B1B"
-              strokeWidth="1.3"
-            />
-            <path
-              d="M25 32 Q46 28 70 33 Q52 36 25 34 Z"
-              fill="#F87171"
-              stroke="#991B1B"
-              strokeWidth="1.2"
-            />
-            <circle cx="46.5" cy="22.5" r="1.7" fill="#FCA5A5" stroke="#991B1B" strokeWidth="1" />
-          </g>
-        )}
-      </svg>
+        </svg>
+      )}
     </div>
   );
 }

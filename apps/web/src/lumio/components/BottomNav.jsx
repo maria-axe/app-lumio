@@ -10,14 +10,15 @@ const CATEGORIES = [
   { id: 'estudo', label: 'Estudo', icon: 'materias', kinds: ['materias', 'curiosidades'] },
 ];
 
-function TabButton({ active, label, onClick, children }) {
+function TabButton({ active, expanded, label, onClick, children }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
+      aria-expanded={expanded}
       aria-label={label}
-      className={`group relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-xs font-semibold leading-tight transition-[background-color,color,transform] duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+      className={`group relative flex min-w-0 min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold leading-tight transition-[background-color,color,transform] duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
         active
           ? 'bg-duo-blue/10 text-duo-blue dark:bg-duo-blue/15'
           : 'text-duo-text/85 dark:text-duo-text-dark/75 hover:text-duo-blue'
@@ -85,7 +86,16 @@ export default function BottomNav() {
   };
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-50">
+    <>
+      {isOpen && (
+        <button
+          type="button"
+          onClick={() => setOpenCategory(null)}
+          aria-label="Fechar menu de categorias"
+          className="md:hidden fixed inset-0 z-40 bg-slate-950/35 backdrop-blur-[2px]"
+        />
+      )}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50">
       <div
         aria-hidden={!isOpen}
         className={`grid transition-[grid-template-rows,opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -95,7 +105,10 @@ export default function BottomNav() {
         }`}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-duo-border dark:border-duo-border-dark bg-duo-bg/95 dark:bg-[#16232A]/95 backdrop-blur-md px-3 py-3 shadow-[0_-10px_28px_-16px_rgba(15,23,42,0.22)]">
+          <div
+            style={{ backgroundColor: 'rgb(var(--lumio-accent-bright-rgb) / 0.14)' }}
+            className="border-t border-duo-blue/25 dark:border-duo-blue-dark/25 bg-white/80 dark:bg-duo-bg-dark/85 backdrop-blur-md px-3 py-3 shadow-[0_-10px_28px_-16px_rgba(15,23,42,0.22)] transition-colors duration-300"
+          >
             <div className="mx-auto max-w-6xl">
               <div className="flex items-center justify-between gap-2 mb-2 px-1">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-duo-text/85 dark:text-duo-text-dark/75">
@@ -147,9 +160,12 @@ export default function BottomNav() {
       </div>
 
       <nav
-        className="border-t border-duo-border dark:border-duo-border-dark bg-duo-bg/95 dark:bg-[#101A1F]/95 backdrop-blur-md shadow-[0_-4px_16px_-12px_rgba(15,23,42,0.18)]"
+        className="border-t border-duo-blue/20 dark:border-duo-blue-dark/25 bg-white/80 dark:bg-duo-bg-dark/85 backdrop-blur-md shadow-[0_-4px_16px_-12px_rgba(15,23,42,0.18)] transition-colors duration-300"
         aria-label="Navegação principal"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        style={{
+          paddingBottom: 'env(safe-area-inset-bottom)',
+          backgroundColor: 'rgb(var(--lumio-accent-bright-rgb) / 0.12)',
+        }}
       >
         <div className="mx-auto flex max-w-6xl items-stretch px-2 py-1">
           {CATEGORIES.map((category) => {
@@ -158,6 +174,7 @@ export default function BottomNav() {
               <TabButton
                 key={category.id}
                 active={active}
+                expanded={category.kinds ? openCategory === category.id : undefined}
                 label={category.label}
                 onClick={() => handleCategory(category)}
               >
@@ -172,5 +189,6 @@ export default function BottomNav() {
         </div>
       </nav>
     </div>
+    </>
   );
 }
