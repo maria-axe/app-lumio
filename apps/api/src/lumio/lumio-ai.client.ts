@@ -315,5 +315,6 @@ export function runNativePlacementFinish(body: { token?: string; answers?: numbe
     score,
     total: answerKey.length,
     level,
+    version: 1,
   };
 }
