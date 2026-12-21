@@ -453,8 +453,8 @@ export default function CacaPalavrasBoard({ subject = 'english', clearSignal = 0
                       const stateClass = foundColor
                         ? foundColor
                         : isStart || isDragging
-                          ? 'border-duo-blue bg-duo-blue/15 text-duo-blue border-b-duo-blue ring-2 ring-duo-blue/30'
-                          : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text dark:text-duo-text-dark hover:border-duo-blue hover:text-duo-blue';
+                          ? 'border-duo-blue bg-duo-blue/15 text-duo-blue border-b-duo-blue ring-2 ring-duo-blue/30 dark:border-duo-blue-dark dark:bg-duo-blue-dark/20 dark:text-duo-blue-dark dark:border-b-duo-blue-dark dark:ring-duo-blue-dark/30'
+                          : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text dark:text-duo-text-dark hover:border-duo-blue hover:text-duo-blue dark:hover:border-duo-blue-dark dark:hover:text-duo-blue-dark';
 
                       return (
                         <button

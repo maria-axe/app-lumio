@@ -69,7 +69,7 @@ export default function OnboardingOverlay() {
           </div>
           <div className={`sm:hidden ${isEditing ? 'pr-10' : ''}`}>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-duo-blue dark:text-duo-blue-dark">
                 Etapa {step} de 4
               </span>
               <span className="text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65">
@@ -371,7 +371,7 @@ function StepLabel({ index, current, label }) {
   return (
     <span
       className={`text-xs font-extrabold uppercase tracking-wide ${
-        current >= index ? 'text-duo-blue' : 'text-duo-text/40'
+        current >= index ? 'text-duo-blue dark:text-duo-blue-dark' : 'text-duo-text/40 dark:text-duo-text-dark/40'
       }`}
     >
       {label}

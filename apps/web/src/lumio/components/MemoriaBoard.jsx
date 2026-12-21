@@ -44,7 +44,7 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
           <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             Tempo
           </p>
-          <p className="font-extrabold text-duo-blue">{formatTime(seconds)}</p>
+          <p className="font-extrabold text-duo-blue dark:text-duo-blue-dark">{formatTime(seconds)}</p>
         </div>
         <div className="rounded-2xl border-2 border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-2 py-2">
           <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
@@ -56,7 +56,7 @@ function MemoryResult({ attempts, seconds, roundXp, best, totalPairs, onRestart 
           <p className="text-xs font-extrabold uppercase tracking-wide text-duo-text/70 dark:text-duo-text-dark/55">
             XP
           </p>
-          <p className="font-extrabold text-duo-blue">+{roundXp}</p>
+          <p className="font-extrabold text-duo-blue dark:text-duo-blue-dark">+{roundXp}</p>
         </div>
       </div>
       {best && (

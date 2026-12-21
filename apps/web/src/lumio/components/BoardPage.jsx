@@ -89,7 +89,7 @@ export default function BoardPage() {
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
             </button>
-            <span className="w-9 h-9 shrink-0 rounded-lg border border-duo-blue/30 bg-duo-blue/[0.08] text-duo-blue flex items-center justify-center">
+            <span className="w-9 h-9 shrink-0 rounded-lg border border-duo-blue/30 dark:border-duo-blue-dark/35 bg-duo-blue/[0.08] dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark flex items-center justify-center">
               <BoardIcon kind={board.kind} className="w-4 h-4" />
             </span>
             <div className="min-w-0">
@@ -106,11 +106,11 @@ export default function BoardPage() {
             {board.kind !== 'materias' && board.kind !== 'curiosidades' && (
               <div className="flex items-center gap-3 text-xs font-medium text-duo-text/75 dark:text-duo-text-dark/65">
                 <span className="inline-flex items-center gap-1.5" title="Sequência">
-                  <FlameIcon className="w-3.5 h-3.5 text-duo-blue" />
+                  <FlameIcon className="w-3.5 h-3.5 text-duo-blue dark:text-duo-blue-dark" />
                   {state.streak}
                 </span>
                 <span className="inline-flex items-center gap-1.5" title="XP">
-                  <BoltIcon className="w-3.5 h-3.5 text-duo-blue" />
+                  <BoltIcon className="w-3.5 h-3.5 text-duo-blue dark:text-duo-blue-dark" />
                   {state.xp}
                 </span>
               </div>

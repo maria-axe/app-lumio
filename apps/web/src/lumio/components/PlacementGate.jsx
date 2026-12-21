@@ -140,8 +140,8 @@ export default function PlacementGate() {
                     aria-pressed={placement.subject === item.id}
                     className={`flex flex-col items-center gap-1 rounded-2xl border-2 px-2 py-3 text-xs font-extrabold transition ${
                       placement.subject === item.id
-                        ? 'border-duo-blue bg-duo-blue/10 text-duo-blue'
-                        : 'border-duo-border dark:border-duo-border-dark hover:border-duo-blue/60'
+                        ? 'border-duo-blue bg-duo-blue/10 text-duo-blue dark:border-duo-blue-dark dark:bg-duo-blue-dark/15 dark:text-duo-blue-dark'
+                        : 'border-duo-border dark:border-duo-border-dark hover:border-duo-blue/60 dark:hover:border-duo-blue-dark/60'
                     }`}
                   >
                     <span className="text-xl leading-none" aria-hidden="true">
@@ -223,14 +223,14 @@ export default function PlacementGate() {
                     aria-pressed={currentAnswer === optionIndex}
                     className={`w-full flex items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left text-sm font-bold transition ${
                       currentAnswer === optionIndex
-                        ? 'border-duo-blue bg-duo-blue/10 text-duo-blue'
-                        : 'border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue/60'
+                        ? 'border-duo-blue bg-duo-blue/10 text-duo-blue dark:border-duo-blue-dark dark:bg-duo-blue-dark/15 dark:text-duo-blue-dark'
+                        : 'border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark hover:border-duo-blue/60 dark:hover:border-duo-blue-dark/60'
                     }`}
                   >
                     <span
                       className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-extrabold shrink-0 ${
                         currentAnswer === optionIndex
-                          ? 'border-duo-blue bg-duo-blue text-white'
+                          ? 'border-duo-blue bg-duo-blue text-white dark:border-duo-blue-dark dark:bg-duo-blue-dark dark:text-slate-950'
                           : 'border-duo-border dark:border-duo-border-dark text-duo-text/60 dark:text-duo-text-dark/60'
                       }`}
                     >
