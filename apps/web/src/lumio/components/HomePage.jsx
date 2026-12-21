@@ -2,53 +2,45 @@ import { useEffect, useState } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
-import { usePlatform } from '../contexts/PlatformContext.jsx';
 import { boardDescription, boardLabel } from '../lib/constants.js';
 import { BoardIcon, BoltIcon, FlameIcon } from './Icons.jsx';
 import LumiAvatar from './LumiAvatar.jsx';
 
 const BOARD_META = {
   chat: {
-    badge: 'SSE Streaming',
+    badge: 'Conversação',
     category: 'idiomas',
-    tone: 'bg-sky-500/15 text-sky-800 dark:text-sky-200',
-    accent: 'from-sky-400 to-cyan-500',
+    tone: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
   },
   quiz: {
-    badge: 'IA + FinOps',
+    badge: 'Exercícios',
     category: 'idiomas',
-    tone: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-200',
-    accent: 'from-indigo-400 to-blue-500',
+    tone: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
   },
   materias: {
-    badge: 'IA Escolar',
+    badge: 'Matérias',
     category: 'escolar',
-    tone: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200',
-    accent: 'from-emerald-400 to-teal-500',
+    tone: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
   },
   curiosidades: {
-    badge: 'IA + Cache',
+    badge: 'Descobertas',
     category: 'escolar',
-    tone: 'bg-amber-500/15 text-amber-900 dark:text-amber-200',
-    accent: 'from-amber-400 to-orange-500',
+    tone: 'bg-amber-500/10 text-amber-800 dark:text-amber-300',
   },
   dialogos: {
-    badge: 'CASL PRO',
+    badge: 'Diálogos',
     category: 'idiomas',
-    tone: 'bg-purple-500/15 text-purple-800 dark:text-purple-200',
-    accent: 'from-purple-400 to-fuchsia-500',
+    tone: 'bg-purple-500/10 text-purple-700 dark:text-purple-300',
   },
   memoria: {
-    badge: 'Interativo',
+    badge: 'Memória',
     category: 'jogos',
-    tone: 'bg-teal-500/15 text-teal-800 dark:text-teal-200',
-    accent: 'from-teal-400 to-emerald-500',
+    tone: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
   },
   'caca-palavras': {
     badge: 'Vocabulário',
     category: 'jogos',
-    tone: 'bg-rose-500/15 text-rose-800 dark:text-rose-200',
-    accent: 'from-rose-400 to-pink-500',
+    tone: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
   },
 };
 
@@ -57,15 +49,6 @@ const BOARD_FILTERS = [
   { id: 'idiomas', label: 'Idiomas' },
   { id: 'escolar', label: 'Escolar' },
   { id: 'jogos', label: 'Jogos' },
-];
-
-const FIREFLY_MOTES = [
-  { top: '12%', left: '6%', size: 'w-2 h-2', delay: '0s' },
-  { top: '28%', left: '44%', size: 'w-1.5 h-1.5', delay: '1.2s' },
-  { top: '72%', left: '18%', size: 'w-2.5 h-2.5', delay: '2.1s' },
-  { top: '16%', right: '10%', size: 'w-2 h-2', delay: '0.7s' },
-  { top: '78%', right: '22%', size: 'w-2 h-2', delay: '2.8s' },
-  { top: '48%', right: '34%', size: 'w-1.5 h-1.5', delay: '1.8s' },
 ];
 
 function formatTimer(seconds) {
@@ -78,11 +61,7 @@ export default function HomePage() {
   const onboarding = useOnboarding();
   const ui = useNavigation();
   const progress = useProgress();
-  const platform = usePlatform();
 
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [solvedIds, setSolvedIds] = useState({});
-  const [genTopic, setGenTopic] = useState('Present Perfect vs Past Simple');
   const [activeFilter, setActiveFilter] = useState('all');
 
   // Interactive Pomodoro / Study Focus Timer
@@ -119,113 +98,58 @@ export default function HomePage() {
       ? ui.boards
       : ui.boards.filter((board) => BOARD_META[board.kind]?.category === activeFilter);
 
-  function handleAnswerApproved(item, optionIdx) {
-    if (solvedIds[item.id]) return;
-    setSelectedAnswers((prev) => ({ ...prev, [item.id]: optionIdx }));
-    const correctIdx = item.draftJson?.correctIndex ?? 0;
-    if (optionIdx === correctIdx) {
-      setSolvedIds((prev) => ({ ...prev, [item.id]: true }));
-      progress.addXp('english', 15);
-      progress.registerPractice('english');
-    }
-  }
-
   return (
-    <div className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-8">
-      <div className="flex flex-col gap-5 sm:gap-7">
-        {/* Bold Mobile-First Study Workspace Hero */}
+    <div className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7">
+      <div className="flex flex-col gap-5 sm:gap-6">
+        {/* Clean Editorial Study Workspace Header */}
         <section
           aria-label="Resumo do espaço de estudos"
-          style={{
-            backgroundImage:
-              'linear-gradient(135deg, var(--lumio-hero-from, #0B2545), var(--lumio-hero-via, #133C68), var(--lumio-hero-to, #0E5A8A))',
-          }}
-          className="relative overflow-hidden rounded-3xl border border-white/20 text-white p-4 sm:p-8 shadow-xl transition-all duration-300"
+          className="rounded-2xl border border-duo-border/90 dark:border-duo-border-dark bg-white/95 dark:bg-duo-surface-dark/95 p-4 sm:p-6 shadow-xs transition-colors"
         >
-          {/* Subtle academic dot-grid + glowing firefly motes */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
-              backgroundSize: '22px 22px',
-            }}
-            aria-hidden="true"
-          />
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <div className="hero-aura absolute -right-12 -top-12 h-72 w-72 rounded-full bg-amber-300/25 blur-3xl" />
-            <div className="hero-aura absolute -left-16 -bottom-16 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl" />
-            {FIREFLY_MOTES.map((mote, i) => (
-              <span
-                key={i}
-                className={`firefly-mote absolute rounded-full bg-amber-300 shadow-[0_0_14px_4px_rgba(251,191,36,0.85)] ${mote.size}`}
-                style={{
-                  top: mote.top,
-                  left: mote.left,
-                  right: mote.right,
-                  animationDelay: mote.delay,
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
-            {/* Compact Mobile Mascot + Greeting Header (visible on < lg, hidden on lg) */}
-            <div className="flex lg:hidden items-center gap-3.5">
-              <LumiAvatar
-                avatar={onboarding.profile.avatar}
-                alt="Lumi, seu mentor vaga-lume de estudos"
-                className="w-20 h-20 shrink-0 rounded-2xl shadow-lg"
-              />
-              <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-200">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse" />
-                  <span>{platform.role} ({platform.plan})</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            {/* Left: Greeting + Daily Goal + Pomodoro */}
+            <div className="lg:col-span-9 min-w-0 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <LumiAvatar
+                  avatar={onboarding.profile.avatar}
+                  alt="Lumi, seu companheiro de estudos"
+                  className="w-16 h-16 lg:hidden shrink-0 rounded-2xl border border-duo-border/70 dark:border-duo-border-dark"
+                />
+                <div className="min-w-0">
+                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-duo-text dark:text-duo-text-dark">
+                    Olá, {name}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-duo-text/70 dark:text-duo-text-dark/65 mt-0.5">
+                    {timerRunning
+                      ? 'Sessão de foco em andamento. Bom estudo.'
+                      : goalReached
+                        ? 'Meta diária concluída. Você pode continuar praticando no seu ritmo.'
+                        : 'Escolha um quadro abaixo ou inicie uma sessão de foco.'}
+                  </p>
                 </div>
-                <h1 className="mt-1.5 text-xl font-black tracking-tight text-white leading-snug">
-                  Olá, {name}!
-                </h1>
-                <p className="text-xs text-sky-100/85 leading-snug mt-0.5">
-                  {timerRunning
-                    ? 'Modo Foco ativo — bons estudos!'
-                    : 'Escolha um quadro ou inicie seu Pomodoro.'}
-                </p>
-              </div>
-            </div>
-
-            {/* Left: Desktop Greeting + Study Goal + Pomodoro Study Timer */}
-            <div className="lg:col-span-8 min-w-0 space-y-4 sm:space-y-5">
-              <div className="hidden lg:block">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-[11px] font-extrabold uppercase tracking-[0.16em] text-amber-200">
-                  <span className="w-2 h-2 rounded-full bg-amber-300 animate-pulse" />
-                  <span>Área de Estudos • {platform.role} ({platform.plan})</span>
-                </div>
-                <h1 className="mt-3 text-3xl lg:text-[2.15rem] font-black tracking-tight text-white">
-                  Olá, {name}! Hora de focar e evoluir.
-                </h1>
-                <p className="mt-1.5 text-sm text-sky-100/85 max-w-2xl leading-relaxed">
-                  Seu ambiente de estudos com IA em tempo real, cronômetro Pomodoro integrado e trilhas guiadas pelo Lumi.
-                </p>
               </div>
 
-              {/* Study Goal + Pomodoro Focus Widget Side by Side */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {/* Daily XP Bar */}
-                <div className="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md p-4 flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-xs font-extrabold mb-2">
-                    <span className="flex items-center gap-1.5 text-sky-100">
-                      <span>Meta diária de estudo</span>
-                      {goalReached && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px]">
-                          Concluída!
-                        </span>
-                      )}
+              {/* Daily Goal + Pomodoro Side by Side */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* Daily Progress Card */}
+                <div className="rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-duo-bg/55 dark:bg-duo-bg-dark/55 p-3.5 flex flex-col justify-between gap-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                    <span className="text-duo-text/80 dark:text-duo-text-dark/80">
+                      Meta diária
                     </span>
-                    <span className="text-amber-300">
-                      {progress.todayXp} / {progress.dailyGoal} XP
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                        <FlameIcon className="w-3.5 h-3.5" />
+                        {progress.streak}d
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-duo-blue dark:text-duo-blue-dark">
+                        <BoltIcon className="w-3.5 h-3.5" />
+                        {progress.todayXp}/{progress.dailyGoal} XP
+                      </span>
+                    </div>
                   </div>
                   <div
-                    className="h-3 w-full rounded-full bg-black/25 overflow-hidden"
+                    className="h-2.5 w-full rounded-full bg-duo-border/60 dark:bg-white/10 overflow-hidden"
                     role="progressbar"
                     aria-label="Progresso da meta diária de estudo"
                     aria-valuenow={Math.round(progress.goalProgress)}
@@ -233,31 +157,37 @@ export default function HomePage() {
                     aria-valuemax={100}
                   >
                     <div
-                      className={`bar-fill h-full rounded-full bg-gradient-to-r from-amber-300 via-sky-300 to-emerald-400 transition-all duration-500 ${
-                        goalReached ? 'bar-goal-glow' : ''
-                      }`}
-                      style={{ width: `${Math.min(100, Math.max(8, progress.goalProgress))}%` }}
+                      style={{
+                        width: `${Math.min(100, Math.max(6, progress.goalProgress))}%`,
+                        backgroundColor: 'var(--lumio-accent, #085F8C)',
+                      }}
+                      className="h-full rounded-full transition-all duration-500"
                     />
                   </div>
-                  <p className="mt-2.5 text-[11px] text-sky-100/80 font-semibold">
+                  <p className="text-[11px] text-duo-text/65 dark:text-duo-text-dark/60 font-medium">
                     {goalReached
-                      ? 'Excelente ritmo! Continue praticando para manter a ofensiva.'
-                      : `Faltam ${Math.max(0, progress.dailyGoal - progress.todayXp)} XP para bater sua meta hoje.`}
+                      ? `Meta batida · ${progress.xp} XP acumulados`
+                      : `Faltam ${Math.max(0, progress.dailyGoal - progress.todayXp)} XP hoje · ${progress.xp} XP no total`}
                   </p>
                 </div>
 
-                {/* Pomodoro Focus Timer */}
-                <div className="rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md p-4 flex items-center justify-between gap-3">
+                {/* Clean Pomodoro Focus Timer */}
+                <div className="rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-duo-bg/55 dark:bg-duo-bg-dark/55 p-3.5 flex items-center justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-1.5 mb-1.5">
+                    <div className="flex items-center gap-1.5 mb-1">
                       <button
                         type="button"
                         onClick={() => switchFocusMode('focus')}
                         aria-pressed={focusMode === 'focus'}
-                        className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+                        style={
                           focusMode === 'focus'
-                            ? 'bg-amber-300 text-slate-950'
-                            : 'bg-white/10 text-sky-100 hover:bg-white/20'
+                            ? { backgroundColor: 'var(--lumio-accent, #085F8C)' }
+                            : undefined
+                        }
+                        className={`min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+                          focusMode === 'focus'
+                            ? 'text-white'
+                            : 'bg-white/70 dark:bg-white/[0.06] text-duo-text/75 dark:text-duo-text-dark/70 hover:text-duo-text'
                         }`}
                       >
                         Foco 25m
@@ -266,17 +196,22 @@ export default function HomePage() {
                         type="button"
                         onClick={() => switchFocusMode('break')}
                         aria-pressed={focusMode === 'break'}
-                        className={`min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 ${
+                        style={
                           focusMode === 'break'
-                            ? 'bg-emerald-300 text-slate-950'
-                            : 'bg-white/10 text-sky-100 hover:bg-white/20'
+                            ? { backgroundColor: 'var(--lumio-accent, #085F8C)' }
+                            : undefined
+                        }
+                        className={`min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+                          focusMode === 'break'
+                            ? 'text-white'
+                            : 'bg-white/70 dark:bg-white/[0.06] text-duo-text/75 dark:text-duo-text-dark/70 hover:text-duo-text'
                         }`}
                       >
                         Pausa 5m
                       </button>
                     </div>
                     <div
-                      className="text-2xl font-black tracking-tight font-mono text-white"
+                      className="text-2xl font-extrabold tracking-tight font-mono text-duo-text dark:text-duo-text-dark"
                       aria-live="off"
                       aria-label={`Tempo restante: ${formatTimer(secondsLeft)}`}
                     >
@@ -287,7 +222,8 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setTimerRunning((v) => !v)}
-                      className="min-h-[44px] px-4 rounded-xl bg-amber-300 text-slate-950 text-xs font-black hover:bg-amber-200 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      style={{ backgroundColor: 'var(--lumio-accent, #085F8C)' }}
+                      className="min-h-[40px] px-4 rounded-xl text-white text-xs font-bold hover:opacity-90 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
                     >
                       {timerRunning ? 'Pausar' : 'Iniciar'}
                     </button>
@@ -296,78 +232,26 @@ export default function HomePage() {
                       onClick={() => switchFocusMode(focusMode)}
                       title="Reiniciar cronômetro"
                       aria-label="Reiniciar cronômetro"
-                      className="min-w-[44px] min-h-[44px] rounded-xl border border-white/25 bg-white/10 text-white text-sm font-bold hover:bg-white/20 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="min-w-[40px] min-h-[40px] rounded-xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-white/[0.05] text-duo-text/80 dark:text-duo-text-dark/80 text-sm font-bold hover:border-duo-blue active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
                     >
                       ↺
                     </button>
                   </div>
                 </div>
               </div>
-
-              {/* 4 Compact Study KPIs */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                <div className="rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm p-3">
-                  <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
-                    <FlameIcon className="w-3.5 h-3.5 text-amber-300" />
-                    Ofensiva
-                  </span>
-                  <strong className="mt-1 block text-base font-black text-white">
-                    {progress.streak} {progress.streak === 1 ? 'dia' : 'dias'}
-                  </strong>
-                </div>
-
-                <div className="rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm p-3">
-                  <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
-                    <BoltIcon className="w-3.5 h-3.5 text-sky-300" />
-                    XP Total
-                  </span>
-                  <strong className="mt-1 block text-base font-black text-white">{progress.xp} XP</strong>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={platform.openDrawer}
-                  className="min-h-[44px] text-left rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm hover:bg-white/15 active:scale-[0.98] p-3 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                >
-                  <span className="block text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
-                    Créditos IA
-                  </span>
-                  <strong className="mt-1 block text-base font-black text-amber-300">
-                    {platform.credits ?? '--'} cr
-                  </strong>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={platform.openDrawer}
-                  className="min-h-[44px] text-left rounded-xl border border-white/15 bg-white/10 backdrop-blur-sm hover:bg-white/15 active:scale-[0.98] p-3 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                >
-                  <span className="block text-[10px] font-extrabold uppercase tracking-wider text-sky-200">
-                    FinOps USD
-                  </span>
-                  <strong className="mt-1 block text-sm font-black truncate text-white">
-                    ${platform.finops.totalCostUsd.toFixed(5)}
-                  </strong>
-                </button>
-              </div>
             </div>
 
-            {/* Right: Desktop 3D Firefly Companion Stage */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col items-center justify-center">
-              <div className="mascot-stage relative w-full max-w-[270px] rounded-2xl border border-amber-300/30 bg-[#0B2545]/75 backdrop-blur-md p-4 flex flex-col items-center text-center shadow-xl">
+            {/* Right: Clean Desktop Companion Avatar */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-center justify-center">
+              <div className="w-full rounded-2xl border border-duo-border/70 dark:border-duo-border-dark bg-duo-bg/50 dark:bg-duo-bg-dark/60 p-3.5 flex flex-col items-center text-center">
                 <LumiAvatar
                   avatar={onboarding.profile.avatar}
-                  alt="Lumi, seu mentor vaga-lume de estudos em 3D"
-                  className="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl"
-                  imgClassName="hover:scale-105"
+                  alt="Lumi, seu companheiro de estudos"
+                  className="w-32 h-32 rounded-2xl"
                 />
-                <div className="mt-3 rounded-xl bg-slate-950/65 border border-white/15 px-3.5 py-2 text-xs font-bold text-amber-100">
-                  {timerRunning
-                    ? 'Modo Foco ligado! Estou estudando com você.'
-                    : goalReached
-                      ? 'Meta batida! Que tal um desafio avançado?'
-                      : 'Lumi está pronto! Escolha um quadro abaixo.'}
-                </div>
+                <p className="mt-2.5 text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/70">
+                  {timerRunning ? 'Foco ativo' : 'Seu mentor de estudos'}
+                </p>
               </div>
             </div>
           </div>
@@ -500,151 +384,6 @@ export default function HomePage() {
               );
             })}
           </ul>
-        </section>
-
-        {/* Governed Genkit + Grounding + HITL Section directly inside Lumio */}
-        <section
-          aria-labelledby="hitl-section-title"
-          className="rounded-3xl border border-duo-border/85 dark:border-duo-border-dark bg-white/95 dark:bg-duo-surface-dark/95 p-4 sm:p-6 space-y-4 shadow-2xs"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-duo-blue dark:text-duo-blue-dark">
-                Trilha Curada • Genkit + Grounding + HITL + SAP Sync
-              </span>
-              <h2
-                id="hitl-section-title"
-                className="text-lg font-extrabold text-duo-text dark:text-duo-text-dark mt-0.5"
-              >
-                Desafios Curados pela Coordenação
-              </h2>
-              <p className="text-xs text-duo-text/75 dark:text-duo-text-dark/70">
-                Gere desafios ancorados na base oficial; aprove como <strong>TEACHER/ADMIN</strong> e responda para ganhar <strong>+15 XP</strong>.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-              <select
-                value={genTopic}
-                onChange={(e) => setGenTopic(e.target.value)}
-                aria-label="Selecionar tópico do desafio"
-                className="min-h-[44px] sm:min-h-[38px] rounded-xl border border-duo-border dark:border-duo-border-dark bg-duo-bg dark:bg-duo-bg-dark px-3 text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
-              >
-                <option value="Present Perfect vs Past Simple">Inglês: Present Perfect</option>
-                <option value="Conditionals (First & Second)">Inglês: Conditionals</option>
-                <option value="Uso da Crase">Português: Uso da Crase</option>
-                <option value="Resiliência em Sistemas Distribuídos">Arquitetura: Resiliência</option>
-              </select>
-              <button
-                type="button"
-                disabled={platform.busyAction}
-                onClick={() => platform.generateHitlChallenge(genTopic)}
-                style={{ backgroundColor: 'var(--lumio-accent, #085F8C)' }}
-                className="min-h-[44px] sm:min-h-[38px] px-4 rounded-xl text-white text-xs font-extrabold hover:opacity-90 active:scale-[0.98] disabled:opacity-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue focus-visible:ring-offset-2"
-              >
-                + Gerar Desafio (Genkit)
-              </button>
-            </div>
-          </div>
-
-          {platform.approvals.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-duo-border dark:border-duo-border-dark p-6 text-center text-xs text-duo-text/75 dark:text-duo-text-dark/70">
-              Nenhum desafio curado ainda. Clique em <strong>+ Gerar Desafio (Genkit)</strong> acima para criar o primeiro!
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {platform.approvals.slice(0, 4).map((item) => {
-                const draft = item.draftJson || {};
-                const picked = selectedAnswers[item.id];
-                const solved = Boolean(solvedIds[item.id]);
-                const isApproved = item.status === 'APPROVED';
-                const isPending = item.status === 'PENDING_APPROVAL';
-
-                return (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl border border-duo-border/80 dark:border-duo-border-dark bg-duo-bg/50 dark:bg-duo-bg-dark/55 p-4 flex flex-col justify-between gap-3"
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
-                            isApproved
-                              ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200'
-                              : isPending
-                                ? 'bg-amber-500/15 text-amber-900 dark:text-amber-200'
-                                : 'bg-red-500/15 text-red-800 dark:text-red-200'
-                          }`}
-                        >
-                          {item.status}
-                        </span>
-                        <span className="text-[11px] font-mono opacity-75">
-                          Fontes: {(item.sourceIds || []).join(', ')}
-                        </span>
-                      </div>
-
-                      <p className="text-sm font-extrabold leading-snug">{draft.question}</p>
-
-                      {isApproved && Array.isArray(draft.options) && (
-                        <div className="space-y-2 pt-1">
-                          {draft.options.map((opt, idx) => {
-                            const isPicked = picked === idx;
-                            const isCorrect = idx === draft.correctIndex;
-                            let btnStyle =
-                              'bg-white dark:bg-duo-surface-dark border-duo-border dark:border-duo-border-dark hover:border-duo-blue';
-                            if (isPicked) {
-                              btnStyle = isCorrect
-                                ? 'bg-emerald-500/20 border-emerald-500 text-emerald-950 dark:text-emerald-100'
-                                : 'bg-red-500/20 border-red-500 text-red-950 dark:text-red-100';
-                            }
-                            return (
-                              <button
-                                key={`${item.id}-opt-${idx}`}
-                                type="button"
-                                onClick={() => handleAnswerApproved(item, idx)}
-                                className={`w-full min-h-[44px] text-left text-xs font-semibold p-3 rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${btnStyle}`}
-                              >
-                                {opt}
-                              </button>
-                            );
-                          })}
-                          {solved && (
-                            <p
-                              role="status"
-                              className="text-xs font-bold text-emerald-700 dark:text-emerald-300 pt-1"
-                            >
-                              ✓ Correto! +15 XP creditados e sincronizados via SAP/PubSub.
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    {isPending && (
-                      <div className="flex items-center gap-2 pt-2 border-t border-duo-border/50 dark:border-duo-border-dark">
-                        <button
-                          type="button"
-                          disabled={platform.busyAction}
-                          onClick={() => platform.decideHitlChallenge(item.id, 'APPROVED')}
-                          className="flex-1 min-h-[44px] sm:min-h-[36px] py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-                        >
-                          Aprovar e Publicar (HITL)
-                        </button>
-                        <button
-                          type="button"
-                          disabled={platform.busyAction}
-                          onClick={() => platform.decideHitlChallenge(item.id, 'REJECTED')}
-                          className="min-h-[44px] sm:min-h-[36px] py-2 px-3 rounded-xl border border-duo-border dark:border-duo-border-dark text-xs font-bold hover:border-red-400 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-                        >
-                          Rejeitar
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </section>
       </div>
     </div>

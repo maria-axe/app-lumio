@@ -70,15 +70,8 @@ export default function Topbar() {
             className="w-10 h-10 rounded-xl shrink-0 group-hover:scale-105 transition-transform bg-[#0B2545]"
           />
           <span className="min-w-0 text-left">
-            <span className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-duo-blue dark:text-duo-blue-dark">
+            <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-duo-blue dark:text-duo-blue-dark">
               Lumio
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  platform.socketConnected ? 'bg-emerald-500' : 'bg-amber-400'
-                }`}
-                title={platform.socketConnected ? 'Socket.IO conectado' : 'Socket.IO reconectando'}
-                aria-label={platform.socketConnected ? 'Conectado em tempo real' : 'Reconectando'}
-              />
             </span>
             <span className="block text-sm font-extrabold truncate max-w-[110px] sm:max-w-[180px] text-duo-text dark:text-duo-text-dark">
               {name}
@@ -119,27 +112,15 @@ export default function Topbar() {
             onClick={platform.openDrawer}
             title="Abrir Central Enterprise (CASL, Quota Postgres, HITL, FinOps, Socket.IO)"
             aria-label={`Central Enterprise: ${platform.credits ?? 0} créditos, perfil ${platform.role} ${platform.plan}`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] md:min-h-0 h-11 md:h-9 px-3 rounded-xl border border-duo-blue/35 bg-duo-blue/10 dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark text-xs font-extrabold hover:bg-duo-blue/20 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
+            className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 h-11 md:h-9 px-3 rounded-xl border border-duo-blue/35 bg-duo-blue/10 dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark text-xs font-extrabold hover:bg-duo-blue/20 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
           >
             <span>{platform.credits ?? '--'} cr</span>
-            <span className="hidden sm:inline opacity-50">•</span>
-            <span className="hidden sm:inline">
-              {platform.role}/{platform.plan}
-            </span>
             {platform.notifications.length > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-duo-blue text-white text-[10px] leading-none">
                 {platform.notifications.length}
               </span>
             )}
           </button>
-
-          <a
-            href="/lab"
-            title="Abrir Lab SDD (/lab)"
-            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-white/80 dark:bg-white/[0.04] text-duo-text dark:text-duo-text-dark text-xs font-bold hover:border-duo-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
-          >
-            Lab SDD
-          </a>
 
           <IconButton onClick={onboarding.open} title="Editar perfil" label="Editar perfil">
             <ProfileIcon className="w-4 h-4" />

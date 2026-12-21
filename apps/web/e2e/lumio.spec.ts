@@ -12,12 +12,7 @@ test.describe('Lumio SDD — E2E Full Stack (Spec 07)', () => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Lumio/i);
     await expect(page.getByText('Quadros de Estudo')).toBeVisible();
-    await expect(page.getByText('SSE Streaming')).toBeVisible();
-    await expect(page.getByText('Desafios Curados pela Coordenação')).toBeVisible();
-
-    // Gera desafio Genkit + Grounding + HITL direto na Home do Lumio
-    await page.getByRole('button', { name: '+ Gerar Desafio (Genkit)' }).click();
-    await expect(page.getByText('PENDING_APPROVAL').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('Conversação')).toBeVisible();
 
     // Abre a Central Lumio Enterprise (CASL / Quota / FinOps / Socket.IO / SAP)
     await page.getByTitle(/Abrir Central Enterprise/i).click();
