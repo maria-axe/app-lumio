@@ -64,6 +64,51 @@
   --lumio-accent-bright: #FBBF24;
   --lumio-accent-soft: rgba(245, 158, 11, 0.14);
 }
+:root[data-accent='red'] {
+  --lumio-accent-rgb: 185 28 28;
+  --lumio-accent-bright-rgb: 248 113 113;
+  --lumio-bg-rgb: 254 242 242;
+  --lumio-border-rgb: 232 184 184;
+  --lumio-bg-dark-rgb: 30 15 17;
+  --lumio-surface-dark-rgb: 46 23 26;
+  --lumio-border-dark-rgb: 88 46 51;
+  --lumio-hero-from: #450A0A;
+  --lumio-hero-via: #7F1D1D;
+  --lumio-hero-to: #B91C1C;
+  --lumio-accent: #B91C1C;
+  --lumio-accent-bright: #F87171;
+  --lumio-accent-soft: rgba(239, 68, 68, 0.12);
+}
+:root[data-accent='orange'] {
+  --lumio-accent-rgb: 194 65 12;
+  --lumio-accent-bright-rgb: 251 146 60;
+  --lumio-bg-rgb: 255 245 237;
+  --lumio-border-rgb: 234 194 166;
+  --lumio-bg-dark-rgb: 30 18 11;
+  --lumio-surface-dark-rgb: 45 28 18;
+  --lumio-border-dark-rgb: 88 55 36;
+  --lumio-hero-from: #431407;
+  --lumio-hero-via: #7C2D12;
+  --lumio-hero-to: #C2410C;
+  --lumio-accent: #C2410C;
+  --lumio-accent-bright: #FB923C;
+  --lumio-accent-soft: rgba(249, 115, 22, 0.13);
+}
+:root[data-accent='indigo'] {
+  --lumio-accent-rgb: 67 56 202;
+  --lumio-accent-bright-rgb: 129 140 248;
+  --lumio-bg-rgb: 238 242 255;
+  --lumio-border-rgb: 184 193 236;
+  --lumio-bg-dark-rgb: 17 19 38;
+  --lumio-surface-dark-rgb: 27 30 58;
+  --lumio-border-dark-rgb: 55 61 108;
+  --lumio-hero-from: #1E1B4B;
+  --lumio-hero-via: #312E81;
+  --lumio-hero-to: #4338CA;
+  --lumio-accent: #4338CA;
+  --lumio-accent-bright: #818CF8;
+  --lumio-accent-soft: rgba(99, 102, 241, 0.12);
+}
 :root[data-accent='rose'] {
   --lumio-accent-rgb: 190 18 60;
   --lumio-accent-bright-rgb: 251 113 133;
@@ -78,6 +123,24 @@
   --lumio-accent: #BE123C;
   --lumio-accent-bright: #FB7185;
   --lumio-accent-soft: rgba(244, 63, 94, 0.12);
+}
+:root[data-accent='mono'] {
+  --lumio-accent-rgb: 24 24 27;
+  --lumio-accent-bright-rgb: 161 161 170;
+  --lumio-bg-rgb: 248 248 250;
+  --lumio-border-rgb: 212 212 216;
+  --lumio-bg-dark-rgb: 10 10 12;
+  --lumio-surface-dark-rgb: 24 24 27;
+  --lumio-border-dark-rgb: 63 63 70;
+  --lumio-hero-from: #09090B;
+  --lumio-hero-via: #18181B;
+  --lumio-hero-to: #27272A;
+  --lumio-accent: #18181B;
+  --lumio-accent-bright: #E4E4E7;
+  --lumio-accent-soft: rgba(113, 113, 122, 0.14);
+}
+.dark[data-accent='mono'] {
+  --lumio-accent: #3F3F46;
 }
 .dark {
   color-scheme: dark;

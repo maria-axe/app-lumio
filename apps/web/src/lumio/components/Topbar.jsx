@@ -67,7 +67,7 @@ export default function Topbar() {
           <LumiAvatar
             avatar={onboarding.profile.avatar}
             alt=""
-            className="w-10 h-10 rounded-xl shrink-0 group-hover:scale-105 transition-transform bg-[#0B2545]"
+            className="w-10 h-10 rounded-xl shrink-0 group-hover:scale-105 transition-transform"
           />
           <span className="min-w-0 text-left">
             <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-duo-blue dark:text-duo-blue-dark">

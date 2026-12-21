@@ -5,6 +5,7 @@ import {
   AVATAR_OPTION_IDS,
   INTERESTS,
   INTEREST_IDS,
+  MAX_INTERESTS,
   OBJECTIVES,
   OBJECTIVE_IDS,
   SCHOOLING,
@@ -58,7 +59,7 @@ export function OnboardingProvider({ children }) {
       if (list.includes(id)) {
         return { ...current, interests: list.filter((item) => item !== id) };
       }
-      if (list.length >= 3) return current;
+      if (list.length >= MAX_INTERESTS) return current;
       return { ...current, interests: [...list, id] };
     });
   }, []);

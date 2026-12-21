@@ -3,7 +3,9 @@ import { AVATAR_GROUPS, normalizeAvatar } from './avatar.js';
 export const OBJECTIVES = [
   { id: 'idiomas', label: 'Aprender idiomas' },
   { id: 'escolar', label: 'Reforço escolar' },
-  { id: 'curiosidades', label: 'Curiosidades' },
+  { id: 'enem', label: 'Vestibular e ENEM' },
+  { id: 'carreira', label: 'Carreira e Tecnologia' },
+  { id: 'curiosidades', label: 'Curiosidades gerais' },
   { id: 'geral', label: 'Praticar um pouco de tudo' },
 ];
 
@@ -15,13 +17,24 @@ export const SCHOOLING = [
   { id: 'autodidato', label: 'Estudo por conta própria' },
 ];
 
+export const MAX_INTERESTS = 5;
+
 export const INTERESTS = [
-  { id: 'ciencia', label: 'Ciência' },
-  { id: 'espaco', label: 'Espaço' },
-  { id: 'natureza', label: 'Natureza' },
-  { id: 'historia', label: 'História' },
+  { id: 'idiomas', label: 'Idiomas e Viagens' },
   { id: 'tecnologia', label: 'Tecnologia' },
-  { id: 'cultura', label: 'Cultura' },
+  { id: 'ciencia', label: 'Ciência' },
+  { id: 'matematica', label: 'Matemática e Lógica' },
+  { id: 'historia', label: 'História' },
+  { id: 'geografia', label: 'Geografia' },
+  { id: 'literatura', label: 'Literatura e Leitura' },
+  { id: 'artes', label: 'Artes e Design' },
+  { id: 'musica', label: 'Música' },
+  { id: 'natureza', label: 'Natureza' },
+  { id: 'espaco', label: 'Astronomia e Espaço' },
+  { id: 'saude', label: 'Saúde e Esportes' },
+  { id: 'negocios', label: 'Negócios e Finanças' },
+  { id: 'jogos', label: 'Jogos e Desafios' },
+  { id: 'cultura', label: 'Cultura e Cinema' },
 ];
 
 export const OBJECTIVE_IDS = new Set(OBJECTIVES.map((item) => item.id));
@@ -67,7 +80,7 @@ export function normalizeProfile(saved = {}) {
   const raw = saved && typeof saved === 'object' ? saved : {};
   const age = Number(raw.age);
   const interests = Array.isArray(raw.interests)
-    ? raw.interests.filter((id) => INTEREST_IDS.has(id)).slice(0, 3)
+    ? raw.interests.filter((id) => INTEREST_IDS.has(id)).slice(0, MAX_INTERESTS)
     : [];
 
   return {

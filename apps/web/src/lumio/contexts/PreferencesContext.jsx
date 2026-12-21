@@ -4,11 +4,15 @@ import { storage } from '../lib/storage.js';
 const ACCENT_STORAGE_KEY = 'lumio_accent';
 
 export const ACCENT_THEMES = [
-  { id: 'ocean', label: 'Azul Oceano', swatch: '#0EA5E9' },
-  { id: 'emerald', label: 'Verde Foco', swatch: '#10B981' },
-  { id: 'violet', label: 'Roxo Criativo', swatch: '#8B5CF6' },
-  { id: 'amber', label: 'Âmbar Energia', swatch: '#F59E0B' },
-  { id: 'rose', label: 'Rosa Estúdio', swatch: '#F43F5E' },
+  { id: 'red', label: 'Vermelho', swatch: '#DC2626' },
+  { id: 'orange', label: 'Laranja', swatch: '#EA580C' },
+  { id: 'amber', label: 'Amarelo', swatch: '#D97706' },
+  { id: 'emerald', label: 'Verde', swatch: '#10B981' },
+  { id: 'ocean', label: 'Azul', swatch: '#0EA5E9' },
+  { id: 'indigo', label: 'Anil', swatch: '#4F46E5' },
+  { id: 'violet', label: 'Violeta', swatch: '#8B5CF6' },
+  { id: 'rose', label: 'Rosa', swatch: '#F43F5E' },
+  { id: 'mono', label: 'Preto', swatch: '#18181B' },
 ];
 
 const ACCENT_IDS = new Set(ACCENT_THEMES.map((item) => item.id));

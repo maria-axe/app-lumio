@@ -31,20 +31,20 @@ export default function OnboardingOverlay() {
 
   const optionClass = (selected) =>
     selected
-      ? 'border-duo-blue bg-duo-blue/10 text-duo-blue'
-      : 'border-duo-border dark:border-duo-border-dark hover:border-duo-blue/50';
+      ? 'border-duo-blue bg-duo-blue/10 text-duo-blue dark:text-duo-blue-dark'
+      : 'border-duo-border dark:border-duo-border-dark hover:border-duo-blue/50 text-duo-text/85 dark:text-duo-text-dark/80';
 
   return (
     <div
       ref={dialogRef}
       tabIndex={-1}
-      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-slate-900/25 dark:bg-black/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-slate-950/40 dark:bg-black/60 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={isEditing ? 'Editar perfil' : 'Configuração inicial'}
     >
-      <div className="w-full max-w-2xl max-h-[94vh] overflow-y-auto scroll-area rounded-3xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)]">
-        <div className="relative px-5 sm:px-6 py-4 border-b border-duo-border dark:border-duo-border-dark bg-duo-blue/[0.07] dark:bg-[#1E3138]">
+      <div className="w-full max-w-2xl max-h-[94vh] overflow-y-auto scroll-area rounded-2xl border border-duo-border dark:border-duo-border-dark bg-white dark:bg-duo-surface-dark shadow-2xl">
+        <div className="relative px-5 sm:px-6 py-4 border-b border-duo-border dark:border-duo-border-dark bg-duo-bg/70 dark:bg-white/[0.03]">
           {isEditing && (
             <button
               type="button"
@@ -93,13 +93,11 @@ export default function OnboardingOverlay() {
             }}
             className="p-5 sm:p-6 space-y-4"
           >
-            <div className="flex items-center gap-3">
-              <img
-                src={onboarding.formMascot}
+            <div className="flex items-center gap-3.5">
+              <LumiAvatar
+                avatar={form.avatar}
                 alt=""
-                width="56"
-                height="56"
-                className="w-14 h-14 shrink-0"
+                className="w-14 h-14 shrink-0 rounded-xl"
               />
               <div className="min-w-0">
                 <h1 className="font-semibold text-xl sm:text-2xl leading-tight text-duo-text dark:text-duo-text-dark">
@@ -172,7 +170,8 @@ export default function OnboardingOverlay() {
                   onChange={(event) =>
                     onboarding.updateForm({ schooling: event.target.value, schoolingTouched: true })
                   }
-                  className={`${inputClass} select-arrow appearance-none pr-10`} aria-label="Objetivo no app"
+                  className={`${inputClass} select-arrow appearance-none pr-10`}
+                  aria-label="Escolaridade"
                 >
                   {onboarding.schoolingOptions.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -185,9 +184,9 @@ export default function OnboardingOverlay() {
 
             <fieldset>
               <legend className="text-xs font-bold uppercase tracking-wide text-duo-text/75 dark:text-duo-text-dark/65 mb-2">
-                Temas preferidos{' '}
+                Temas de interesse{' '}
                 <span className="font-medium normal-case tracking-normal text-duo-text/70 dark:text-duo-text-dark/60">
-                  (até 3, opcional)
+                  (até 5, opcional)
                 </span>
               </legend>
               <div className="flex flex-wrap gap-2">
@@ -199,7 +198,7 @@ export default function OnboardingOverlay() {
                       type="button"
                       onClick={() => onboarding.toggleInterest(interest.id)}
                       aria-pressed={selected}
-                      className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition-colors ${optionClass(selected)}`}
+                      className={`min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
                     >
                       {interest.label}
                     </button>
@@ -233,14 +232,14 @@ export default function OnboardingOverlay() {
               <LumiAvatar
                 avatar={form.avatar}
                 alt="Prévia do avatar"
-                className="w-28 h-28 shrink-0 rounded-2xl shadow-md"
+                className="w-32 h-32 sm:w-36 sm:h-36 shrink-0 rounded-2xl shadow-md"
               />
               <div className="min-w-0">
                 <h1 className="font-semibold text-xl sm:text-2xl leading-tight text-duo-text dark:text-duo-text-dark">
                   Personalize seu avatar
                 </h1>
-                <p className="text-sm font-medium text-duo-text/75 dark:text-duo-text-dark/65 leading-snug">
-                  A personalização é visual e não altera o nível nem o conteúdo das atividades.
+                <p className="text-sm font-medium text-duo-text/75 dark:text-duo-text-dark/65 leading-snug mt-0.5">
+                  Escolha a cor do Lumi, a roupa e os acessórios como preferir.
                 </p>
               </div>
             </div>
@@ -259,8 +258,15 @@ export default function OnboardingOverlay() {
                         type="button"
                         onClick={() => onboarding.setAvatar(group.id, option.id)}
                         aria-pressed={selected}
-                        className={`px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition-colors ${optionClass(selected)}`}
+                        className={`inline-flex items-center gap-2 min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
                       >
+                        {option.swatch && (
+                          <span
+                            className="w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-black/15"
+                            style={{ backgroundColor: option.swatch }}
+                            aria-hidden="true"
+                          />
+                        )}
                         {option.label}
                       </button>
                     );

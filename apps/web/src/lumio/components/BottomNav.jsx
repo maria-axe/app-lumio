@@ -20,15 +20,15 @@ function TabButton({ active, expanded, label, onClick, children }) {
       aria-label={label}
       className={`group relative flex min-w-0 min-h-[52px] flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold leading-tight transition-[background-color,color,transform] duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
         active
-          ? 'bg-duo-blue/10 text-duo-blue dark:bg-duo-blue/15'
-          : 'text-duo-text/85 dark:text-duo-text-dark/75 hover:text-duo-blue'
+          ? 'bg-duo-blue/12 text-duo-blue dark:bg-duo-blue-dark/15 dark:text-duo-blue-dark'
+          : 'text-duo-text/85 dark:text-duo-text-dark/80 hover:text-duo-blue dark:hover:text-duo-blue-dark'
       }`}
     >
       <span
         className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-200 ease-out ${
           active
-            ? 'border-duo-blue/40 bg-duo-blue/12 scale-110 shadow-[0_8px_18px_-10px_rgba(28,176,246,0.7)]'
-            : 'border-transparent bg-duo-bg/70 dark:bg-white/[0.05] scale-100 group-hover:bg-duo-blue/[0.06] dark:group-hover:bg-duo-blue/[0.10] group-hover:border-duo-blue/20'
+            ? 'border-duo-blue/40 dark:border-duo-blue-dark/45 bg-duo-blue/12 dark:bg-duo-blue-dark/15 scale-110 shadow-[0_8px_18px_-10px_rgba(28,176,246,0.7)]'
+            : 'border-transparent bg-duo-bg/70 dark:bg-white/[0.05] scale-100 group-hover:bg-duo-blue/[0.06] dark:group-hover:bg-duo-blue-dark/[0.10] group-hover:border-duo-blue/20'
         }`}
       >
         <span className={`transition-transform duration-200 ${active ? '-translate-y-px' : ''}`}>
@@ -38,7 +38,7 @@ function TabButton({ active, expanded, label, onClick, children }) {
       <span className="truncate leading-none">{label}</span>
       <span
         aria-hidden="true"
-        className={`absolute bottom-1 h-1 w-1 rounded-full bg-duo-blue transition-all duration-200 ${
+        className={`absolute bottom-1 h-1 w-1 rounded-full bg-duo-blue dark:bg-duo-blue-dark transition-all duration-200 ${
           active ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
         }`}
       />
@@ -140,11 +140,11 @@ export default function BottomNav() {
                       style={{ animationDelay: `${index * 35}ms` }}
                       className={`animate-[menuItemIn_220ms_ease-out_both] flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
                         active
-                          ? 'border-duo-blue/50 bg-duo-blue/12 text-duo-blue shadow-[inset_0_0_0_1px_rgba(28,176,246,0.15)]'
+                          ? 'border-duo-blue/50 dark:border-duo-blue-dark/50 bg-duo-blue/12 dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark'
                           : 'border-duo-border dark:border-duo-border-dark bg-duo-bg/90 dark:bg-white/[0.05] text-duo-text dark:text-duo-text-dark hover:border-duo-blue/50 hover:bg-duo-blue/[0.05]'
                       }`}
                     >
-                      <span className={`shrink-0 ${active ? 'text-duo-blue' : 'text-duo-text/80 dark:text-duo-text-dark/70'}`}>
+                      <span className={`shrink-0 ${active ? 'text-duo-blue dark:text-duo-blue-dark' : 'text-duo-text/80 dark:text-duo-text-dark/70'}`}>
                         <BoardIcon kind={board.kind} className="w-5 h-5" />
                       </span>
                       <span className="min-w-0 text-sm font-semibold truncate">
