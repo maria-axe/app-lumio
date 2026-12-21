@@ -13,10 +13,8 @@ test.describe('Lumio SDD — E2E Full Stack (Spec 07)', () => {
     await expect(page).toHaveTitle(/Lumio/i);
     await expect(page.getByText('Quadros de Estudo')).toBeVisible();
     await expect(page.getByText('Conversação')).toBeVisible();
-
-    // Abre a Central Lumio Enterprise (CASL / Quota / FinOps / Socket.IO / SAP)
-    await page.getByTitle(/Abrir Central Enterprise/i).click();
-    await expect(page.getByText('Central Lumio Enterprise')).toBeVisible();
+    await page.getByRole('button', { name: 'Escolher cor do tema da página' }).click();
+    await expect(page.getByRole('dialog', { name: 'Cores do tema da página' })).toBeVisible();
   });
 
   test('carrega /lab e valida Healthcheck, Quota (Postgres/Redis), CASL e SSE', async ({ page }) => {

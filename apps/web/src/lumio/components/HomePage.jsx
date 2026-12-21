@@ -51,6 +51,35 @@ const BOARD_FILTERS = [
   { id: 'jogos', label: 'Jogos' },
 ];
 
+const SKY_STARS = [
+  { top: '14%', left: '8%', size: 'w-1.5 h-1.5', delay: '0s' },
+  { top: '24%', left: '42%', size: 'w-1 h-1', delay: '1.1s' },
+  { top: '18%', right: '18%', size: 'w-1.5 h-1.5', delay: '0.5s' },
+  { top: '64%', left: '16%', size: 'w-1 h-1', delay: '2.2s' },
+  { top: '76%', right: '26%', size: 'w-1.5 h-1.5', delay: '1.6s' },
+  { top: '42%', right: '8%', size: 'w-1 h-1', delay: '2.7s' },
+  { top: '82%', left: '54%', size: 'w-1 h-1', delay: '0.9s' },
+];
+
+function TwinkleStars({ stars }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {stars.map((star, idx) => (
+        <span
+          key={idx}
+          className={`firefly-mote absolute rounded-full bg-duo-blue/45 dark:bg-amber-300/85 shadow-[0_0_8px_1px_rgba(56,189,248,0.35)] dark:shadow-[0_0_10px_2px_rgba(251,191,36,0.6)] ${star.size}`}
+          style={{
+            top: star.top,
+            left: star.left,
+            right: star.right,
+            animationDelay: star.delay,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function formatTimer(seconds) {
   const mins = Math.floor(seconds / 60);
   const secs = seconds % 60;
@@ -101,19 +130,27 @@ export default function HomePage() {
   return (
     <div className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7">
       <div className="flex flex-col gap-5 sm:gap-6">
-        {/* Clean Editorial Study Workspace Header */}
+        {/* Clean Editorial Study Workspace Header with Subtle Twinkling Sky */}
         <section
           aria-label="Resumo do espaço de estudos"
-          className="rounded-2xl border border-duo-border/90 dark:border-duo-border-dark bg-white/95 dark:bg-duo-surface-dark/95 p-4 sm:p-6 shadow-xs transition-colors"
+          style={{
+            backgroundImage:
+              'linear-gradient(135deg, rgb(var(--lumio-accent-bright-rgb) / 0.14), rgb(var(--lumio-accent-rgb) / 0.04) 55%, transparent)',
+          }}
+          className="relative overflow-hidden rounded-2xl border border-duo-border/90 dark:border-duo-border-dark bg-white/95 dark:bg-duo-surface-dark/95 p-4 sm:p-6 shadow-xs transition-colors"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <TwinkleStars stars={SKY_STARS} />
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             {/* Left: Greeting + Daily Goal + Pomodoro */}
             <div className="lg:col-span-9 min-w-0 space-y-4">
               <div className="flex items-center gap-3.5">
                 <LumiAvatar
                   avatar={onboarding.profile.avatar}
                   alt="Lumi, seu companheiro de estudos"
-                  className="w-16 h-16 lg:hidden shrink-0 rounded-2xl border border-duo-border/70 dark:border-duo-border-dark"
+                  framed={false}
+                  className="w-20 h-20 lg:hidden shrink-0"
+                  imgClassName="lumi-float"
                 />
                 <div className="min-w-0">
                   <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-duo-text dark:text-duo-text-dark">
@@ -241,15 +278,17 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: Clean Desktop Companion Avatar */}
+            {/* Right: Free-floating Companion Avatar */}
             <div className="hidden lg:flex lg:col-span-3 flex-col items-center justify-center">
-              <div className="w-full rounded-2xl border border-duo-border/70 dark:border-duo-border-dark bg-duo-bg/50 dark:bg-duo-bg-dark/60 p-3.5 flex flex-col items-center text-center">
+              <div className="w-full flex flex-col items-center text-center">
                 <LumiAvatar
                   avatar={onboarding.profile.avatar}
                   alt="Lumi, seu companheiro de estudos"
-                  className="w-32 h-32 rounded-2xl"
+                  framed={false}
+                  className="w-40 h-40"
+                  imgClassName="lumi-float"
                 />
-                <p className="mt-2.5 text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/70">
+                <p className="mt-1.5 text-xs font-semibold text-duo-text/75 dark:text-duo-text-dark/70">
                   {timerRunning ? 'Foco ativo' : 'Seu mentor de estudos'}
                 </p>
               </div>

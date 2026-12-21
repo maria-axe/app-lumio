@@ -340,29 +340,31 @@ function bookAndPawsFor(shoes, shoeColor, palette, shell) {
   return `<g>
     <!-- Sapatos / pés -->
     ${shoesFor(shoes, shoeColor, palette, shell)}
-    <!-- Lápis na mão esquerda -->
-    <g transform="rotate(-28 ${px} ${py})">
-      <rect x="${px - 2.6}" y="${py - 9}" width="5.2" height="16" rx="1" fill="#FACC15" stroke="#854D0E" stroke-width="1.5"/>
-      <rect x="${px - 2.6}" y="${py + 7}" width="5.2" height="3.2" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
-      <rect x="${px - 2.6}" y="${py + 10}" width="5.2" height="3.2" rx="1.4" fill="#FB7185" stroke="#9F1239" stroke-width="1.2"/>
-      <polygon points="${px - 2.6},${py - 9} ${px + 2.6},${py - 9} ${px},${py - 15}" fill="#FDE68A" stroke="#854D0E" stroke-width="1.4" stroke-linejoin="round"/>
-      <polygon points="${px - 1},${py - 12.8} ${px + 1},${py - 12.8} ${px},${py - 15}" fill="#1E293B"/>
+    <!-- Lápis + patinha esquerda (anima periodicamente escrevendo no bloco) -->
+    <g class="msc-write">
+      <g transform="rotate(-28 ${px} ${py})">
+        <rect x="${px - 2.6}" y="${py - 9}" width="5.2" height="16" rx="1" fill="#FACC15" stroke="#854D0E" stroke-width="1.5"/>
+        <rect x="${px - 2.6}" y="${py + 7}" width="5.2" height="3.2" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+        <rect x="${px - 2.6}" y="${py + 10}" width="5.2" height="3.2" rx="1.4" fill="#FB7185" stroke="#9F1239" stroke-width="1.2"/>
+        <polygon points="${px - 2.6},${py - 9} ${px + 2.6},${py - 9} ${px},${py - 15}" fill="#FDE68A" stroke="#854D0E" stroke-width="1.4" stroke-linejoin="round"/>
+        <polygon points="${px - 1},${py - 12.8} ${px + 1},${py - 12.8} ${px},${py - 15}" fill="#1E293B"/>
+      </g>
+      <ellipse cx="${cx - 24}" cy="${pawY}" rx="5.4" ry="4" transform="rotate(-20 ${cx - 24} ${pawY})" fill="${palette.light}" stroke="${palette.line}" stroke-width="2"/>
     </g>
-    <!-- Patinha esquerda segurando o lápis -->
-    <ellipse cx="${cx - 24}" cy="${pawY}" rx="5.4" ry="4" transform="rotate(-20 ${cx - 24} ${pawY})" fill="${palette.light}" stroke="${palette.line}" stroke-width="2"/>
-    <!-- Bloco de notas na mão direita (deixa a roupa 100% visível) -->
-    <g transform="rotate(-10 ${nx} ${ny})">
-      <rect x="${nx - 9}" y="${ny - 11}" width="18" height="22" rx="2.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
-      <rect x="${nx - 9}" y="${ny - 11}" width="18" height="5" rx="2" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <circle cx="${nx - 5}" cy="${ny - 11}" r="1.4" fill="#475569"/>
-      <circle cx="${nx}" cy="${ny - 11}" r="1.4" fill="#475569"/>
-      <circle cx="${nx + 5}" cy="${ny - 11}" r="1.4" fill="#475569"/>
-      <line x1="${nx - 5.5}" y1="${ny - 1}" x2="${nx + 5.5}" y2="${ny - 1}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="${nx - 5.5}" y1="${ny + 3}" x2="${nx + 5.5}" y2="${ny + 3}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="${nx - 5.5}" y1="${ny + 7}" x2="${nx + 2.5}" y2="${ny + 7}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Bloco de notas + patinha direita (aproxima do centro ao escrever) -->
+    <g class="msc-pad">
+      <g transform="rotate(-10 ${nx} ${ny})">
+        <rect x="${nx - 9}" y="${ny - 11}" width="18" height="22" rx="2.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+        <rect x="${nx - 9}" y="${ny - 11}" width="18" height="5" rx="2" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+        <circle cx="${nx - 5}" cy="${ny - 11}" r="1.4" fill="#475569"/>
+        <circle cx="${nx}" cy="${ny - 11}" r="1.4" fill="#475569"/>
+        <circle cx="${nx + 5}" cy="${ny - 11}" r="1.4" fill="#475569"/>
+        <line x1="${nx - 5.5}" y1="${ny - 1}" x2="${nx + 5.5}" y2="${ny - 1}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="${nx - 5.5}" y1="${ny + 3}" x2="${nx + 5.5}" y2="${ny + 3}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="${nx - 5.5}" y1="${ny + 7}" x2="${nx + 2.5}" y2="${ny + 7}" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="${cx + 22}" cy="${pawY + 2}" rx="5.5" ry="4.2" transform="rotate(14 ${cx + 22} ${pawY + 2})" fill="${palette.light}" stroke="${palette.line}" stroke-width="2"/>
     </g>
-    <!-- Patinha direita segurando o bloco de notas -->
-    <ellipse cx="${cx + 22}" cy="${pawY + 2}" rx="5.5" ry="4.2" transform="rotate(14 ${cx + 22} ${pawY + 2})" fill="${palette.light}" stroke="${palette.line}" stroke-width="2"/>
   </g>`;
 }
 
@@ -459,12 +461,16 @@ function svgFor({ age, body, outfit, outfitColor, shoes, shoeColor, accessory })
     @keyframes msc-glow{0%,100%{opacity:.72;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
     @keyframes msc-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}97%{transform:scaleY(1)}}
     @keyframes msc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    @keyframes msc-write{0%,48%,100%{transform:translate(0,0) rotate(0deg)}56%{transform:translate(46px,14px) rotate(122deg)}62%{transform:translate(44.5px,17px) rotate(118deg)}68%{transform:translate(43px,14.5px) rotate(123deg)}74%{transform:translate(41.5px,17.5px) rotate(117deg)}80%{transform:translate(40px,15px) rotate(122deg)}86%{transform:translate(38.5px,18px) rotate(118deg)}}
+    @keyframes msc-pad{0%,50%,100%{transform:translate(0,0) rotate(0deg)}58%,82%{transform:translate(-14px,0px) rotate(6deg)}}
     .msc-wing-left{transform-box:fill-box;transform-origin:90% 100%;animation:msc-wing-left 1.8s ease-in-out infinite}
     .msc-wing-right{transform-box:fill-box;transform-origin:10% 100%;animation:msc-wing-right 1.8s ease-in-out infinite}
     .msc-halo{transform-box:fill-box;transform-origin:50% 50%;animation:msc-glow 2.2s ease-in-out infinite}
     .msc-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:msc-blink 4.8s infinite}
     .msc-body{animation:msc-bob 2.6s ease-in-out infinite}
-    @media (prefers-reduced-motion: reduce){.msc-wing-left,.msc-wing-right,.msc-halo,.msc-eyes,.msc-body{animation:none}}
+    .msc-write{transform-box:view-box;transform-origin:31px 68px;animation:msc-write 7s ease-in-out infinite}
+    .msc-pad{transform-box:view-box;transform-origin:87px 82px;animation:msc-pad 7s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){.msc-wing-left,.msc-wing-right,.msc-halo,.msc-eyes,.msc-body,.msc-write,.msc-pad{animation:none}}
   </style>
 
   <circle class="msc-halo" cx="${halo.cx}" cy="${halo.cy}" r="${halo.r}" fill="url(#glowGrad)" opacity=".7"/>
@@ -479,8 +485,8 @@ function svgFor({ age, body, outfit, outfitColor, shoes, shoeColor, accessory })
     ${outfit === 'none' ? `<ellipse cx="${shell.cx}" cy="${shell.cy + 16}" rx="${shell.rx * 0.56}" ry="${shell.ry * 0.42}" fill="#FFFFFF" opacity=".32"/>` : ''}
     ${outfitFor(outfit, outfitColor, shell)}
     ${faceFor(stage, palette, shape)}
-    ${bookAndPawsFor(shoes, shoeColor, palette, shell)}
     ${accessoryFor(accessory, shape, shell)}
+    ${bookAndPawsFor(shoes, shoeColor, palette, shell)}
   </g>
 </svg>`;
 }

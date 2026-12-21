@@ -6,11 +6,24 @@ export default function LumiAvatar({
   alt = 'Lumi, mascote do Lumio',
   className = 'w-28 h-28 rounded-2xl',
   imgClassName = '',
+  framed = true,
 }) {
   const src = useMemo(() => {
     const svg = avatarSvg({ avatar });
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }, [avatar]);
+
+  if (!framed) {
+    return (
+      <div className={`relative select-none flex items-center justify-center ${className}`}>
+        <img
+          src={src}
+          alt={alt}
+          className={`w-full h-full object-contain transition-transform duration-200 ${imgClassName}`}
+        />
+      </div>
+    );
+  }
 
   return (
     <div

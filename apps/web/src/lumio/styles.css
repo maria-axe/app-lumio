@@ -222,6 +222,15 @@ body {
   animation: hero-aura-pulse 4.5s ease-in-out infinite;
 }
 
+@keyframes lumi-float {
+  0%, 100% { transform: translate3d(-6px, 0px, 0) rotate(-1.5deg); }
+  50% { transform: translate3d(6px, -4px, 0) rotate(1.5deg); }
+}
+.lumi-float {
+  animation: lumi-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 .study-card {
   position: relative;
   overflow: hidden;
@@ -448,7 +457,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .mascot, .mascot-loading, .xp-pop, .confetti-piece, .bar-fill::after,
-  .card-enter, .view-fade, .skeleton-line, .firefly-mote, .hero-aura,
+  .card-enter, .view-fade, .skeleton-line, .firefly-mote, .hero-aura, .lumi-float,
   [class*='animate-[menuItemIn'] {
     animation: none !important;
   }

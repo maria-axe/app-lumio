@@ -3,7 +3,6 @@ import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { useProgress } from '../contexts/ProgressContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
 import { ACCENT_THEMES, usePreferences } from '../contexts/PreferencesContext.jsx';
-import { usePlatform } from '../contexts/PlatformContext.jsx';
 import LumiAvatar from './LumiAvatar.jsx';
 import {
   BoltIcon,
@@ -34,7 +33,6 @@ export default function Topbar() {
   const onboarding = useOnboarding();
   const progress = useProgress();
   const navigation = useNavigation();
-  const platform = usePlatform();
   const name = onboarding.profile.name || 'Estudante';
   const [paletteOpen, setPaletteOpen] = useState(false);
   const paletteRef = useRef(null);
@@ -106,21 +104,6 @@ export default function Topbar() {
               />
             </span>
           </div>
-
-          <button
-            type="button"
-            onClick={platform.openDrawer}
-            title="Abrir Central Enterprise (CASL, Quota Postgres, HITL, FinOps, Socket.IO)"
-            aria-label={`Central Enterprise: ${platform.credits ?? 0} créditos, perfil ${platform.role} ${platform.plan}`}
-            className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 h-11 md:h-9 px-3 rounded-xl border border-duo-blue/35 bg-duo-blue/10 dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark text-xs font-extrabold hover:bg-duo-blue/20 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
-          >
-            <span>{platform.credits ?? '--'} cr</span>
-            {platform.notifications.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-duo-blue text-white text-[10px] leading-none">
-                {platform.notifications.length}
-              </span>
-            )}
-          </button>
 
           <IconButton onClick={onboarding.open} title="Editar perfil" label="Editar perfil">
             <ProfileIcon className="w-4 h-4" />
