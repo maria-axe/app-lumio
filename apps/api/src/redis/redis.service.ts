@@ -29,7 +29,6 @@ export class RedisService implements OnModuleDestroy {
       connectTimeout: 5000,
       commandTimeout: 3000,
       enableReadyCheck: false,
-      enableOfflineQueue: false,
       family: 0,
       ...(useTls ? { tls: { rejectUnauthorized: false } } : {}),
     });
