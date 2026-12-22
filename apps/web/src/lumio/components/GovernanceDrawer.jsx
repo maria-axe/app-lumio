@@ -1,7 +1,9 @@
 import { usePlatform } from '../contexts/PlatformContext.jsx';
+import { useFocusTrap } from '../lib/useFocusTrap.js';
 
 export default function GovernanceDrawer() {
   const platform = usePlatform();
+  const drawerRef = useFocusTrap(platform.drawerOpen, platform.closeDrawer);
 
   if (!platform.drawerOpen) return null;
 
@@ -13,13 +15,16 @@ export default function GovernanceDrawer() {
         aria-hidden="true"
       />
       <aside
+        ref={drawerRef}
+        tabIndex={-1}
         role="dialog"
+        aria-modal="true"
         aria-label="Central de Governança e Arquitetura"
-        className="relative z-10 w-full max-w-md h-full overflow-y-auto bg-white dark:bg-duo-surface-dark border-l border-duo-border dark:border-duo-border-dark shadow-2xl p-5 flex flex-col gap-5"
+        className="relative z-10 w-full max-w-md h-full overflow-y-auto bg-white dark:bg-duo-surface-dark border-l border-duo-border dark:border-duo-border-dark shadow-2xl p-5 flex flex-col gap-5 outline-none"
       >
         <div className="flex items-center justify-between border-b border-duo-border dark:border-duo-border-dark pb-3.5">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-duo-blue dark:text-duo-blue-dark">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-duo-blue dark:text-duo-blue-dark">
               Arquitetura Full Stack
             </p>
             <h2 className="text-lg font-extrabold text-duo-text dark:text-duo-text-dark">
@@ -29,7 +34,7 @@ export default function GovernanceDrawer() {
           <button
             type="button"
             onClick={platform.closeDrawer}
-            className="w-8 h-8 rounded-lg border border-duo-border dark:border-duo-border-dark flex items-center justify-center text-sm font-bold hover:border-duo-blue"
+            className="w-11 h-11 md:w-9 md:h-9 rounded-lg border border-duo-border dark:border-duo-border-dark flex items-center justify-center text-sm font-bold hover:border-duo-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue"
             aria-label="Fechar painel"
           >
             ✕
@@ -40,7 +45,7 @@ export default function GovernanceDrawer() {
         <section className="rounded-xl border border-duo-border dark:border-duo-border-dark bg-duo-bg/60 dark:bg-duo-bg-dark/60 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold">Perfil Ativo (CASL RBAC / ABAC)</h3>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-duo-blue/15 text-duo-blue dark:text-duo-blue-dark">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-duo-blue/15 text-duo-blue dark:text-duo-blue-dark">
               {platform.role} · {platform.plan}
             </span>
           </div>
@@ -69,7 +74,7 @@ export default function GovernanceDrawer() {
                 onClick={() => platform.setPlan(p)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
                   platform.plan === p
-                    ? 'bg-duo-green dark:bg-duo-green-dark text-white border-transparent'
+                    ? 'bg-duo-green dark:bg-duo-green-dark text-white dark:text-slate-950 border-transparent'
                     : 'bg-white dark:bg-duo-surface-dark border-duo-border dark:border-duo-border-dark'
                 }`}
               >
@@ -83,25 +88,25 @@ export default function GovernanceDrawer() {
         <section className="rounded-xl border border-duo-border dark:border-duo-border-dark bg-duo-bg/60 dark:bg-duo-bg-dark/60 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold">Quota (Postgres Lock) &amp; FinOps</h3>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
               Redis: {platform.cacheStatus}
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-lg bg-white dark:bg-duo-surface-dark p-3 border border-duo-border/70 dark:border-duo-border-dark">
-              <span className="block text-[11px] font-bold uppercase text-duo-text/60 dark:text-duo-text-dark/55">
+              <span className="block text-xs font-bold uppercase text-duo-text/70 dark:text-duo-text-dark/70">
                 Créditos IA
               </span>
               <strong className="text-xl font-black">{platform.credits ?? '--'}</strong>
             </div>
             <div className="rounded-lg bg-white dark:bg-duo-surface-dark p-3 border border-duo-border/70 dark:border-duo-border-dark">
-              <span className="block text-[11px] font-bold uppercase text-duo-text/60 dark:text-duo-text-dark/55">
+              <span className="block text-xs font-bold uppercase text-duo-text/70 dark:text-duo-text-dark/70">
                 FinOps (BigQuery)
               </span>
               <strong className="text-sm font-black block mt-1">
                 ${platform.finops.totalCostUsd.toFixed(6)}
               </strong>
-              <span className="text-[11px] opacity-70">{platform.finops.requests} chamadas</span>
+              <span className="text-xs opacity-80">{platform.finops.requests} chamadas</span>
             </div>
           </div>
           <div className="flex gap-2">
@@ -145,10 +150,10 @@ export default function GovernanceDrawer() {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold">Eventos Socket.IO ao Vivo</h3>
             <span
-              className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+              className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                 platform.socketConnected
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-700'
+                  : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
               }`}
             >
               {platform.socketConnected ? 'Online' : 'Conectando...'}

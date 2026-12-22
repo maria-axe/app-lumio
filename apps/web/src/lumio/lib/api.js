@@ -8,8 +8,43 @@ export function setActiveAuthHeaders(headers) {
   activeAuthHeaders = { ...activeAuthHeaders, ...headers };
 }
 
+function friendlyHttpError(status, fallbackMessage) {
+  if (status === 402) {
+    return 'Seus créditos de IA acabaram. Recarregue na Central de Governança para continuar.';
+  }
+  if (status === 403) {
+    return 'Você não tem permissão para usar este recurso no plano ou perfil atual.';
+  }
+  if (status === 429) {
+    return 'Muitas solicitações em sequência. Aguarde alguns segundos e tente novamente.';
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return 'Não foi possível conectar ao servidor de IA. Verifique se a API está ativa e tente novamente.';
+  }
+  if (status >= 500) {
+    return 'O servidor encontrou um erro inesperado. Tente novamente em instantes.';
+  }
+  return fallbackMessage;
+}
+
+async function readErrorMessage(response, fallbackMessage) {
+  const data = await response.json().catch(() => ({}));
+  return data.error || data.message || friendlyHttpError(response.status, fallbackMessage);
+}
+
+async function safeFetch(url, options) {
+  try {
+    return await fetch(url, options);
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    throw new Error(
+      'Sem conexão com o servidor de estudos. Verifique sua internet ou se a API está ativa.'
+    );
+  }
+}
+
 async function post(path, body, fallbackMessage, signal) {
-  const response = await fetch(path, {
+  const response = await safeFetch(path, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -19,11 +54,10 @@ async function post(path, body, fallbackMessage, signal) {
     signal,
   });
 
-  const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error || data.message || fallbackMessage);
+    throw new Error(await readErrorMessage(response, fallbackMessage));
   }
-  return data;
+  return response.json().catch(() => ({}));
 }
 
 export async function sendChat({ messages, level, subject = 'english', profile, signal }) {
@@ -44,7 +78,7 @@ export async function streamChat({
   signal,
   onToken,
 }) {
-  const response = await fetch('/api/chat/stream', {
+  const response = await safeFetch('/api/chat/stream', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -55,8 +89,12 @@ export async function streamChat({
   });
 
   if (!response.ok || !response.body) {
-    const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || data.message || 'Erro no streaming SSE');
+    throw new Error(
+      await readErrorMessage(
+        response,
+        'Não foi possível iniciar a conversa com a IA. Tente novamente em instantes.'
+      )
+    );
   }
 
   const reader = response.body.getReader();

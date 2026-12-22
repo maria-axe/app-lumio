@@ -198,7 +198,7 @@ export default function OnboardingOverlay() {
                       type="button"
                       onClick={() => onboarding.toggleInterest(interest.id)}
                       aria-pressed={selected}
-                      className={`min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
+                      className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
                     >
                       {interest.label}
                     </button>
@@ -208,7 +208,10 @@ export default function OnboardingOverlay() {
             </fieldset>
 
             {onboarding.error && (
-              <div className="rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 text-duo-red px-4 py-3 text-sm font-extrabold">
+              <div
+                role="alert"
+                className="rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 text-duo-red dark:text-red-400 px-4 py-3 text-sm font-extrabold"
+              >
                 {onboarding.error}
               </div>
             )}
@@ -258,7 +261,7 @@ export default function OnboardingOverlay() {
                         type="button"
                         onClick={() => onboarding.setAvatar(group.id, option.id)}
                         aria-pressed={selected}
-                        className={`inline-flex items-center gap-2 min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
+                        className={`inline-flex items-center gap-2 min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-bold transition-colors ${optionClass(selected)}`}
                       >
                         {option.swatch && (
                           <span
@@ -371,7 +374,7 @@ function StepLabel({ index, current, label }) {
   return (
     <span
       className={`text-xs font-extrabold uppercase tracking-wide ${
-        current >= index ? 'text-duo-blue dark:text-duo-blue-dark' : 'text-duo-text/40 dark:text-duo-text-dark/40'
+        current >= index ? 'text-duo-blue dark:text-duo-blue-dark' : 'text-duo-text/65 dark:text-duo-text-dark/65'
       }`}
     >
       {label}

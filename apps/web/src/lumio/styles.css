@@ -414,13 +414,19 @@ body {
 .action-option:disabled { opacity: 0.75; }
 
 .action-danger {
-  background: rgba(211, 95, 106, 0.08);
-  color: #D35F6A;
-  border: 1px solid rgba(211, 95, 106, 0.35);
+  background: rgba(185, 28, 28, 0.08);
+  color: #B91C1C;
+  border: 1px solid rgba(185, 28, 28, 0.35);
   border-bottom-width: 1px;
   border-radius: 0.75rem;
 }
-.action-danger:hover { background: rgba(211, 95, 106, 0.14); }
+.dark .action-danger {
+  background: rgba(248, 113, 113, 0.12);
+  color: #FCA5A5;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+.action-danger:hover { background: rgba(185, 28, 28, 0.14); }
+.dark .action-danger:hover { background: rgba(248, 113, 113, 0.2); }
 
 .scroll-area { scrollbar-gutter: stable; scroll-padding-bottom: 5.5rem; }
 @media (min-width: 768px) {
@@ -458,6 +464,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mascot, .mascot-loading, .xp-pop, .confetti-piece, .bar-fill::after,
   .card-enter, .view-fade, .skeleton-line, .firefly-mote, .hero-aura, .lumi-float,
+  .animate-bounce, .animate-pulse,
   [class*='animate-[menuItemIn'] {
     animation: none !important;
   }

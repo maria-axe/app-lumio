@@ -137,7 +137,7 @@ export default function CuriosidadesBoard({ clearSignal = 0 }) {
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
-      <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
+      <div className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl space-y-4">
           {!finished && (
             <div className="space-y-1.5">
@@ -205,7 +205,7 @@ export default function CuriosidadesBoard({ clearSignal = 0 }) {
             />
           )}
         </div>
-      </main>
+      </div>
 
       {!finished && !loading && !error && question && (
         <Feedback

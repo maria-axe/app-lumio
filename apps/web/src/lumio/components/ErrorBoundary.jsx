@@ -28,7 +28,7 @@ export default class ErrorBoundary extends Component {
           className="flex flex-col items-center justify-center gap-3 h-full p-6 text-center"
         >
           <div
-            className="w-12 h-12 rounded-2xl border-2 border-duo-red bg-duo-red/10 flex items-center justify-center text-duo-red text-xl font-extrabold"
+            className="w-12 h-12 rounded-2xl border-2 border-duo-red dark:border-red-500 bg-duo-red/10 flex items-center justify-center text-duo-red dark:text-red-400 text-xl font-extrabold"
             aria-hidden="true"
           >
             !

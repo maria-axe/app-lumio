@@ -323,7 +323,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0">
             <img src={onboarding.mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
@@ -375,7 +375,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
                   aria-label={item.label}
                   aria-pressed={subject === item.id}
                   disabled={item.type === 'general'}
-                  className={`flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-duo-blue/40 transition disabled:opacity-40 ${
+                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-1 rounded-lg border border-transparent hover:border-duo-blue/40 transition disabled:opacity-40 ${
                     subject === item.id ? 'bg-duo-blue/15 border-duo-blue/50' : ''
                   }`}
                 >
@@ -405,7 +405,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
             </svg>
           </button>
         </div>
-      </header>
+      </div>
 
       <RoundProgress
         subject={subject}
@@ -415,7 +415,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
         label={subjectMeta.label}
       />
 
-      <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
+      <div className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl h-full flex flex-col">
           {loading && (
             <LoadingState
@@ -571,7 +571,7 @@ export default function QuizBoard({ subject: initialSubject, clearSignal = 0 }) 
             </div>
           )}
         </div>
-      </main>
+      </div>
 
       {!loading && !error && !finished && question && (
         <Feedback

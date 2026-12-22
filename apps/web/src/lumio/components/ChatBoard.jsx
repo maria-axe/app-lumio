@@ -256,7 +256,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
 
           {error && (
             <div
-              className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red rounded-2xl px-4 py-3 text-sm font-extrabold"
+              className="bg-duo-red/10 border-2 border-duo-red/40 text-duo-red dark:text-red-400 rounded-2xl px-4 py-3 text-sm font-extrabold"
               role="alert"
             >
               {error}
@@ -264,7 +264,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
           )}
 
           {!loading && !error && announcement === 'Resposta recebida.' && (
-            <p className="text-xs font-extrabold text-duo-green" role="status">
+            <p className="text-xs font-extrabold text-duo-green dark:text-emerald-400" role="status">
               Resposta recebida
             </p>
           )}
@@ -279,7 +279,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
           {confirmingClear && (
             <div className="mb-2 flex items-center gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-3 py-2">
               <WarningIcon className="w-4 h-4 text-duo-red shrink-0" />
-              <span className="text-xs font-extrabold text-duo-red flex-1">
+              <span className="text-xs font-extrabold text-duo-red dark:text-red-400 flex-1">
                 Apagar toda a conversa?
               </span>
               <button
@@ -312,7 +312,7 @@ export default function ChatBoard({ subject: initialSubject, clearSignal = 0 }) 
               placeholder={`Digite em ${subjectMeta.label}...`}
               autoComplete="off"
               aria-label="Mensagem"
-              className="flex-1 min-w-0 bg-duo-bg dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark rounded-2xl px-4 py-2.5 text-sm font-semibold placeholder:text-duo-text/60 dark:placeholder:text-duo-text-dark/40 focus:border-duo-blue disabled:opacity-50 transition-colors"
+              className="flex-1 min-w-0 bg-duo-bg dark:bg-duo-bg-dark border-2 border-duo-border dark:border-duo-border-dark rounded-2xl px-4 py-2.5 text-sm font-semibold placeholder:text-duo-text/60 dark:placeholder:text-duo-text-dark/60 focus:border-duo-blue disabled:opacity-50 transition-colors"
             />
             {messages.length > 0 && (
               <button

@@ -76,27 +76,27 @@ export default function BoardPage() {
       aria-label={boardLabel(board.kind)}
     >
       <div className="w-full flex-1 min-h-0 flex flex-col overflow-hidden bg-duo-bg dark:bg-duo-bg-dark">
-        <div className="px-4 sm:px-6 py-3 border-b border-duo-border dark:border-duo-border-dark bg-white/90 dark:bg-duo-surface-dark/60 backdrop-blur flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="px-3 sm:px-6 py-2 sm:py-3 border-b border-duo-border dark:border-duo-border-dark bg-white/90 dark:bg-duo-surface-dark/60 backdrop-blur flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={ui.closeBoard}
               title="Voltar"
               aria-label="Voltar para atividades"
-              className="hidden md:inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
+              className="inline-flex w-10 h-10 md:w-9 md:h-9 shrink-0 items-center justify-center rounded-lg border border-duo-border dark:border-duo-border-dark text-duo-text/80 dark:text-duo-text-dark/70 hover:text-duo-blue hover:border-duo-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
             </button>
-            <span className="w-9 h-9 shrink-0 rounded-lg border border-duo-blue/30 dark:border-duo-blue-dark/35 bg-duo-blue/[0.08] dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark flex items-center justify-center">
+            <span className="hidden sm:flex w-9 h-9 shrink-0 rounded-lg border border-duo-blue/30 dark:border-duo-blue-dark/35 bg-duo-blue/[0.08] dark:bg-duo-blue-dark/15 text-duo-blue dark:text-duo-blue-dark items-center justify-center">
               <BoardIcon kind={board.kind} className="w-4 h-4" />
             </span>
             <div className="min-w-0">
               <h1 className="font-semibold text-sm sm:text-base leading-tight truncate text-duo-text dark:text-duo-text-dark">
                 {boardLabel(board.kind)}
               </h1>
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-duo-text/70 dark:text-duo-text-dark/55 truncate">
+              <p className="hidden sm:block text-xs font-medium uppercase tracking-[0.14em] text-duo-text/70 dark:text-duo-text-dark/55 truncate">
                 {subtitle} · {boardDescription(board.kind)}
               </p>
             </div>

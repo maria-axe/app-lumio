@@ -28,7 +28,7 @@ function IconButton({ onClick, title, label, className = '', children }) {
   );
 }
 
-export default function Topbar() {
+export default function Topbar({ className = '' }) {
   const ui = usePreferences();
   const onboarding = useOnboarding();
   const progress = useProgress();
@@ -45,14 +45,24 @@ export default function Topbar() {
         setPaletteOpen(false);
       }
     };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setPaletteOpen(false);
+      }
+    };
     window.addEventListener('pointerdown', onPointerDown);
-    return () => window.removeEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
   }, [paletteOpen]);
 
   return (
     <header
       style={{ backgroundColor: 'rgb(var(--lumio-accent-bright-rgb) / 0.12)' }}
-      className="sticky top-0 z-40 w-full shrink-0 border-b border-duo-blue/20 dark:border-duo-blue-dark/25 backdrop-blur-md transition-colors duration-300"
+      className={`sticky top-0 z-40 w-full shrink-0 border-b border-duo-blue/20 dark:border-duo-blue-dark/25 backdrop-blur-md transition-colors duration-300 ${className}`}
     >
       <div className="h-16 w-full max-w-6xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         <button
@@ -68,7 +78,7 @@ export default function Topbar() {
             className="w-10 h-10 rounded-xl shrink-0 group-hover:scale-105 transition-transform"
           />
           <span className="min-w-0 text-left">
-            <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-duo-blue dark:text-duo-blue-dark">
+            <span className="block text-xs font-extrabold uppercase tracking-[0.16em] text-duo-blue dark:text-duo-blue-dark">
               Lumio
             </span>
             <span className="block text-sm font-extrabold truncate max-w-[110px] sm:max-w-[180px] text-duo-text dark:text-duo-text-dark">
@@ -77,7 +87,7 @@ export default function Topbar() {
           </span>
         </button>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <div
             className="hidden lg:flex items-center gap-3 rounded-xl border border-duo-border/80 dark:border-duo-border-dark bg-duo-bg/70 dark:bg-white/[0.03] px-3.5 py-1.5"
             title="Progresso diário"
@@ -116,7 +126,7 @@ export default function Topbar() {
               label="Escolher cor do tema da página"
             >
               <span
-                className="w-4 h-4 rounded-full ring-2 ring-white dark:ring-slate-800 shadow-sm"
+                className="w-4 h-4 rounded-full ring-2 ring-duo-border dark:ring-white/40 shadow-sm"
                 style={{ backgroundColor: currentAccent.swatch }}
                 aria-hidden="true"
               />
@@ -143,7 +153,7 @@ export default function Topbar() {
                           ui.setAccent(item.id);
                           setPaletteOpen(false);
                         }}
-                        className={`min-h-[40px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
+                        className={`min-h-[44px] md:min-h-[40px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duo-blue ${
                           selected
                             ? 'bg-duo-blue/12 text-duo-blue dark:text-duo-blue-dark'
                             : 'hover:bg-slate-100 dark:hover:bg-white/[0.06] text-duo-text dark:text-duo-text-dark'
@@ -169,16 +179,15 @@ export default function Topbar() {
             onClick={ui.toggleSound}
             title={ui.sound ? 'Desativar som' : 'Ativar som'}
             label={ui.sound ? 'Desativar som' : 'Ativar som'}
-            className="hidden sm:inline-flex"
           >
             {ui.sound ? <SoundOnIcon /> : <SoundOffIcon />}
           </IconButton>
           <IconButton
             onClick={ui.toggleTheme}
-            title={ui.dark ? 'Modo claro' : 'Modo escuro'}
-            label={ui.dark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            title={ui.theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+            label={ui.theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
           >
-            {ui.dark ? <SunIcon /> : <MoonIcon />}
+            {ui.theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </IconButton>
         </div>
       </div>

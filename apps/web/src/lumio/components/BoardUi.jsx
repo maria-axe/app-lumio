@@ -66,7 +66,7 @@ export function ErrorState({ error, onRetry, teal = false }) {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
       <div
-        className="bg-duo-red/10 border border-duo-red/40 text-duo-red rounded-xl px-4 py-3 text-sm font-semibold max-w-sm"
+        className="bg-duo-red/10 border border-duo-red/40 text-duo-red dark:text-red-400 rounded-xl px-4 py-3 text-sm font-semibold max-w-sm"
         role="alert"
       >
         {error}
@@ -177,8 +177,8 @@ export function Options({ options, selected, checked, correctIndex, onChoose, ac
 
   const optionClass = (index) => {
     if (checked) {
-      if (index === correctIndex) return 'border-duo-green/60 bg-duo-green/10 text-duo-green';
-      if (index === selected) return 'border-duo-red/60 bg-duo-red/10 text-duo-red';
+      if (index === correctIndex) return 'border-duo-green/60 bg-duo-green/10 text-duo-green dark:text-emerald-400 dark:border-emerald-500/60';
+      if (index === selected) return 'border-duo-red/60 bg-duo-red/10 text-duo-red dark:text-red-400 dark:border-red-500/60';
       return 'border-duo-border dark:border-duo-border-dark bg-white/40 dark:bg-white/[0.02] opacity-60';
     }
     if (index === selected) return `border ${styles.selected}`;
@@ -258,13 +258,13 @@ export function Feedback({
         ) : (
           <>
             <div
-              className={`flex items-center gap-2 font-semibold ${isCorrect ? 'text-duo-green' : 'text-duo-red'}`}
+              className={`flex items-center gap-2 font-semibold ${isCorrect ? 'text-duo-green dark:text-emerald-400' : 'text-duo-red dark:text-red-400'}`}
             >
               <FeedbackIcon correct={isCorrect} />
               <span>{isCorrect ? 'Correto' : 'Quase'}</span>
             </div>
             {isCorrect && xpGain > 0 && (
-              <span className="inline-block text-xs font-semibold text-duo-green bg-duo-green/10 border border-duo-green/30 rounded-md px-2 py-0.5 xp-pop">
+              <span className="inline-block text-xs font-semibold text-duo-green dark:text-emerald-400 bg-duo-green/10 border border-duo-green/30 dark:border-emerald-500/40 rounded-md px-2 py-0.5 xp-pop">
                 +{xpGain} XP
               </span>
             )}
@@ -350,7 +350,7 @@ export function RoundResult({
         <p className="font-bold text-duo-text/75 dark:text-duo-text-dark/65">
           {variant === 'xp' ? (
             <>
-              Você acertou <span className="text-duo-green">{score}</span> de {total}
+              Você acertou <span className="text-duo-green dark:text-emerald-400">{score}</span> de {total}
               <span className="opacity-40"> · </span>
               <span>{accuracy}%</span>
             </>
@@ -364,7 +364,7 @@ export function RoundResult({
       <div className="grid grid-cols-3 gap-2 w-full max-w-sm">
         {variant === 'xp' ? (
           <>
-            <Stat label="XP" value={`+${roundXp}`} valueClass="text-duo-green" />
+            <Stat label="XP" value={`+${roundXp}`} valueClass="text-duo-green dark:text-emerald-400" />
             <Stat
               label="Sequência"
               value={state.streak}
@@ -374,13 +374,13 @@ export function RoundResult({
             <Stat
               label="Meta"
               value={goalReached ? 'Feita' : `${state.todayXp}/${state.dailyGoal}`}
-              valueClass={goalReached ? 'text-duo-green dark:text-duo-green-dark' : 'text-duo-blue dark:text-duo-blue-dark'}
+              valueClass={goalReached ? 'text-duo-green dark:text-emerald-400' : 'text-duo-blue dark:text-duo-blue-dark'}
             />
           </>
         ) : (
           <>
-            <Stat label="Acertos" value={score} valueClass="text-duo-green" />
-            <Stat label="Erros" value={total - score} valueClass="text-duo-red" />
+            <Stat label="Acertos" value={score} valueClass="text-duo-green dark:text-emerald-400" />
+            <Stat label="Erros" value={total - score} valueClass="text-duo-red dark:text-red-400" />
             <Stat label="Aproveitamento" value={`${accuracy}%`} valueClass="text-duo-text/90 dark:text-duo-text-dark/80" />
           </>
         )}

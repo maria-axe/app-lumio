@@ -109,7 +109,6 @@ export function PlatformProvider({ children }) {
     socket.on('disconnect', () => setSocketConnected(false));
     socket.on('notification', (payload) => {
       setNotifications((prev) => [payload, ...prev].slice(0, 12));
-      showToast(payload.title, payload.detail, 'info');
       refreshAll();
     });
     return () => {
@@ -148,11 +147,6 @@ export function PlatformProvider({ children }) {
             circuitState,
             replayed: Boolean(res?.replayed),
           });
-          showToast(
-            `+${gained} XP sincronizado no SAP`,
-            `Protocolo ${protocol} • Circuit ${circuitState} • Pub/Sub OK`,
-            'success',
-          );
         })
         .catch(() => {});
     } else {

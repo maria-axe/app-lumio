@@ -269,7 +269,7 @@ export default function PlacementGate() {
 
           {placement.phase === 'result' && placement.result && (
             <div className="py-6 flex flex-col items-center gap-4 text-center">
-              <div className="w-16 h-16 rounded-2xl border-2 border-duo-green bg-duo-green/10 flex items-center justify-center text-2xl font-extrabold text-duo-green">
+              <div className="w-16 h-16 rounded-2xl border-2 border-duo-green dark:border-emerald-500 bg-duo-green/10 flex items-center justify-center text-2xl font-extrabold text-duo-green dark:text-emerald-400">
                 {placement.result.level}
               </div>
               <div>
@@ -287,7 +287,7 @@ export default function PlacementGate() {
           {placement.phase === 'error' && (
             <div className="space-y-4">
               <div
-                className="flex items-start gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-4 py-3 text-sm font-extrabold text-duo-red"
+                className="flex items-start gap-2 rounded-2xl border-2 border-duo-red/40 bg-duo-red/10 px-4 py-3 text-sm font-extrabold text-duo-red dark:text-red-400"
                 role="alert"
               >
                 <WarningIcon className="w-5 h-5 shrink-0" />

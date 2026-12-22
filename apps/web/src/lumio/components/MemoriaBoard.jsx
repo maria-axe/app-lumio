@@ -255,7 +255,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
   return (
     <div className="flex flex-col min-h-0 flex-1">
       <Announce message={announcement} />
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-2 sm:py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-2 sm:py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-duo-blue/15 border-2 border-duo-blue/30 flex items-center justify-center overflow-hidden shrink-0">
             <img src={onboarding.mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
@@ -304,7 +304,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                 aria-label={item.label}
                 aria-pressed={subject === item.id}
                 disabled={item.type === 'general'}
-                className={`flex items-center gap-1 px-1.5 py-1 rounded-lg border border-transparent hover:border-duo-blue/40 transition disabled:opacity-40 ${
+                className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center gap-1 px-2 py-1.5 sm:px-1.5 sm:py-1 rounded-lg border border-transparent hover:border-duo-blue/40 transition disabled:opacity-40 ${
                   subject === item.id ? 'bg-duo-blue/15 border-duo-blue/50' : ''
                 }`}
               >
@@ -333,7 +333,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
             </svg>
           </button>
         </div>
-      </header>
+      </div>
 
       <RoundProgress
         subject={subject}
@@ -344,7 +344,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
         compact
       />
 
-      <main
+      <div
         className={`flex-1 min-h-0 scroll-area px-2 sm:px-5 py-2 sm:py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors ${finished ? 'overflow-y-auto' : 'overflow-hidden sm:overflow-y-auto'}`}
       >
         <div
@@ -392,10 +392,10 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
                       aria-pressed={revealed}
                       className={`btn-3d relative w-full min-w-0 h-full min-h-0 overflow-hidden sm:h-auto sm:min-h-[120px] rounded-xl sm:rounded-2xl border-2 border-b-4 px-1 py-1 sm:px-2 sm:py-3 text-center text-xs sm:text-sm font-extrabold leading-[1.1] sm:leading-tight break-words touch-manipulation select-none transition ${
                         matched
-                          ? 'border-duo-green bg-duo-green/10 text-duo-green border-b-duo-green'
+                          ? 'border-duo-green dark:border-emerald-500 bg-duo-green/10 text-duo-green dark:text-emerald-400 border-b-duo-green dark:border-b-emerald-500'
                           : revealed
                             ? 'border-duo-blue bg-duo-blue/10 text-duo-blue border-b-duo-blue dark:border-duo-blue-dark dark:bg-duo-blue-dark/15 dark:text-duo-blue-dark dark:border-b-duo-blue-dark'
-                            : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text/30 dark:text-duo-text-dark/30 hover:border-duo-blue hover:text-duo-blue dark:hover:border-duo-blue-dark dark:hover:text-duo-blue-dark'
+                            : 'border-duo-border dark:border-duo-border-dark border-b-duo-border dark:border-b-duo-border-dark bg-white dark:bg-duo-surface-dark text-duo-text/65 dark:text-duo-text-dark/65 hover:border-duo-blue hover:text-duo-blue dark:hover:border-duo-blue-dark dark:hover:text-duo-blue-dark'
                       } disabled:cursor-default`}
                     >
                       {revealed ? (
@@ -420,7 +420,7 @@ export default function MemoriaBoard({ subject: initialSubject, clearSignal = 0 
             </>
           )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

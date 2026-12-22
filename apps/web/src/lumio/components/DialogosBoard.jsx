@@ -294,7 +294,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
 
   return (
     <div className="flex flex-col min-h-0 flex-1">
-      <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-5 py-3 border-b-2 border-duo-border dark:border-duo-border-dark">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-[#00A6A6]/15 border-2 border-[#00A6A6]/40 flex items-center justify-center overflow-hidden shrink-0">
             <img src={onboarding.mascot} alt="" width="36" height="36" className="w-7 h-7 mascot" />
@@ -341,7 +341,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
             </svg>
           </button>
         </div>
-      </header>
+      </div>
 
       <RoundProgress
         subject="dialogos"
@@ -352,7 +352,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
         barClass="bg-[#00A6A6]"
       />
 
-      <main className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
+      <div className="flex-1 overflow-y-auto scroll-area px-4 sm:px-5 py-4 bg-[#FCFCFC] dark:bg-duo-bg-dark transition-colors">
         <div className="mx-auto w-full max-w-3xl space-y-4">
           {loading && (
             <LoadingState
@@ -450,7 +450,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                       onClick={playAll}
                       disabled={!ui.sound || playingAll}
                       title={ui.sound ? 'Ouvir a conversa completa' : 'Ative o som para ouvir'}
-                      className="btn-3d rounded-xl border-2 border-[#00A6A6]/50 bg-[#00A6A6] text-white px-3 py-2 text-xs font-extrabold disabled:opacity-40"
+                      className="btn-3d rounded-xl border-2 border-[#0F766E]/50 bg-[#0F766E] text-white px-3 py-2 text-xs font-extrabold disabled:opacity-40"
                     >
                       {playingAll ? 'Ouvindo conversa...' : 'Ouvir conversa'}
                     </button>
@@ -459,7 +459,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                     <button
                       type="button"
                       onClick={stopSpeech}
-                      className="btn-3d rounded-xl border-2 border-duo-red/50 text-duo-red px-3 py-2 text-xs font-extrabold"
+                      className="btn-3d rounded-xl border-2 border-duo-red/50 text-duo-red dark:text-red-400 px-3 py-2 text-xs font-extrabold"
                     >
                       Parar
                     </button>
@@ -468,7 +468,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                     type="button"
                     onClick={() => setStep(activeStep + 1)}
                     disabled={!hasNextStep}
-                    className="btn-3d rounded-xl border-2 border-[#00A6A6]/50 bg-[#00A6A6] text-white px-3 py-2 text-xs font-extrabold disabled:opacity-40"
+                    className="btn-3d rounded-xl border-2 border-[#0F766E]/50 bg-[#0F766E] text-white px-3 py-2 text-xs font-extrabold disabled:opacity-40"
                   >
                     Próxima fala
                   </button>
@@ -484,7 +484,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
                       title={step.speakerName}
                       className={`tap-target w-11 h-11 md:w-8 md:h-8 rounded-lg border-2 text-xs font-extrabold transition-colors ${
                         index === activeStep
-                          ? 'border-[#00A6A6] bg-[#00A6A6] text-white'
+                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
                           : speakerClass(step.speaker)
                       }`}
                     >
@@ -541,7 +541,7 @@ export default function DialogosBoard({ subject: initialSubject, clearSignal = 0
             </>
           )}
         </div>
-      </main>
+      </div>
 
       {!loading && !error && !finished && title && (
         <Feedback

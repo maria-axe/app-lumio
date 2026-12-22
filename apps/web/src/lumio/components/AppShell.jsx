@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useOnboarding } from '../contexts/OnboardingContext.jsx';
 import { usePlacement } from '../contexts/PlacementContext.jsx';
 import { useNavigation } from '../contexts/NavigationContext.jsx';
@@ -17,6 +17,15 @@ export default function AppShell() {
   const onboarding = useOnboarding();
   const placement = usePlacement();
   const platform = usePlatform();
+  const mainRef = useRef(null);
+  const prevRouteRef = useRef(route);
+
+  useEffect(() => {
+    if (prevRouteRef.current === 'board' && route === 'home') {
+      mainRef.current?.focus();
+    }
+    prevRouteRef.current = route;
+  }, [route]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -48,8 +57,9 @@ export default function AppShell() {
       >
         Pular para o conteúdo principal
       </a>
-      <Topbar />
+      <Topbar className={isBoard ? 'hidden md:block' : ''} />
       <main
+        ref={mainRef}
         id="main-content"
         tabIndex={-1}
         className={`flex flex-1 min-h-0 min-w-0 flex-col outline-none ${
@@ -71,7 +81,7 @@ export default function AppShell() {
       {platform.toast && (
         <div
           role="status"
-          className={`fixed bottom-20 md:bottom-5 right-4 z-50 max-w-sm rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-md transition-all ${
+          className={`fixed top-3 right-3 md:top-auto md:bottom-5 md:right-4 z-50 max-w-sm rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-md transition-all ${
             platform.toast.tone === 'error'
               ? 'bg-red-950/90 border-red-500/50 text-red-100'
               : platform.toast.tone === 'success'
@@ -82,12 +92,12 @@ export default function AppShell() {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-extrabold tracking-wide">{platform.toast.title}</p>
-              <p className="text-[11px] opacity-85 mt-0.5 leading-snug">{platform.toast.detail}</p>
+              <p className="text-xs opacity-90 mt-0.5 leading-snug">{platform.toast.detail}</p>
             </div>
             <button
               type="button"
               onClick={platform.dismissToast}
-              className="text-xs opacity-70 hover:opacity-100"
+              className="min-w-[44px] min-h-[44px] md:min-w-[32px] md:min-h-[32px] -mr-2 -mt-1 inline-flex items-center justify-center rounded-lg text-xs opacity-80 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Fechar notificação"
             >
               ✕
